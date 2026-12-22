@@ -77,6 +77,12 @@ SKILLS = {
 
 # Pinned third-party skills: Korean name, what it does. Source and commit come from the lock.
 EXPERTS = {
+    "정렬, 글자, 색": {
+        "better-layout": ("배치와 정렬", "시작선을 몇 개로 모으고, 묶음 간격과 읽는 순서를 바로잡습니다."),
+        "better-typography": ("글자 다듬기", "크기 단계, 줄 간격, 자간, 줄바꿈을 한 체계로 맞춥니다."),
+        "better-colors": ("색 구성", "팔레트와 색 이름을 역할대로 정리하고 대비를 잽니다."),
+        "gridlines": ("정렬 실측", "화면에 안내선을 긋고 몇 px 어긋났는지 재서 맞춥니다."),
+    },
     "움직임": {
         "animate": ("등장 움직임", "요소 하나를 움직일지부터 정하고 도구, 곡선, 시간, 끝나는 방식까지 구현합니다."),
         "choreograph": ("움직임 순서", "여러 요소가 함께 움직일 때 무엇이 먼저 가고 무엇이 멈춰 있을지 정합니다."),
@@ -118,10 +124,11 @@ EXPERTS = {
         "grilling": ("집요한 질문", "계획에 정해지지 않은 것이 없어질 때까지 되묻습니다."),
     },
 }
-# Repository stars on 2026-12-22.
+# Repository stars in thousands, 2026-12-22 and 23.
 STARS = {
     "mattpocock/skills": 355, "anthropics/skills": 211, "addyosmani/agent-skills": 126, "emilkowalski/skills": 67,
     "vercel-labs/agent-skills": 36, "phuryn/pm-skills": 29, "greensock/gsap-skills": 20, "CloudAI-X/threejs-skills": 5.5,
+    "jakubkrehel/skills": 14.5, "pritamux/gridlines": 0.292,
 }
 
 # Bins of the sorting machine. Agents win over skills; "none" means the main conversation.

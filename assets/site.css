@@ -226,8 +226,8 @@ h2 { font-size: var(--t2); }
 .experts { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 0 clamp(32px, 6vw, 104px); padding-top: clamp(56px, 8vw, 120px); padding-bottom: clamp(72px, 9vw, 136px); scroll-margin-top: 40px; color: var(--ink); }
 .experts h2 { font-size: clamp(30px, 3.5vw, 58px); }
 .experts-head { position: sticky; top: 96px; align-self: start; }
-.notes .experts-head > p { max-width: 30em; margin-top: 18px; font-size: var(--t4); line-height: 1.6; color: var(--mid); }
-.expert { min-height: 178px; margin-top: 28px; padding: 20px 22px; border-radius: 14px; background: #d4f7e9; }
+.notes .experts-head > p { text-wrap: pretty; max-width: 30em; margin-top: 18px; font-size: var(--t4); line-height: 1.6; color: var(--mid); }
+.expert { min-height: 178px; margin-top: 28px; padding: 20px 26px; border-radius: 14px; background: #d4f7e9; }
 .whole { white-space: nowrap; }
 .expert q, .expert > code { text-wrap: pretty; display: block; quotes: none; font-size: 19px; font-weight: 650; line-height: 1.4; letter-spacing: -.02em; }
 .notes .expert p { margin-top: 10px; font-size: 15px; line-height: 1.55; color: var(--ink); }
@@ -244,7 +244,7 @@ h2 { font-size: var(--t2); }
 @media (max-width: 760px), (max-aspect-ratio: 85/100) {
   .experts { grid-template-columns: minmax(0, 1fr); }
   .experts-head { display: contents; }
-  .expert { position: sticky; top: 84px; z-index: 1; min-height: 0; margin: 20px 0 24px; padding: 14px 16px; }
+  .expert { position: sticky; top: 84px; z-index: 1; min-height: 0; margin: 20px 0 24px; padding: 14px 18px; }
   .expert q, .expert > code { font-size: 16px; } .notes .expert p { margin-top: 6px; font-size: 14px; }
   .experts .code { grid-column: 1; }
 }

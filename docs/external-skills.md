@@ -2,7 +2,7 @@
 
 이 저장소에 파일을 넣지 않은 스킬입니다. 각자 관리하는 곳에서 따로 설치하고, 여기서는 어떤 일에 쓰는지와 다른 스킬과의 경계만 정합니다.
 
-## 커밋을 고정해 설치하는 30개
+## 커밋을 고정해 설치하는 34개
 
 ```bash
 python3 scripts/install-specialists.py          # 확인만
@@ -10,6 +10,17 @@ python3 scripts/install-specialists.py --apply  # 설치
 ```
 
 로그인한 GitHub CLI가 필요합니다. [고정 목록](../scripts/specialists.lock.json)에 커밋과 파일별 SHA-256이 있고, 설치기는 해시가 맞는 파일만 씁니다. 받은 파일을 실행하지 않습니다. 스킬 설명은 매 세션 컨텍스트에 실리므로 대부분 짧은 설명으로 바꿔 씁니다.
+
+### 정렬, 글자, 색
+
+| 스킬 | 담당 | 출처 |
+| --- | --- | --- |
+| `better-layout` | 공통 시작선, 묶음 간격, 읽는 순서, 화면 크기별 배치 | [jakubkrehel/skills](https://github.com/jakubkrehel/skills/tree/2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a/skills/better-layout), MIT |
+| `better-typography` | 글자 크기 단계, 줄 간격, 자간, 줄바꿈 | [jakubkrehel/skills](https://github.com/jakubkrehel/skills/tree/2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a/skills/better-typography), MIT |
+| `better-colors` | 팔레트, 역할별 색 이름, 대비 측정 | [jakubkrehel/skills](https://github.com/jakubkrehel/skills/tree/2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a/skills/better-colors), MIT |
+| `gridlines` | 렌더된 화면에 안내선을 그어 어긋난 px을 재고 수정 | [pritamux/gridlines](https://github.com/pritamux/gridlines/tree/ae393199f0adcc1e09fec3f916444b03bf721d15/skills/gridlines), MIT |
+
+`gridlines`는 Playwright가 필요합니다. `better-*` 본문은 같은 저장소의 다른 스킬(`better-ui`, `better-accessibility` 등)을 언급하지만 설치하지 않았고, 그 몫은 `emil-design-eng`와 `web-design-guidelines`가 맡습니다.
 
 ### 움직임
 
@@ -66,9 +77,9 @@ python3 scripts/install-specialists.py --apply  # 설치
 | `prioritization-frameworks` | RICE, Kano, MoSCoW 가운데 맞는 방법으로 순서를 정합니다. | [phuryn/pm-skills](https://github.com/phuryn/pm-skills/tree/9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef/pm-execution/skills/prioritization-frameworks), MIT |
 | `grilling` | 계획에 정해지지 않은 것이 없어질 때까지 되묻습니다. | [mattpocock/skills](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/productivity/grilling), MIT |
 
-저장소 별 수(2026-12-22): mattpocock/skills 355k, anthropics/skills 211k, addyosmani/agent-skills 126k, emilkowalski/skills 67k, vercel-labs/agent-skills 36k, phuryn/pm-skills 29k, greensock/gsap-skills 20k, CloudAI-X/threejs-skills 5.5k. 여러 스킬이 든 저장소의 합계이며 스킬 하나의 인기를 뜻하지 않습니다.
+저장소 별 수(2026-12-22~23): mattpocock/skills 355k, anthropics/skills 211k, addyosmani/agent-skills 126k, emilkowalski/skills 67k, vercel-labs/agent-skills 36k, phuryn/pm-skills 29k, greensock/gsap-skills 20k, jakubkrehel/skills 14.5k, CloudAI-X/threejs-skills 5.5k, pritamux/gridlines 292. 여러 스킬이 든 저장소의 합계이며 스킬 하나의 인기를 뜻하지 않습니다.
 
-고를 때 본 것: 불러오는 즉시 명령을 실행하는 구문, 외부 전송, 숨은 문자, 실행 파일. 실행 파일이 있는 것은 `webapp-testing`(파이썬 4개, 로컬 서버를 띄우고 브라우저를 조작)뿐입니다. 정규식 검사와 본문 확인이며 보안 감사는 아닙니다.
+고를 때 본 것: 불러오는 즉시 명령을 실행하는 구문, 외부 전송, 숨은 문자, 실행 파일. 실행 파일이 있는 것은 `webapp-testing`(파이썬 4개, 로컬 서버를 띄우고 브라우저를 조작)과 `gridlines`(자바스크립트 2개, 브라우저로 화면을 재고 결과를 저장)입니다. 정규식 검사와 본문 확인이며 보안 감사는 아닙니다.
 
 ## 각자 설치하는 스킬
 
@@ -79,7 +90,7 @@ python3 scripts/install-specialists.py --apply  # 설치
 | `hallmark` | 새 페이지를 처음부터 디자인 | 이름 | 스킬 폴더의 LICENSE 참고 |
 | `gpt-image` | ChatGPT 구독으로 이미지 생성·편집 | 자동 | 개인 설치본 |
 
-"이름"은 사용자가 `/스킬이름`을 입력할 때만 실행된다는 뜻입니다. 위 30개 중에서는 `review-animations`가 여기에 해당합니다.
+"이름"은 사용자가 `/스킬이름`을 입력할 때만 실행된다는 뜻입니다. 위 34개 중에서는 `review-animations`가 여기에 해당합니다.
 
 ## 넣지 않은 것
 
@@ -88,7 +99,7 @@ python3 scripts/install-specialists.py --apply  # 설치
 | [shadcn](https://github.com/shadcn-ui/ui/tree/main/skills/shadcn) | 스킬을 불러오는 순간 `npx shadcn@latest`를 내려받아 실행. shadcn/ui를 쓰는 프로젝트에서만 직접 설치 |
 | [archify](https://github.com/tt-a1i/archify) | 실행 파일이 500개가 넘고 전역 지침 파일을 고침 |
 | [diagram-design](https://github.com/cathrynlavery/diagram-design) | 스크립트 15,000줄과 별도 첫 설정이 필요. 도표는 기존 스킬로 충분 |
-| [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), [taste-skill](https://github.com/Leonxlnx/taste-skill) | `impeccable`·`unslop`·`hallmark`와 역할이 겹침 |
+| [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), [taste-skill](https://github.com/Leonxlnx/taste-skill) | `impeccable`·`unslop`·`hallmark`와 역할이 겹침. taste-skill은 응답이 끝날 때마다 검사 스크립트를 돌리는 훅도 포함 |
 | [superpowers](https://github.com/obra/superpowers) | 작업 방식 전체를 바꿔 이 설정의 라우터와 부딪힘 |
 
 ## 세션 목록에 실리는 설명 줄이기
@@ -100,6 +111,6 @@ python3 scripts/tune-external-skills.py
 python3 scripts/tune-external-skills.py --apply
 ```
 
-이 환경의 사용자 스킬 57개 설명은 합쳐 10,285자이고, 그중 세션에 실리는 것은 9,786자입니다. 스킬을 갱신하면 머리말이 원래 값으로 돌아가므로 다시 실행합니다.
+이 환경의 사용자 스킬 61개 설명은 합쳐 10,925자이고, 그중 세션에 실리는 것은 10,426자입니다. 스킬을 갱신하면 머리말이 원래 값으로 돌아가므로 다시 실행합니다.
 
 Impeccable 설치기는 전역 `settings.json`에 훅 세 개(세션 시작, 파일 편집 후, 응답 종료)를 넣습니다. 이 설정은 그 훅을 전역에서 빼고, 디자인 작업을 하는 프로젝트에서만 `/impeccable hooks on`으로 켭니다.

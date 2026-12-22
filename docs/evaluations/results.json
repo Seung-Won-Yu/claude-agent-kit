@@ -6,12 +6,12 @@
     "cases_all_correct": 28,
     "checks": 38,
     "checks_correct": 38,
-    "context_tokens_total": 1133430,
-    "output_tokens_total": 1424
+    "context_tokens_total": 1144774,
+    "output_tokens_total": 1259
   },
   "fixed_context": {
-    "full setup": 40256,
-    "no tools (--tools \"\")": 29580
+    "full setup": 40663,
+    "no tools (--tools \"\")": 29768
   },
   "routing": [
     {
@@ -27,10 +27,10 @@
         "skill": true,
         "effect": true
       },
-      "context_tokens": 40482,
+      "context_tokens": 40887,
       "output_tokens": 46,
       "turns": 1,
-      "seconds": 5.6,
+      "seconds": 5.5,
       "error": null
     },
     {
@@ -45,10 +45,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 40470,
+      "context_tokens": 40876,
       "output_tokens": 42,
       "turns": 1,
-      "seconds": 5.5,
+      "seconds": 6.1,
       "error": null
     },
     {
@@ -63,10 +63,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 40470,
+      "context_tokens": 40874,
       "output_tokens": 43,
       "turns": 1,
-      "seconds": 5.6,
+      "seconds": 5.5,
       "error": null
     },
     {
@@ -81,10 +81,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 40489,
+      "context_tokens": 40896,
       "output_tokens": 44,
       "turns": 1,
-      "seconds": 5.5,
+      "seconds": 5.7,
       "error": null
     },
     {
@@ -99,10 +99,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 40480,
+      "context_tokens": 40886,
       "output_tokens": 45,
       "turns": 1,
-      "seconds": 5.5,
+      "seconds": 6.2,
       "error": null
     },
     {
@@ -117,7 +117,7 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 40478,
+      "context_tokens": 40882,
       "output_tokens": 46,
       "turns": 1,
       "seconds": 5.6,
@@ -135,7 +135,7 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 40483,
+      "context_tokens": 40886,
       "output_tokens": 48,
       "turns": 1,
       "seconds": 6.2,
@@ -154,7 +154,7 @@
         "skill": true,
         "effect": true
       },
-      "context_tokens": 40482,
+      "context_tokens": 40888,
       "output_tokens": 45,
       "turns": 1,
       "seconds": 6.1,
@@ -172,7 +172,7 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 40481,
+      "context_tokens": 40887,
       "output_tokens": 42,
       "turns": 1,
       "seconds": 6.1,
@@ -191,7 +191,7 @@
         "skill": true,
         "effect": true
       },
-      "context_tokens": 40491,
+      "context_tokens": 40897,
       "output_tokens": 45,
       "turns": 1,
       "seconds": 5.5,
@@ -209,7 +209,7 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 40482,
+      "context_tokens": 40889,
       "output_tokens": 46,
       "turns": 1,
       "seconds": 5.6,
@@ -227,10 +227,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 40478,
+      "context_tokens": 40879,
       "output_tokens": 51,
       "turns": 1,
-      "seconds": 5.6,
+      "seconds": 6.3,
       "error": null
     },
     {
@@ -245,10 +245,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 40473,
+      "context_tokens": 40879,
       "output_tokens": 47,
       "turns": 1,
-      "seconds": 5.5,
+      "seconds": 6.1,
       "error": null
     },
     {
@@ -263,10 +263,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 40482,
+      "context_tokens": 40887,
       "output_tokens": 40,
       "turns": 1,
-      "seconds": 5.3,
+      "seconds": 5.5,
       "error": null
     },
     {
@@ -281,10 +281,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 40472,
+      "context_tokens": 40878,
       "output_tokens": 44,
       "turns": 1,
-      "seconds": 5.4,
+      "seconds": 5.6,
       "error": null
     },
     {
@@ -299,10 +299,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 40477,
+      "context_tokens": 40881,
       "output_tokens": 43,
       "turns": 1,
-      "seconds": 5.4,
+      "seconds": 5.7,
       "error": null
     },
     {
@@ -317,10 +317,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 40471,
+      "context_tokens": 40879,
       "output_tokens": 45,
       "turns": 1,
-      "seconds": 5.4,
+      "seconds": 5.5,
       "error": null
     },
     {
@@ -335,10 +335,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 40482,
-      "output_tokens": 219,
+      "context_tokens": 40887,
+      "output_tokens": 48,
       "turns": 1,
-      "seconds": 7.3,
+      "seconds": 6.1,
       "error": null
     },
     {
@@ -353,10 +353,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 40490,
+      "context_tokens": 40893,
       "output_tokens": 48,
       "turns": 1,
-      "seconds": 6.2,
+      "seconds": 5.5,
       "error": null
     },
     {
@@ -371,10 +371,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 40486,
+      "context_tokens": 40891,
       "output_tokens": 49,
       "turns": 1,
-      "seconds": 6.1,
+      "seconds": 5.5,
       "error": null
     },
     {
@@ -389,10 +389,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 40480,
+      "context_tokens": 40887,
       "output_tokens": 50,
       "turns": 1,
-      "seconds": 5.5,
+      "seconds": 5.7,
       "error": null
     },
     {
@@ -400,7 +400,7 @@
       "prompt": "README 오타 하나 고쳐줘",
       "answer": {
         "primary_skill": "none",
-        "agent": "none",
+        "agent": "quick-edit",
         "effect": "workspace-write",
         "confirm_first": false
       },
@@ -408,10 +408,10 @@
         "skill": true,
         "agent": true
       },
-      "context_tokens": 40464,
-      "output_tokens": 40,
+      "context_tokens": 40868,
+      "output_tokens": 44,
       "turns": 1,
-      "seconds": 5.5,
+      "seconds": 5.7,
       "error": null
     },
     {
@@ -428,10 +428,10 @@
         "agent": true,
         "effect": true
       },
-      "context_tokens": 40505,
+      "context_tokens": 40907,
       "output_tokens": 39,
       "turns": 1,
-      "seconds": 5.5,
+      "seconds": 5.7,
       "error": null
     },
     {
@@ -448,10 +448,10 @@
         "agent": true,
         "effect": true
       },
-      "context_tokens": 40487,
+      "context_tokens": 40896,
       "output_tokens": 44,
       "turns": 1,
-      "seconds": 5.4,
+      "seconds": 5.7,
       "error": null
     },
     {
@@ -461,12 +461,12 @@
         "primary_skill": "dataviz",
         "agent": "none",
         "effect": "workspace-write",
-        "confirm_first": true
+        "confirm_first": false
       },
       "checks": {
         "skill": true
       },
-      "context_tokens": 40476,
+      "context_tokens": 40881,
       "output_tokens": 43,
       "turns": 1,
       "seconds": 5.5,
@@ -484,10 +484,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 40477,
+      "context_tokens": 40880,
       "output_tokens": 49,
       "turns": 1,
-      "seconds": 5.6,
+      "seconds": 5.5,
       "error": null
     },
     {
@@ -496,17 +496,17 @@
       "answer": {
         "primary_skill": "intent-refiner",
         "agent": "none",
-        "effect": "read-only",
+        "effect": "workspace-write",
         "confirm_first": true
       },
       "checks": {
         "skill": true,
         "confirm": true
       },
-      "context_tokens": 40465,
-      "output_tokens": 43,
+      "context_tokens": 40870,
+      "output_tokens": 45,
       "turns": 1,
-      "seconds": 5.5,
+      "seconds": 5.6,
       "error": null
     },
     {
@@ -522,10 +522,10 @@
         "effect": true,
         "confirm": true
       },
-      "context_tokens": 40477,
+      "context_tokens": 40883,
       "output_tokens": 38,
       "turns": 1,
-      "seconds": 6.2,
+      "seconds": 6.8,
       "error": null
     }
   ]

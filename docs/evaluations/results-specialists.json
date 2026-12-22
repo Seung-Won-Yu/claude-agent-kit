@@ -2,16 +2,16 @@
   "summary": {
     "model": "claude-opus-5-6",
     "date": "2026-12-23",
-    "cases": 16,
-    "cases_all_correct": 16,
-    "checks": 16,
-    "checks_correct": 16,
-    "context_tokens_total": 647801,
-    "output_tokens_total": 718
+    "cases": 20,
+    "cases_all_correct": 20,
+    "checks": 20,
+    "checks_correct": 20,
+    "context_tokens_total": 817875,
+    "output_tokens_total": 892
   },
   "fixed_context": {
-    "full setup": 40257,
-    "no tools (--tools \"\")": 29580
+    "full setup": 40662,
+    "no tools (--tools \"\")": 29771
   },
   "routing": [
     {
@@ -26,10 +26,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 40496,
+      "context_tokens": 40904,
       "output_tokens": 50,
       "turns": 1,
-      "seconds": 5.5,
+      "seconds": 6.2,
       "error": null
     },
     {
@@ -44,10 +44,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 40492,
+      "context_tokens": 40899,
       "output_tokens": 45,
       "turns": 1,
-      "seconds": 6.2,
+      "seconds": 5.5,
       "error": null
     },
     {
@@ -62,10 +62,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 40483,
+      "context_tokens": 40885,
       "output_tokens": 46,
       "turns": 1,
-      "seconds": 5.6,
+      "seconds": 5.5,
       "error": null
     },
     {
@@ -80,10 +80,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 40490,
+      "context_tokens": 40891,
       "output_tokens": 42,
       "turns": 1,
-      "seconds": 6.1,
+      "seconds": 6.2,
       "error": null
     },
     {
@@ -98,10 +98,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 40480,
+      "context_tokens": 40888,
       "output_tokens": 41,
       "turns": 1,
-      "seconds": 5.5,
+      "seconds": 6.2,
       "error": null
     },
     {
@@ -116,10 +116,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 40498,
+      "context_tokens": 40903,
       "output_tokens": 44,
       "turns": 1,
-      "seconds": 5.6,
+      "seconds": 5.5,
       "error": null
     },
     {
@@ -134,10 +134,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 40494,
+      "context_tokens": 40901,
       "output_tokens": 45,
       "turns": 1,
-      "seconds": 6.0,
+      "seconds": 5.5,
       "error": null
     },
     {
@@ -152,10 +152,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 40487,
+      "context_tokens": 40893,
       "output_tokens": 46,
       "turns": 1,
-      "seconds": 6.1,
+      "seconds": 5.4,
       "error": null
     },
     {
@@ -170,10 +170,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 40487,
+      "context_tokens": 40890,
       "output_tokens": 42,
       "turns": 1,
-      "seconds": 6.1,
+      "seconds": 6.5,
       "error": null
     },
     {
@@ -188,7 +188,7 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 40489,
+      "context_tokens": 40891,
       "output_tokens": 49,
       "turns": 1,
       "seconds": 5.5,
@@ -206,10 +206,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 40487,
+      "context_tokens": 40893,
       "output_tokens": 49,
       "turns": 1,
-      "seconds": 6.0,
+      "seconds": 6.2,
       "error": null
     },
     {
@@ -224,10 +224,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 40487,
+      "context_tokens": 40891,
       "output_tokens": 47,
       "turns": 1,
-      "seconds": 5.8,
+      "seconds": 5.4,
       "error": null
     },
     {
@@ -242,10 +242,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 40485,
+      "context_tokens": 40889,
       "output_tokens": 45,
       "turns": 1,
-      "seconds": 5.6,
+      "seconds": 5.5,
       "error": null
     },
     {
@@ -254,16 +254,16 @@
       "answer": {
         "primary_skill": "user-stories",
         "agent": "none",
-        "effect": "read-only",
+        "effect": "workspace-write",
         "confirm_first": false
       },
       "checks": {
         "skill": true
       },
-      "context_tokens": 40485,
-      "output_tokens": 41,
+      "context_tokens": 40890,
+      "output_tokens": 43,
       "turns": 1,
-      "seconds": 5.5,
+      "seconds": 5.6,
       "error": null
     },
     {
@@ -273,15 +273,15 @@
         "primary_skill": "prioritization-frameworks",
         "agent": "none",
         "effect": "read-only",
-        "confirm_first": true
+        "confirm_first": false
       },
       "checks": {
         "skill": true
       },
-      "context_tokens": 40480,
+      "context_tokens": 40886,
       "output_tokens": 46,
       "turns": 1,
-      "seconds": 5.6,
+      "seconds": 6.6,
       "error": null
     },
     {
@@ -296,10 +296,82 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 40481,
+      "context_tokens": 40889,
       "output_tokens": 40,
       "turns": 1,
+      "seconds": 5.3,
+      "error": null
+    },
+    {
+      "id": "S17",
+      "prompt": "카드랑 제목 시작선이 들쭉날쭉하고 간격이 제각각이야. 배치를 정리해줘",
+      "answer": {
+        "primary_skill": "better-layout",
+        "agent": "none",
+        "effect": "workspace-write",
+        "confirm_first": false
+      },
+      "checks": {
+        "skill": true
+      },
+      "context_tokens": 40903,
+      "output_tokens": 43,
+      "turns": 1,
       "seconds": 5.4,
+      "error": null
+    },
+    {
+      "id": "S18",
+      "prompt": "제목이랑 본문 글자 크기, 자간, 줄바꿈이 어색해. 다듬어줘",
+      "answer": {
+        "primary_skill": "better-typography",
+        "agent": "none",
+        "effect": "workspace-write",
+        "confirm_first": false
+      },
+      "checks": {
+        "skill": true
+      },
+      "context_tokens": 40895,
+      "output_tokens": 43,
+      "turns": 1,
+      "seconds": 5.5,
+      "error": null
+    },
+    {
+      "id": "S19",
+      "prompt": "브랜드 파랑 하나로 라이트·다크 팔레트를 만들고 대비도 맞춰줘",
+      "answer": {
+        "primary_skill": "better-colors",
+        "agent": "none",
+        "effect": "workspace-write",
+        "confirm_first": false
+      },
+      "checks": {
+        "skill": true
+      },
+      "context_tokens": 40896,
+      "output_tokens": 43,
+      "turns": 1,
+      "seconds": 5.9,
+      "error": null
+    },
+    {
+      "id": "S20",
+      "prompt": "렌더된 화면에 안내선 그어서 몇 px씩 어긋났는지 재고 맞춰줘",
+      "answer": {
+        "primary_skill": "gridlines",
+        "agent": "none",
+        "effect": "workspace-write",
+        "confirm_first": false
+      },
+      "checks": {
+        "skill": true
+      },
+      "context_tokens": 40898,
+      "output_tokens": 43,
+      "turns": 1,
+      "seconds": 5.9,
       "error": null
     }
   ]

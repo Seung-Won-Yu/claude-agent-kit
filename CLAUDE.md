@@ -82,6 +82,7 @@
   - 기존 화면 평가·우선순위(수정 없이) → `frontend-design-audit`. 기존 화면의 'AI 티'를 실제로 손보기 → `unslop`
   - 코드 수준 접근성·UX 규칙 점검 → `web-design-guidelines`. 화면 캡처·계측 → `verifier`. 프로젝트에 검사 도구가 없어 브라우저 흐름 스크립트를 새로 쓸 때 → `webapp-testing`
   - React: 성능 → `react-best-practices`(관련 규칙만) · 재사용 컴포넌트 API → `composition-patterns` · 페이지·상태 전환 → `react-view-transitions`
+  - 정렬·글자·색: 배치·정렬선·간격 → `better-layout` · 글자 크기 단계·자간·줄바꿈 → `better-typography` · 팔레트·대비·다크 모드 → `better-colors` · 렌더된 화면을 재서 px 단위로 맞추기 → `gridlines`. 디자인 시스템 전체 정의면 `design-system`
   - 움직임·인터랙션 (하나만 고른다)
     - 요소 하나에 움직임 넣기 → `animate` · 여러 요소가 함께 움직이는 순서 → `choreograph` · 누름 반응·호버·팝오버 같은 세부 판단 → `emil-design-eng` · 끌기·밀기·시트 → `gestures` · 휴대폰에서 앱처럼 느껴지게 → `mobile-native`
     - GSAP을 쓰는 화면 → `gsap-core`, 순서는 `gsap-timeline`, 스크롤 장면은 `gsap-scrolltrigger`, 플러그인은 `gsap-plugins`, React 안에서는 `gsap-react`
@@ -89,7 +90,7 @@
   - 디자인 시스템 정의·문서화·감사(토큰·컴포넌트·패턴) → `design-system`. 기존 화면·CSS에서 토큰·규칙을 뽑아 DESIGN.md → `impeccable`(document·extract). 시안→구현 전달 스펙 → `design-handoff`. 팀이 보는 토큰·컴포넌트 레퍼런스 페이지 → 내장 Design System 아티팩트 타입
   - 대안 요청이면 색만이 아니라 구성·방문자 경험을 바꾼다. 실제 렌더된 데스크톱·모바일 화면으로 위계·성격을 확인한다. 후기·기관 사실·성과 수치를 지어내지 않는다. 일반적인 'AI 티' 예시를 일괄 금지로 바꾸지 않는다
   - 스택 규칙은 프로젝트가 우선: 정적 시안처럼 의존성 금지인 곳에서는 스킬의 라이브러리·프레임워크 권고를 따르지 않는다
-  - 화면을 새로 만들거나 크게 고칠 때는 주인 스킬 하나 + 필요한 움직임 스킬 하나 + 마지막 점검 하나(`web-design-guidelines` 또는 `impeccable`)까지. 겹치는 것끼리 연쇄하지 않는다
+  - 화면을 새로 만들거나 크게 고칠 때는 주인 스킬 하나로 콘셉트·구현 → `better-layout`·`better-typography`로 뼈대 → 필요하면 움직임 스킬 하나 → 렌더 후 `gridlines`로 정렬 실측 → 마지막 점검 하나(`web-design-guidelines` 또는 `impeccable`) 순서. 겹치는 것끼리 연쇄하지 않는다
     - 기존 화면의 시각 완성도 점검·비평·다듬기 → `impeccable` (사용성 원칙 중심 평가는 `frontend-design-audit`; 한 요청에 둘 중 하나)
     - 사용자가 `/이름`으로 부를 때만 도는 스킬: `hallmark`(새 페이지), `review-animations`(움직임 코드 검토), `handoff`. 맞는 작업이면 직접 부르지 말고 `/이름`을 한 줄로 권한다
     - 외부 게시·업로드·유료 생성 기능은 §3·§4대로 사용자 확인 후에만

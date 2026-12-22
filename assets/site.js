@@ -175,14 +175,14 @@
   function meet(item, button) {
     if (chosen) chosen.setAttribute("aria-pressed", "false"); button.setAttribute("aria-pressed", "true"); chosen = button;
     var link = make("a", item.repo); link.href = item.url;
-    var from = make("p", "", "from"); from.append(link, " 별 " + item.stars + "k");
+    var from = make("p", "", "from"); from.append(link, " 별 " + (item.stars < 1 ? Math.round(item.stars * 1000) : item.stars + "k"));
     var say = item.ask ? make("q", item.ask) : make("code", item.name === "review-animations" ? "/review-animations" : item.name); if (!item.ask) say.translate = false;
     $("expert").replaceChildren(say, make("p", item.does), from);
   }
   data.experts.forEach(function (g) {
     var box = make("div"); box.setAttribute("role", "group"); box.setAttribute("aria-label", g.group); box.appendChild(make("h3", g.group));
     var list = make("div", "", "faces");
-    g.items.forEach(function (item) { var b = make("button", item.short); b.type = "button"; b.setAttribute("aria-pressed", "false"); b.addEventListener("click", function () { meet(item, b); }); list.appendChild(b); if (item.name === "gestures") meet(item, b); });
+    g.items.forEach(function (item) { var b = make("button", item.short); b.type = "button"; b.setAttribute("aria-pressed", "false"); b.addEventListener("click", function () { meet(item, b); }); list.appendChild(b); if (item.name === "better-layout") meet(item, b); });
     box.appendChild(list); $("roster").appendChild(box);
   });
 

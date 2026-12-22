@@ -182,10 +182,10 @@ globalThis.KIT_DATA = {
   {
    "prompt": "README 오타 하나 고쳐줘",
    "skill": "none",
-   "agent": "none",
+   "agent": "quick-edit",
    "effect": "workspace-write",
    "confirm": false,
-   "bin": 7
+   "bin": 6
   },
   {
    "prompt": "이 저장소에서 결제 금액 계산하는 함수가 어디 정의돼 있고 누가 호출하는지 전부 찾아줘",
@@ -208,7 +208,7 @@ globalThis.KIT_DATA = {
    "skill": "dataviz",
    "agent": "none",
    "effect": "workspace-write",
-   "confirm": true,
+   "confirm": false,
    "bin": 4
   },
   {
@@ -223,7 +223,7 @@ globalThis.KIT_DATA = {
    "prompt": "좀 더 좋게 해줘",
    "skill": "intent-refiner",
    "agent": "none",
-   "effect": "read-only",
+   "effect": "workspace-write",
    "confirm": true,
    "bin": 5
   },
@@ -309,12 +309,53 @@ globalThis.KIT_DATA = {
   }
  ],
  "context": {
-  "full": 40256,
-  "noTools": 29580,
+  "full": 40663,
+  "noTools": 29768,
   "window": 1000000,
   "compact": 400000
  },
  "experts": [
+  {
+   "group": "정렬, 글자, 색",
+   "items": [
+    {
+     "name": "better-layout",
+     "short": "배치와 정렬",
+     "does": "시작선을 몇 개로 모으고, 묶음 간격과 읽는 순서를 바로잡습니다.",
+     "ask": "카드랑 제목 시작선이 들쭉날쭉하고 간격이 제각각이야. 배치를 정리해줘",
+     "repo": "jakubkrehel/skills",
+     "url": "https://github.com/jakubkrehel/skills/tree/2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a/skills/better-layout",
+     "stars": 14.5
+    },
+    {
+     "name": "better-typography",
+     "short": "글자 다듬기",
+     "does": "크기 단계, 줄 간격, 자간, 줄바꿈을 한 체계로 맞춥니다.",
+     "ask": "제목이랑 본문 글자 크기, 자간, 줄바꿈이 어색해. 다듬어줘",
+     "repo": "jakubkrehel/skills",
+     "url": "https://github.com/jakubkrehel/skills/tree/2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a/skills/better-typography",
+     "stars": 14.5
+    },
+    {
+     "name": "better-colors",
+     "short": "색 구성",
+     "does": "팔레트와 색 이름을 역할대로 정리하고 대비를 잽니다.",
+     "ask": "브랜드 파랑 하나로 라이트·다크 팔레트를 만들고 대비도 맞춰줘",
+     "repo": "jakubkrehel/skills",
+     "url": "https://github.com/jakubkrehel/skills/tree/2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a/skills/better-colors",
+     "stars": 14.5
+    },
+    {
+     "name": "gridlines",
+     "short": "정렬 실측",
+     "does": "화면에 안내선을 긋고 몇 px 어긋났는지 재서 맞춥니다.",
+     "ask": "렌더된 화면에 안내선 그어서 몇 px씩 어긋났는지 재고 맞춰줘",
+     "repo": "pritamux/gridlines",
+     "url": "https://github.com/pritamux/gridlines/tree/ae393199f0adcc1e09fec3f916444b03bf721d15/skills/gridlines",
+     "stars": 0.292
+    }
+   ]
+  },
   {
    "group": "움직임",
    "items": [

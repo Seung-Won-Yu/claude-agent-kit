@@ -22,7 +22,7 @@
 - **에이전트.** `locator`는 Haiku·low, `quick-edit`는 Sonnet·low, `verifier`는 Sonnet·medium, `reviewer-deep`는 Opus·high입니다. 메인 모델을 상속하는 내장 에이전트는 전용 에이전트로 안 되는 복합 작업에만 씁니다.
 - **자동 압축.** `claude-opus-5-6`과 `claude-sonnet-5-6`에 `autoCompactWindow` 400000을 따로 넣습니다.
 - **문체.** 전역 지침에 문법을 줄이는 규칙을 두지 않습니다. "서론·맺음말·재요약 금지, 결론 먼저"처럼 구성에 관한 규칙만 남깁니다.
-- **지침 크기.** `CLAUDE.md`는 121줄입니다.
+- **지침 크기.** `CLAUDE.md`는 122줄입니다.
 - **스킬별 effort는 쓰지 않음.** 스킬 머리말에도 `effort`를 넣을 수 있지만, 대화 도중 effort가 바뀌면 프롬프트 캐시가 무효가 될 수 있어 긴 세션에서 비용이 늘 수 있습니다. effort는 독립된 컨텍스트에서 도는 에이전트에만 지정했습니다.
 
 ## 확인하지 못한 것

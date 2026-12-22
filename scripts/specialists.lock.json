@@ -383,5 +383,60 @@
       "SKILL.md": "a5a5aa5235ea2e9381aafaefc799aa84a9ce27a4f14575c4f1c0cf835db9e7d8"
     },
     "description_override": "\"Choose and apply a prioritization method: RICE, ICE, Kano, MoSCoW, Opportunity Score. 기능 우선순위 정하기.\""
+  },
+  "better-layout": {
+    "repo": "jakubkrehel/skills",
+    "ref": "2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a",
+    "path": "skills/better-layout",
+    "files": {
+      "SKILL.md": "1678ef28c62e5d915fc216f318d629ca48cc213be24e3adad0a56ce25625506e",
+      "grouping-and-alignment.md": "1e336424914cafb1e3afbcc599cacf1eb3211c24b09f4298b060a3ea84886ca2",
+      "reporting.md": "57a9bb08903f5005254bf09fe771f72f383934272812c21160041a704121ee3c",
+      "spacing-and-adaptivity.md": "72323eed8434d18e78ab8d216246caae09465d7f253d1f0dd62fa273e5d30e8e"
+    },
+    "description_override": "\"Set or fix page layout: shared alignment edges, grouping, spacing rhythm, reading order, breakpoints. Use when a screen looks misaligned, cramped or scattered. 정렬, 배치, 간격.\""
+  },
+  "better-typography": {
+    "repo": "jakubkrehel/skills",
+    "ref": "2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a",
+    "path": "skills/better-typography",
+    "files": {
+      "SKILL.md": "b3ce4facc8a774baa5b456d1f1958e91bf4b12e489789ea4308a25dcdc9bf2b4",
+      "choosing-fonts.md": "f5afd27055735fc48d03b2ffb92b26eb561421912fea6f9e47d5bcce1af2afd4",
+      "css-cheat-sheet.md": "c8af752864f740583c183d1793bc6049c5e11475f4ddca16d325429f3578e3f8",
+      "details-and-accessibility.md": "aa4b8740252a90ae0e26b23104c7794a7d4450f0de2679497e19d4e8ce7500cd",
+      "reporting.md": "f644606a4e399860501c2f106987e7d5d34518e59e427402fcaed75b0eba2991",
+      "spacing-and-sizing.md": "d0805a042917001533785350f9ef5b6885cfc45d72f27659673cf0f8beb2f905",
+      "variable-fonts-and-opentype.md": "bd590fbb10001e69771ddfd0eaec656d72de04eaccba45cae769dcc8c7e4963d",
+      "wrapping-and-punctuation.md": "db373af9d72884eb5d84cd7ad89a7e62519fe3e6cb03c7aa15f1bae818072e2c"
+    },
+    "description_override": "\"Set or fix type: size scale, line height, letter spacing, measure, wrapping, font loading. Use when text looks unrefined or hierarchy is weak. 글자 크기, 자간, 줄바꿈.\""
+  },
+  "better-colors": {
+    "repo": "jakubkrehel/skills",
+    "ref": "2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a",
+    "path": "skills/better-colors",
+    "files": {
+      "SKILL.md": "2cf6ea56e3dd6acae58f4d87c738ef1c636d37cc49e74544da5995f15c9f2889",
+      "color-formats.md": "9f0afd3f963efb97609d1827c63ec13496dd7aea959cb8b20270052ed4c86c0f",
+      "color-usage.md": "1260c1658a2f5108bca0bf41b0a7b8521b588b7b2c94c722188fdf9d06bc5327",
+      "contrast.md": "25cbbe55c61530d6170ae11f45353c5ab8798e2781a73aea8caaf122151d1919",
+      "palette-generation.md": "5aa3e75737fc16cd3b99aa6f74ce8716361527c2033c08f6ad8982860df92d06",
+      "palette-structure.md": "03b27e19943912455029ae71f890ac954a5d18ef917fa9e9f78561ad5c5453a5",
+      "reporting.md": "a1bc3a334d51ae7d48da0fb5807cecd36f4446913240edb3365793527ef16bec",
+      "token-naming.md": "993d8adb1843fb9d2d32bf717dd33427a923c7831325d9fe6a7b2052adf47395"
+    },
+    "description_override": "\"Build or check a color system: ramps, semantic tokens, contrast, gradients. Use for palettes, dark mode or color clean-up. 색 구성, 팔레트, 대비.\""
+  },
+  "gridlines": {
+    "repo": "pritamux/gridlines",
+    "ref": "ae393199f0adcc1e09fec3f916444b03bf721d15",
+    "path": "skills/gridlines",
+    "files": {
+      "SKILL.md": "7a859123476572dfdb9ee03323d8cd4df0532979b43c1f0ddb4a6d1bd8c535a4",
+      "audit.mjs": "f8a6826ecec79175d858d5c93c009340bbab99303862f6297551eda3b73e141d",
+      "probe.js": "3a18f734124929fe0f14532b5d48f329031cc6120b8d28b01f86b43966e987a1"
+    },
+    "description_override": "\"Measure alignment in a rendered page with guide lines, list items that miss their edge in px, and fix the padding. Use for a pixel-level alignment pass. 정렬 실측, 픽셀 맞춤.\""
   }
 }
