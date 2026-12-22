@@ -240,22 +240,72 @@ globalThis.KIT_DATA = {
   {
    "name": "담당 스킬",
    "correct": 27,
-   "total": 27
+   "total": 27,
+   "items": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+   ],
+   "key": "skill"
   },
   {
    "name": "허용 범위",
    "correct": 6,
-   "total": 6
+   "total": 6,
+   "items": [
+    0,
+    7,
+    9,
+    22,
+    23,
+    27
+   ],
+   "key": "effect"
   },
   {
    "name": "맡길 에이전트",
    "correct": 3,
-   "total": 3
+   "total": 3,
+   "items": [
+    21,
+    22,
+    23
+   ],
+   "key": "agent"
   },
   {
    "name": "실행 전 확인",
    "correct": 2,
-   "total": 2
+   "total": 2,
+   "items": [
+    26,
+    27
+   ],
+   "key": "confirm"
   }
  ],
  "context": {

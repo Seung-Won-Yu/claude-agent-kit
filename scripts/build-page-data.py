@@ -127,8 +127,8 @@ def main():
     data = {
         "bins": BINS,
         "requests": requests,
-        "tally": [{"name": label, "correct": sum(checks), "total": len(checks)} for label, checks in (
-            (label, [row["checks"][key] for row in results["routing"] if key in row["checks"]])
+        "tally": [{"name": label, "correct": sum(checks), "total": len(checks), "items": [i for i, r in enumerate(results["routing"]) if key in r["checks"]], "key": key} for key, label, checks in (
+            (key, label, [row["checks"][key] for row in results["routing"] if key in row["checks"]])
             for key, label in (("skill", "담당 스킬"), ("effect", "허용 범위"), ("agent", "맡길 에이전트"), ("confirm", "실행 전 확인")))],
         "context": {"full": fixed["full setup"], "noTools": fixed['no tools (--tools "")'],
                     "window": 1000000, "compact": 400000},
