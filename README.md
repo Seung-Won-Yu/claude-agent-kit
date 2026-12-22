@@ -1,10 +1,10 @@
 # Claude Agent Kit
 
+[![소개 페이지 첫 화면. 말은 대충 해도 일은 제자리로](assets/cover-glass.jpg)](https://seung-won-yu.github.io/claude-agent-kit/)
+
 Claude Code를 Claude Opus 5.6 기준으로 쓰는 개인 전역 설정입니다. 한국어로 거칠게 요청해도 맞는 스킬 하나가 일을 맡고, 매 턴 다시 읽히는 컨텍스트는 작게 유지하는 것이 목표입니다. 기획·문서·조사·개발을 두루 다루는 PMO 업무에 맞춰져 있습니다.
 
 [소개 페이지](https://seung-won-yu.github.io/claude-agent-kit/) · [설치](#설치) · [Opus 5.6 실측](docs/evaluations/2026-12-22.md)
-
-같은 사람이 만든 [Codex Agent Kit](https://github.com/Seung-Won-Yu/codex-agent-kit)의 Claude Code 쪽 짝입니다. 구조를 옮긴 것이 아니라 Claude Code가 제공하는 기능(스킬 머리말, 서브에이전트 모델·effort, 훅, 모델별 설정)에 맞춰 따로 짰습니다.
 
 ## 무엇이 들어 있나
 
@@ -15,9 +15,9 @@ Claude Code를 Claude Opus 5.6 기준으로 쓰는 개인 전역 설정입니다
 | `agents/` | 서브에이전트 4개. 일의 크기에 맞춰 모델과 effort를 고정 |
 | `hooks/` | 위험한 셸 명령과 민감한 파일 쓰기를 막는 `PreToolUse` 훅 2개 |
 | `config/` | `settings.json` 표본과 상태 줄 스크립트 |
-| `scripts/` | 설치, 외부 스킬 고정 설치, 스킬 노출 조정, 일관성 검사, 라우팅 실측 |
+| `scripts/` | 설치, 외부 스킬 고정 설치, 스킬 노출 조정, 일관성 검사, 라우팅 실측, 소개 페이지 데이터·글꼴 생성 |
 | `docs/` | [스킬 목록](docs/skill-catalog.md), [외부 스킬](docs/external-skills.md), [Opus 5.6 기준으로 정한 것](docs/opus-5-6.md), [실측](docs/evaluations/2026-12-22.md) |
-| `index.html`, `assets/` | 소개 페이지 |
+| `index.html`, `assets/` | [소개 페이지](#소개-페이지) |
 
 ## 동작 방식
 
@@ -86,6 +86,18 @@ python3 scripts/validate.py
 
 스킬·에이전트 머리말, `CLAUDE.md` §7이 가리키는 이름이 실제로 있는지, 개인 경로가 남아 있지 않은지 확인합니다. 네트워크나 모델을 쓰지 않습니다.
 
+## 소개 페이지
+
+`index.html` 한 장입니다. 외부 라이브러리 없이 WebGL2로 유리구슬과 글자를 그리고, 3D를 쓸 수 없는 브라우저에는 정지 화면을 보여 줍니다. 화면의 수치와 명령 규칙은 저장소의 실측 결과와 훅에서 뽑습니다.
+
+```bash
+python3 scripts/build-page-data.py                      # 실측 결과나 훅 규칙을 바꾼 뒤
+python3 scripts/build-font.py PretendardVariable.woff2  # 페이지 글을 바꾼 뒤 (fonttools, brotli 필요)
+python3 -m http.server                                  # http://localhost:8000 에서 확인
+```
+
 ## 라이선스
 
 직접 쓴 지침·에이전트·훅·스크립트와, 다른 곳에서 가져와 고친 스킬이 섞여 있습니다. 스킬 폴더에 `LICENSE.txt`나 `SOURCE.md`가 있으면 그 파일이 해당 폴더에 적용됩니다. [NOTICE.md](NOTICE.md)를 참고하세요.
+
+Codex용 설정은 [Codex Agent Kit](https://github.com/Seung-Won-Yu/codex-agent-kit)에 따로 있습니다.
