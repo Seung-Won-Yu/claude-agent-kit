@@ -59,7 +59,7 @@ def main():
         if override:
             skill = dest / "SKILL.md"
             text = re.sub(
-                r"^description:.*$",
+                r"^description:.*(?:\n[ \t]+\S.*)*$",  # also folded, multi-line values
                 lambda _: "description: " + override,
                 skill.read_text(encoding="utf-8"),
                 count=1,

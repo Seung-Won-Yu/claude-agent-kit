@@ -54,7 +54,7 @@ h2 { font-size: var(--t2); }
 .brand { font-weight: 700; letter-spacing: -.03em; font-size: 17px; }
 .top::before { content: ""; position: absolute; inset: 0 0 -28px; z-index: -1; background: linear-gradient(var(--under, var(--ground)) 45%, transparent); opacity: 0; transition: opacity 200ms ease; pointer-events: none; }
 .top.under::before { opacity: 1; }
-.top.on-paper { --under: #fff; }
+.top.on-paper::before { background: linear-gradient(#fff 80%, transparent); }
 .top.on-dark nav { background: rgb(255 255 255 / .92); }
 .top.on-dark nav a[aria-current] { background: #d5dbf0; }
 .top nav { display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 26px; background: rgb(255 255 255 / .8); color: var(--ink); }
@@ -220,7 +220,35 @@ h2 { font-size: var(--t2); }
   .tray span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 @media (max-aspect-ratio: 85/100) { .solid { top: 13vh; font-size: min(23vw, 13vh); } .solid br { display: none; } .solid { padding: 0 6vw; word-break: keep-all; } .last .solid { font-size: min(17vw, 11vh); top: 11vh; } .last .solid br { display: inline; } }
-.notes { content-visibility: auto; contain-intrinsic-size: auto 260px; }
+.notes { content-visibility: auto; contain-intrinsic-size: auto 1000px; }
+
+/* 전문가 스킬 색인 */
+.experts { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 0 clamp(32px, 6vw, 104px); padding-top: clamp(56px, 8vw, 120px); padding-bottom: clamp(72px, 9vw, 136px); scroll-margin-top: 40px; color: var(--ink); }
+.experts h2 { font-size: clamp(30px, 3.5vw, 58px); }
+.experts-head { position: sticky; top: 96px; align-self: start; }
+.notes .experts-head > p { max-width: 30em; margin-top: 18px; font-size: var(--t4); line-height: 1.6; color: var(--mid); }
+.expert { min-height: 178px; margin-top: 28px; padding: 20px 22px; border-radius: 14px; background: #d4f7e9; }
+.whole { white-space: nowrap; }
+.expert q, .expert > code { text-wrap: pretty; display: block; quotes: none; font-size: 19px; font-weight: 650; line-height: 1.4; letter-spacing: -.02em; }
+.notes .expert p { margin-top: 10px; font-size: 15px; line-height: 1.55; color: var(--ink); }
+.notes .expert .from { font-size: var(--t5); color: var(--mid); overflow-wrap: anywhere; }
+.roster { display: grid; gap: clamp(28px, 3.4vw, 52px); }
+.roster h3 { font-size: 15px; font-weight: 600; color: var(--soft); }
+.faces { display: flex; flex-wrap: wrap; gap: 0 clamp(14px, 1.7vw, 28px); margin: 4px 0 0 -8px; }
+.faces button { min-height: 44px; padding: 3px 8px; border-radius: 10px; font-size: clamp(23px, 2.5vw, 40px); font-weight: 650; letter-spacing: -.036em; line-height: 1.25; white-space: nowrap; transition: transform 160ms var(--out), background-color 140ms ease, color 140ms ease; }
+.faces button:active { transform: scale(.97); }
+.faces button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+@media (hover: hover) and (pointer: fine) { .faces button:not([aria-pressed="true"]):hover { color: var(--cobalt); } }
+.experts .code { grid-column: 2; margin-top: clamp(32px, 4vw, 56px); }
+@media (prefers-reduced-motion: reduce) { .faces button { transition: none; } }
+@media (max-width: 760px), (max-aspect-ratio: 85/100) {
+  .experts { grid-template-columns: minmax(0, 1fr); }
+  .experts-head { display: contents; }
+  .expert { position: sticky; top: 84px; z-index: 1; min-height: 0; margin: 20px 0 24px; padding: 14px 16px; }
+  .expert q, .expert > code { font-size: 16px; } .notes .expert p { margin-top: 6px; font-size: 14px; }
+  .experts .code { grid-column: 1; }
+}
+@media (max-height: 640px) and (min-width: 761px) { .experts-head { top: 60px; } .experts h2 { font-size: 24px; } .notes .experts-head > p { display: none; } .expert { min-height: 0; margin-top: 14px; } }
 /* 낮은 화면: 글이 3D와 부딪히지 않게 줄인다 */
 @media (max-height: 800px) and (min-aspect-ratio: 85/100) {
   .intro { gap: 12px; } .intro .lede { font-size: 16px; line-height: 1.5; }

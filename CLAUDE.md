@@ -9,7 +9,7 @@
 - 서론·맺음말·같은 내용 재요약 금지. 진행 상황 보고는 한두 줄. 결론 먼저, 근거는 필요한 만큼만. 기술 용어·명령·에러 문구는 원문 그대로
 - 표는 3개 이상 항목을 비교할 때만. 헤딩은 답이 길 때만. 코드블록은 명령·코드에만
 - 실행 가능한 셸 명령은 코드블록으로 제시
-- 스킬·서브에이전트 사용 시 답변 끝에 한 줄로 표기 (예: `— 사용: /diagnose, Explore`). 안 쓴 스킬 정리 판단용. 아무것도 안 썼으면 생략
+- 스킬·서브에이전트 사용 시 답변 끝에 한 줄로 표기 (예: `— 사용: /diagnosing-bugs, Explore`). 안 쓴 스킬 정리 판단용. 아무것도 안 썼으면 생략
 - **최종 보고는 작업을 못 본 사람 기준**: 도구 호출·파일을 안 본 사람도 이해되게 쓴다. 작업 중 만든 약어·별칭·내부 용어를 쓰지 않는다. 서로 이어지는 설명은 끊지 말고 문장으로, 독립 항목만 개조식. 긴 작업 끝 보고 순서는 `나한테 필요한 것 → 바꾼 것 → 발견한 것`(없는 항목 생략)
 - 긴 작업은 시작 전 할 일을 한 줄로 말하고, 도구 호출 몇 번마다 진행 상황을 한 줄로 알린다
 - 조사·분석 결과는 확인 못 한 것을 표시하고 어디서 찾아봤는지 적는다
@@ -67,26 +67,32 @@
 - 스킬 라우팅 (작업 → 주인 스킬)
   - 최신 사실·도구·시장 조사, 출처 있는 비교 → `research-synthesizer`. 정식 보고서·벤치마크·의사결정 메모 → `research-report-writer`(`anthropic-skills:deep-research`는 사용자가 이름을 댈 때만)
   - 기획서·요구사항·화면 명세·IA·플로우·QA/UAT·정책 → `planning-document-writer`. 가이드·튜토리얼·온보딩·기술 문서 → `technical-writer`
-  - 이름이 정해진 문서는 그 스킬이 주인: 정식 PRD → `create-prd` · 아키텍처 결정 기록(ADR) → `documentation-and-adrs` · 출시 노트·변경 이력 → `release-notes` · 리스크 평가·등록부 → `risk-assessment` · 주간·월간 현황 보고 → `status-report`
+  - 이름이 정해진 문서는 그 스킬이 주인: 정식 PRD → `create-prd` · 아키텍처 결정 기록(ADR) → `documentation-and-adrs` · 출시 노트·변경 이력 → `release-notes` · 리스크 평가·등록부 → `risk-assessment` · 주간·월간 현황 보고 → `status-report` · 유저 스토리·백로그·인수 조건 → `user-stories` · QA 테스트 시나리오·케이스 → `test-scenarios`
+  - 기능 우선순위(RICE·Kano·MoSCoW 등) → `prioritization-frameworks` · 사용자가 계획을 파고들어 물어 달라고 할 때 → `grilling`(이때만 질문 최소화 원칙의 예외)
   - AI 도입·AX 컨설팅·PoC·로드맵·ROI → `ax-consulting-planner`
   - 파일 형식은 내용 주인 다음에: Word `anthropic-skills:docx` · 슬라이드 `anthropic-skills:pptx` · 엑셀 `anthropic-skills:xlsx` · PDF `anthropic-skills:pdf`
-  - 시스템 구조 → `system-design` · API·모듈 계약 → `api-and-interface-design` · DB → `database-schema-designer` · 인증·권한·비밀·결제 등 보안 경계 → `security-and-hardening`
-  - 원인 불명 버그·성능 저하 → `diagnose` · 여러 단계 구현·리팩터 → `incremental-implementation` · 변경 리뷰 → 내장 `code-review`, 고위험이면 `reviewer-deep`
+  - 시스템 구조 → `system-design` · API·외부 계약 → `api-and-interface-design` · 코드 안 모듈 경계·구조 정리 → `codebase-design` · DB 스키마·인덱스·마이그레이션·느린 쿼리 → `supabase-postgres-best-practices`(Postgres 기준. 다른 DB면 원칙만 쓰고 문법은 그 DB 문서로 확인) · 인증·권한·비밀·결제 등 보안 경계 → `security-and-hardening`
+  - 원인 불명 버그·성능 저하 → `diagnosing-bugs` · 느린 곳을 이미 알거나 속도 개선 자체가 목표 → `performance-optimization` · 여러 단계 구현·리팩터 → `incremental-implementation` · 테스트 먼저 작성 → `tdd` · 변경 리뷰 → 내장 `code-review`, 고위험이면 `reviewer-deep`
+  - 배포 파이프라인·품질 관문 → `ci-cd-and-automation` · 로그·지표·추적·알림 → `observability-and-instrumentation` · 운영 배포 전 점검·단계 출시·되돌리기 계획 → `shipping-and-launch`. 셋 다 실제 배포·외부 설정 변경은 §3·§4 확인 후
   - Claude API·에이전트 앱 → `claude-api` · 이미지 생성 → `gpt-image` · 차트·대시보드 → `dataviz`
 - 프론트·UI
   - 시각 콘셉트·표현적 랜딩 → `frontend-design:frontend-design`(플러그인)
   - 대략적 의도에서 동작하는 웹 제품·큰 기능까지 → `product-frontend-engineer`
   - 요구가 정해진 UI·컴포넌트 구현, 작은 레이아웃 수정 → `frontend-ui-engineering`
   - 기존 화면 평가·우선순위(수정 없이) → `frontend-design-audit`. 기존 화면의 'AI 티'를 실제로 손보기 → `unslop`
-  - 코드 수준 접근성·UX 규칙 점검 → `web-design-guidelines`. 화면 캡처·계측 → `verifier`. React/Next 성능 → `react-best-practices`(관련 규칙만)
+  - 코드 수준 접근성·UX 규칙 점검 → `web-design-guidelines`. 화면 캡처·계측 → `verifier`. 프로젝트에 검사 도구가 없어 브라우저 흐름 스크립트를 새로 쓸 때 → `webapp-testing`
+  - React: 성능 → `react-best-practices`(관련 규칙만) · 재사용 컴포넌트 API → `composition-patterns` · 페이지·상태 전환 → `react-view-transitions`
+  - 움직임·인터랙션 (하나만 고른다)
+    - 요소 하나에 움직임 넣기 → `animate` · 여러 요소가 함께 움직이는 순서 → `choreograph` · 누름 반응·호버·팝오버 같은 세부 판단 → `emil-design-eng` · 끌기·밀기·시트 → `gestures` · 휴대폰에서 앱처럼 느껴지게 → `mobile-native`
+    - GSAP을 쓰는 화면 → `gsap-core`, 순서는 `gsap-timeline`, 스크롤 장면은 `gsap-scrolltrigger`, 플러그인은 `gsap-plugins`, React 안에서는 `gsap-react`
+    - Three.js 3D → `threejs-fundamentals`, 재질·효과는 `threejs-shaders`, 클릭·끌기는 `threejs-interaction`, 느리면 `threejs-performance`. 라이브러리 없는 WebGL이면 원칙만 참고
   - 디자인 시스템 정의·문서화·감사(토큰·컴포넌트·패턴) → `design-system`. 기존 화면·CSS에서 토큰·규칙을 뽑아 DESIGN.md → `impeccable`(document·extract). 시안→구현 전달 스펙 → `design-handoff`. 팀이 보는 토큰·컴포넌트 레퍼런스 페이지 → 내장 Design System 아티팩트 타입
   - 대안 요청이면 색만이 아니라 구성·방문자 경험을 바꾼다. 실제 렌더된 데스크톱·모바일 화면으로 위계·성격을 확인한다. 후기·기관 사실·성과 수치를 지어내지 않는다. 일반적인 'AI 티' 예시를 일괄 금지로 바꾸지 않는다
   - 스택 규칙은 프로젝트가 우선: 정적 시안처럼 의존성 금지인 곳에서는 스킬의 라이브러리·프레임워크 권고를 따르지 않는다
-  - 외부 디자인 스킬 (2026-12-22 설치). 위에서 주인 스킬을 정한 뒤, 아래 공백에만 하나를 덧붙인다. 서로 겹치는 것끼리 연쇄하지 않는다
-    - 기존 화면의 시각 완성도·'AI 티' 규칙 점검, 비평, 다듬기 → `impeccable` (사용성 원칙 중심 평가는 그대로 `frontend-design-audit`; 한 요청에 둘 중 하나)
-    - 전환·누름 반응·호버 등 움직임 판단 → `emil-design-eng`. 여러 요소가 함께 움직이는 순서 → `choreograph`. 움직임 코드 검토 → `review-animations`, 어느 것을 쓸지 모를 때 → `ask-emil` (둘 다 이름을 불러야 동작)
-    - 사용자가 `/이름`으로 부를 때만 도는 스킬(설명이 세션 목록에 안 실림): `hallmark`(새 페이지), `hairline-create`·`hairline-adopt`(선 그림), `astryx`·`21st`·`21st-ai`(React 컴포넌트), `handoff`. 맞는 작업이면 직접 부르지 말고 `/이름`을 한 줄로 권한다
-    - 이 스킬들의 외부 게시·업로드·유료 생성 기능은 §3·§4대로 사용자 확인 후에만
+  - 화면을 새로 만들거나 크게 고칠 때는 주인 스킬 하나 + 필요한 움직임 스킬 하나 + 마지막 점검 하나(`web-design-guidelines` 또는 `impeccable`)까지. 겹치는 것끼리 연쇄하지 않는다
+    - 기존 화면의 시각 완성도 점검·비평·다듬기 → `impeccable` (사용성 원칙 중심 평가는 `frontend-design-audit`; 한 요청에 둘 중 하나)
+    - 사용자가 `/이름`으로 부를 때만 도는 스킬: `hallmark`(새 페이지), `review-animations`(움직임 코드 검토), `handoff`. 맞는 작업이면 직접 부르지 말고 `/이름`을 한 줄로 권한다
+    - 외부 게시·업로드·유료 생성 기능은 §3·§4대로 사용자 확인 후에만
 - 에이전트
   - 루트가 의도·권한·계획·통합·단일 쓰기 레인·최종 검증·사용자 응답을 소유
   - 단순 탐색·순차 작업은 루트에서 처리. 접수·보정·단순 작업에 서브에이전트를 쓰지 않는다

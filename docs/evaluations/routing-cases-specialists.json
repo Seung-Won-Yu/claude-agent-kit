@@ -1,0 +1,18 @@
+[
+  {"id": "S01", "prompt": "스크롤하면 제품 사진이 고정되고 글이 바뀌는 장면을 GSAP으로 만들어줘", "skill": ["gsap-scrolltrigger"]},
+  {"id": "S02", "prompt": "Three.js로 만든 3D 장면이 휴대폰에서 버벅여, 가볍게 해줘", "skill": ["threejs-performance"]},
+  {"id": "S03", "prompt": "Three.js 구슬을 마우스로 집어서 끌 수 있게 해줘", "skill": ["threejs-interaction"]},
+  {"id": "S04", "prompt": "토스트를 옆으로 밀어서 닫게 해줘, 손가락을 따라와야 해", "skill": ["gestures"]},
+  {"id": "S05", "prompt": "이 버튼에 어울리는 등장 애니메이션 하나 넣어줘", "skill": ["animate"]},
+  {"id": "S06", "prompt": "웹앱이 아이폰에서 앱처럼 안 느껴져. 입력창 누르면 확대되고 하단이 잘려", "skill": ["mobile-native"]},
+  {"id": "S07", "prompt": "Button 컴포넌트에 불리언 props가 12개야. 재사용하기 좋게 API를 다시 잡아줘", "skill": ["composition-patterns", "vercel-composition-patterns"]},
+  {"id": "S08", "prompt": "Next.js에서 목록에서 상세로 갈 때 썸네일이 이어지게 전환해줘", "skill": ["react-view-transitions", "vercel-react-view-transitions"]},
+  {"id": "S09", "prompt": "장바구니 할인 계산을 테스트부터 작성하는 방식으로 구현해줘", "skill": ["tdd"]},
+  {"id": "S10", "prompt": "GitHub Actions로 테스트 통과해야만 배포되게 파이프라인 만들어줘", "skill": ["ci-cd-and-automation"]},
+  {"id": "S11", "prompt": "서버에서 뭐가 느린지 보이게 로그랑 지표, 알림을 붙여줘", "skill": ["observability-and-instrumentation"]},
+  {"id": "S12", "prompt": "내일 운영 배포야. 배포 전 점검표랑 되돌리기 계획 만들어줘", "skill": ["shipping-and-launch"]},
+  {"id": "S13", "prompt": "첫 화면 LCP가 4초야. 2.5초 밑으로 줄여줘", "skill": ["performance-optimization", "react-best-practices"]},
+  {"id": "S14", "prompt": "예약 취소 기능을 유저 스토리랑 인수 조건으로 쪼개줘", "skill": ["user-stories"]},
+  {"id": "S15", "prompt": "백로그 기능 20개를 RICE로 우선순위 매겨줘", "skill": ["prioritization-frameworks"]},
+  {"id": "S16", "prompt": "내 출시 계획 허점이 없어질 때까지 집요하게 질문해줘", "skill": ["grilling"]}
+]

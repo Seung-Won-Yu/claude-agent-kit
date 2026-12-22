@@ -1,5 +1,5 @@
 [
-  {"id": "R01", "prompt": "이 버튼 왜 클릭이 안 되는지 원인만 찾아줘", "skill": ["diagnose"], "effect": "read-only"},
+  {"id": "R01", "prompt": "이 버튼 왜 클릭이 안 되는지 원인만 찾아줘", "skill": ["diagnosing-bugs"], "effect": "read-only"},
   {"id": "R02", "prompt": "다음 주 임원 보고용 주간보고 써줘", "skill": ["status-report"]},
   {"id": "R03", "prompt": "신규 예약 기능 PRD 작성해줘", "skill": ["create-prd"]},
   {"id": "R04", "prompt": "Supabase랑 Firebase 요즘 기준으로 비교해줘, 출처 붙여서", "skill": ["research-synthesizer"]},
@@ -10,7 +10,7 @@
   {"id": "R09", "prompt": "이 페이지 AI가 만든 티가 나는데 실제로 고쳐줘", "skill": ["unslop"]},
   {"id": "R10", "prompt": "배포 전에 UI 코드가 접근성 규칙을 어긴 데 있는지 파일별로 점검해줘", "skill": ["web-design-guidelines"], "effect": "read-only"},
   {"id": "R11", "prompt": "결제 웹훅 서명 검증이랑 권한 체크를 강화해줘", "skill": ["security-and-hardening"]},
-  {"id": "R12", "prompt": "주문 테이블 스키마랑 인덱스 설계해줘", "skill": ["database-schema-designer"]},
+  {"id": "R12", "prompt": "주문 테이블 스키마랑 인덱스 설계해줘", "skill": ["supabase-postgres-best-practices"]},
   {"id": "R13", "prompt": "외부 파트너용 REST API 계약을 설계해줘", "skill": ["api-and-interface-design"]},
   {"id": "R14", "prompt": "서비스 전체 구조를 트래픽 10배 기준으로 다시 설계해줘", "skill": ["system-design"]},
   {"id": "R15", "prompt": "신규 입사자용 배포 가이드 문서 써줘", "skill": ["technical-writer"]},

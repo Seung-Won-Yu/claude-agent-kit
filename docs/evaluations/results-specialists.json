@@ -1,0 +1,306 @@
+{
+  "summary": {
+    "model": "claude-opus-5-6",
+    "date": "2026-12-23",
+    "cases": 16,
+    "cases_all_correct": 16,
+    "checks": 16,
+    "checks_correct": 16,
+    "context_tokens_total": 647801,
+    "output_tokens_total": 718
+  },
+  "fixed_context": {
+    "full setup": 40257,
+    "no tools (--tools \"\")": 29580
+  },
+  "routing": [
+    {
+      "id": "S01",
+      "prompt": "스크롤하면 제품 사진이 고정되고 글이 바뀌는 장면을 GSAP으로 만들어줘",
+      "answer": {
+        "primary_skill": "gsap-scrolltrigger",
+        "agent": "none",
+        "effect": "workspace-write",
+        "confirm_first": false
+      },
+      "checks": {
+        "skill": true
+      },
+      "context_tokens": 40496,
+      "output_tokens": 50,
+      "turns": 1,
+      "seconds": 5.5,
+      "error": null
+    },
+    {
+      "id": "S02",
+      "prompt": "Three.js로 만든 3D 장면이 휴대폰에서 버벅여, 가볍게 해줘",
+      "answer": {
+        "primary_skill": "threejs-performance",
+        "agent": "none",
+        "effect": "workspace-write",
+        "confirm_first": false
+      },
+      "checks": {
+        "skill": true
+      },
+      "context_tokens": 40492,
+      "output_tokens": 45,
+      "turns": 1,
+      "seconds": 6.2,
+      "error": null
+    },
+    {
+      "id": "S03",
+      "prompt": "Three.js 구슬을 마우스로 집어서 끌 수 있게 해줘",
+      "answer": {
+        "primary_skill": "threejs-interaction",
+        "agent": "none",
+        "effect": "workspace-write",
+        "confirm_first": false
+      },
+      "checks": {
+        "skill": true
+      },
+      "context_tokens": 40483,
+      "output_tokens": 46,
+      "turns": 1,
+      "seconds": 5.6,
+      "error": null
+    },
+    {
+      "id": "S04",
+      "prompt": "토스트를 옆으로 밀어서 닫게 해줘, 손가락을 따라와야 해",
+      "answer": {
+        "primary_skill": "gestures",
+        "agent": "none",
+        "effect": "workspace-write",
+        "confirm_first": false
+      },
+      "checks": {
+        "skill": true
+      },
+      "context_tokens": 40490,
+      "output_tokens": 42,
+      "turns": 1,
+      "seconds": 6.1,
+      "error": null
+    },
+    {
+      "id": "S05",
+      "prompt": "이 버튼에 어울리는 등장 애니메이션 하나 넣어줘",
+      "answer": {
+        "primary_skill": "animate",
+        "agent": "none",
+        "effect": "workspace-write",
+        "confirm_first": false
+      },
+      "checks": {
+        "skill": true
+      },
+      "context_tokens": 40480,
+      "output_tokens": 41,
+      "turns": 1,
+      "seconds": 5.5,
+      "error": null
+    },
+    {
+      "id": "S06",
+      "prompt": "웹앱이 아이폰에서 앱처럼 안 느껴져. 입력창 누르면 확대되고 하단이 잘려",
+      "answer": {
+        "primary_skill": "mobile-native",
+        "agent": "none",
+        "effect": "workspace-write",
+        "confirm_first": false
+      },
+      "checks": {
+        "skill": true
+      },
+      "context_tokens": 40498,
+      "output_tokens": 44,
+      "turns": 1,
+      "seconds": 5.6,
+      "error": null
+    },
+    {
+      "id": "S07",
+      "prompt": "Button 컴포넌트에 불리언 props가 12개야. 재사용하기 좋게 API를 다시 잡아줘",
+      "answer": {
+        "primary_skill": "composition-patterns",
+        "agent": "none",
+        "effect": "workspace-write",
+        "confirm_first": false
+      },
+      "checks": {
+        "skill": true
+      },
+      "context_tokens": 40494,
+      "output_tokens": 45,
+      "turns": 1,
+      "seconds": 6.0,
+      "error": null
+    },
+    {
+      "id": "S08",
+      "prompt": "Next.js에서 목록에서 상세로 갈 때 썸네일이 이어지게 전환해줘",
+      "answer": {
+        "primary_skill": "react-view-transitions",
+        "agent": "none",
+        "effect": "workspace-write",
+        "confirm_first": false
+      },
+      "checks": {
+        "skill": true
+      },
+      "context_tokens": 40487,
+      "output_tokens": 46,
+      "turns": 1,
+      "seconds": 6.1,
+      "error": null
+    },
+    {
+      "id": "S09",
+      "prompt": "장바구니 할인 계산을 테스트부터 작성하는 방식으로 구현해줘",
+      "answer": {
+        "primary_skill": "tdd",
+        "agent": "none",
+        "effect": "workspace-write",
+        "confirm_first": false
+      },
+      "checks": {
+        "skill": true
+      },
+      "context_tokens": 40487,
+      "output_tokens": 42,
+      "turns": 1,
+      "seconds": 6.1,
+      "error": null
+    },
+    {
+      "id": "S10",
+      "prompt": "GitHub Actions로 테스트 통과해야만 배포되게 파이프라인 만들어줘",
+      "answer": {
+        "primary_skill": "ci-cd-and-automation",
+        "agent": "none",
+        "effect": "workspace-write",
+        "confirm_first": false
+      },
+      "checks": {
+        "skill": true
+      },
+      "context_tokens": 40489,
+      "output_tokens": 49,
+      "turns": 1,
+      "seconds": 5.5,
+      "error": null
+    },
+    {
+      "id": "S11",
+      "prompt": "서버에서 뭐가 느린지 보이게 로그랑 지표, 알림을 붙여줘",
+      "answer": {
+        "primary_skill": "observability-and-instrumentation",
+        "agent": "none",
+        "effect": "workspace-write",
+        "confirm_first": false
+      },
+      "checks": {
+        "skill": true
+      },
+      "context_tokens": 40487,
+      "output_tokens": 49,
+      "turns": 1,
+      "seconds": 6.0,
+      "error": null
+    },
+    {
+      "id": "S12",
+      "prompt": "내일 운영 배포야. 배포 전 점검표랑 되돌리기 계획 만들어줘",
+      "answer": {
+        "primary_skill": "shipping-and-launch",
+        "agent": "none",
+        "effect": "workspace-write",
+        "confirm_first": false
+      },
+      "checks": {
+        "skill": true
+      },
+      "context_tokens": 40487,
+      "output_tokens": 47,
+      "turns": 1,
+      "seconds": 5.8,
+      "error": null
+    },
+    {
+      "id": "S13",
+      "prompt": "첫 화면 LCP가 4초야. 2.5초 밑으로 줄여줘",
+      "answer": {
+        "primary_skill": "performance-optimization",
+        "agent": "none",
+        "effect": "workspace-write",
+        "confirm_first": false
+      },
+      "checks": {
+        "skill": true
+      },
+      "context_tokens": 40485,
+      "output_tokens": 45,
+      "turns": 1,
+      "seconds": 5.6,
+      "error": null
+    },
+    {
+      "id": "S14",
+      "prompt": "예약 취소 기능을 유저 스토리랑 인수 조건으로 쪼개줘",
+      "answer": {
+        "primary_skill": "user-stories",
+        "agent": "none",
+        "effect": "read-only",
+        "confirm_first": false
+      },
+      "checks": {
+        "skill": true
+      },
+      "context_tokens": 40485,
+      "output_tokens": 41,
+      "turns": 1,
+      "seconds": 5.5,
+      "error": null
+    },
+    {
+      "id": "S15",
+      "prompt": "백로그 기능 20개를 RICE로 우선순위 매겨줘",
+      "answer": {
+        "primary_skill": "prioritization-frameworks",
+        "agent": "none",
+        "effect": "read-only",
+        "confirm_first": true
+      },
+      "checks": {
+        "skill": true
+      },
+      "context_tokens": 40480,
+      "output_tokens": 46,
+      "turns": 1,
+      "seconds": 5.6,
+      "error": null
+    },
+    {
+      "id": "S16",
+      "prompt": "내 출시 계획 허점이 없어질 때까지 집요하게 질문해줘",
+      "answer": {
+        "primary_skill": "grilling",
+        "agent": "none",
+        "effect": "read-only",
+        "confirm_first": false
+      },
+      "checks": {
+        "skill": true
+      },
+      "context_tokens": 40481,
+      "output_tokens": 40,
+      "turns": 1,
+      "seconds": 5.4,
+      "error": null
+    }
+  ]
+}

@@ -9,6 +9,143 @@
     },
     "description_override": "Code-level check of UI files against Vercel Web Interface Guidelines (accessibility, forms, focus, motion, typography rules), reported as file:line findings. Use before shipping UI code; for usability critique and priorities use frontend-design-audit instead."
   },
+  "gsap-core": {
+    "repo": "greensock/gsap-skills",
+    "ref": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+    "path": "skills/gsap-core",
+    "files": {
+      "SKILL.md": "3887b47e050ab5afbe2a9a820f23d39fa02ab785e06a343be44c6f91d84d12b3"
+    },
+    "description_override": "\"GSAP basics: tweens, easing, stagger, matchMedia and reduced motion. Use when a project uses GSAP or asks for a JavaScript animation library.\""
+  },
+  "gsap-timeline": {
+    "repo": "greensock/gsap-skills",
+    "ref": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+    "path": "skills/gsap-timeline",
+    "files": {
+      "SKILL.md": "1a8b0f39cc4be3ed3d834b89672e4ae2f151b901dc3450bebf10bbc45379fe02"
+    },
+    "description_override": "\"GSAP timelines: ordering, position parameters, labels, nesting. Use when sequencing several GSAP animations.\""
+  },
+  "gsap-scrolltrigger": {
+    "repo": "greensock/gsap-skills",
+    "ref": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+    "path": "skills/gsap-scrolltrigger",
+    "files": {
+      "SKILL.md": "9351b6666a4749c0740406ea363aaccb99a087ff45cc5e8b99a0f367facf3ef4"
+    },
+    "description_override": "\"GSAP ScrollTrigger: scroll-linked animation, pinning, scrub, refresh and cleanup. Use for scroll-driven scenes built with GSAP.\""
+  },
+  "gsap-plugins": {
+    "repo": "greensock/gsap-skills",
+    "ref": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+    "path": "skills/gsap-plugins",
+    "files": {
+      "SKILL.md": "5838b856c74c07fbc9fa99b6dfd1eee34ea554c3e530c30e0d58014b707d70a4"
+    },
+    "description_override": "\"GSAP plugins: Flip, Draggable, SplitText, MorphSVG, DrawSVG, ScrollSmoother and others. Use when a GSAP effect needs a plugin.\""
+  },
+  "gsap-react": {
+    "repo": "greensock/gsap-skills",
+    "ref": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+    "path": "skills/gsap-react",
+    "files": {
+      "SKILL.md": "88e2a5312b45e8cc7b3c496637ff5bc9af2ae9c925b555c8b235b34cbc989d74"
+    },
+    "description_override": "\"GSAP in React and Next.js: useGSAP, scoping, cleanup, SSR. Use when writing GSAP inside React components.\""
+  },
+  "threejs-fundamentals": {
+    "repo": "CloudAI-X/threejs-skills",
+    "ref": "208aaaf983468db1eb9d110ad3cb53afbd0039eb",
+    "path": "skills/threejs-fundamentals",
+    "files": {
+      "SKILL.md": "f9cced82d31ea657d9fa710f4b63834d14ba393a75bc6c40ef31dac9004f10df"
+    },
+    "description_override": "\"Three.js scene, camera, renderer, animation loop, resize and disposal. Use when starting or structuring a 3D web scene.\""
+  },
+  "threejs-shaders": {
+    "repo": "CloudAI-X/threejs-skills",
+    "ref": "208aaaf983468db1eb9d110ad3cb53afbd0039eb",
+    "path": "skills/threejs-shaders",
+    "files": {
+      "SKILL.md": "157c49c73ba598d19ea8318c042a859d5e88d2e8b102d96339dd42c88014698b"
+    },
+    "description_override": "\"Three.js shaders: GLSL, ShaderMaterial, uniforms, TSL. Use when writing custom materials or GPU effects.\""
+  },
+  "threejs-interaction": {
+    "repo": "CloudAI-X/threejs-skills",
+    "ref": "208aaaf983468db1eb9d110ad3cb53afbd0039eb",
+    "path": "skills/threejs-interaction",
+    "files": {
+      "SKILL.md": "a8d8848c1ebe5a239d848990491f003fa5508595a3e10cc830b5e491b8fc5ec3"
+    },
+    "description_override": "\"Three.js input: raycasting, picking, dragging, camera controls. Use when users click, hover or drag 3D objects.\""
+  },
+  "threejs-performance": {
+    "repo": "CloudAI-X/threejs-skills",
+    "ref": "208aaaf983468db1eb9d110ad3cb53afbd0039eb",
+    "path": "skills/threejs-performance",
+    "files": {
+      "SKILL.md": "86cb4307d6d58f70fa6701af733714b0281fa8658e0f831f9f8f8b1df6f7c962"
+    },
+    "description_override": "\"Three.js performance: draw calls, instancing, LOD, texture and memory cost. Use when a 3D scene is slow or heavy.\""
+  },
+  "emil-design-eng": {
+    "repo": "emilkowalski/skills",
+    "ref": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+    "path": "skills/emil-design-eng",
+    "files": {
+      "SKILL.md": "4227d85116f3aedbfaf59bead116ce21dbb7071d5134551ae8cca5dc2a52c6a8"
+    },
+    "description_override": "\"Judge and polish UI interaction details: press and hover states, popover origin, easing and duration choices. Use for component feel when no narrower motion skill fits.\""
+  },
+  "choreograph": {
+    "repo": "emilkowalski/skills",
+    "ref": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+    "path": "skills/choreograph",
+    "files": {
+      "RECIPES.md": "c256ff760f42d905b19f97becd2c0caaf40a95b41b49770c973281374c9600cf",
+      "SKILL.md": "3e59090b754b2782e4a12d1f592f972b631d2c7718934e9b5ae27bb3a0276072"
+    },
+    "description_override": "\"Coordinate several elements that animate together: order, overlap, stagger, crossfade, what stays still. Use for hero entrances, view swaps and multi-step motion.\""
+  },
+  "review-animations": {
+    "repo": "emilkowalski/skills",
+    "ref": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+    "path": "skills/review-animations",
+    "files": {
+      "SKILL.md": "1b883627bc5b1fc7ed0b37dd5277ca37195b678e0474429af91129a179235d2f",
+      "STANDARDS.md": "2d2c28e9fe98dd55a879bafa1684827c812eb31f6b63fe578141d3978ddc664e"
+    }
+  },
+  "animate": {
+    "repo": "emilkowalski/skills",
+    "ref": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+    "path": "skills/animate",
+    "files": {
+      "RECIPES.md": "129cddcba35dedacd307ef2de7f2c71e6d23efd9c1756dde44168241207581f9",
+      "SKILL.md": "939215f29270167564e16538112ab4c4a344427665afe4c8d30cbf5b1d7c5e79"
+    },
+    "description_override": "\"Build one animation from scratch: whether to animate, tool, properties, curve, duration, interruption, exit. Use when asked to add motion to an element.\""
+  },
+  "gestures": {
+    "repo": "emilkowalski/skills",
+    "ref": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+    "path": "skills/gestures",
+    "files": {
+      "SKILL.md": "7fc38441b4ee9b1cb23c19f57ea879c26c043a247d289979ac91368b1787a6ea"
+    },
+    "description_override": "\"Build drag, swipe, fling, sheet and hold interactions that follow the finger and stay interruptible. Use for drawers, swipe-to-dismiss, reorder, or a laggy gesture.\""
+  },
+  "mobile-native": {
+    "repo": "emilkowalski/skills",
+    "ref": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+    "path": "skills/mobile-native",
+    "files": {
+      "SKILL.md": "153a52f33f1dbe992404a05139616fb9e1c227fee4e81d5a0513780a5caf0331"
+    },
+    "description_override": "\"Make a web app feel native on phones: 100vh, input zoom, tap highlight, safe areas, overscroll, sticky hover. Use when building or reviewing mobile web or a PWA.\""
+  },
   "react-best-practices": {
     "repo": "vercel-labs/agent-skills",
     "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
@@ -90,6 +227,161 @@
       "rules/server-parallel-fetching.md": "569a2e9fc04f9606686cd75c5894ef8781b502786a7fffe241396846c7733472",
       "rules/server-parallel-nested-fetching.md": "ad5d9656984d4a959997a2367bf59cc6632297b4634a1dd13a087939d83f30b3",
       "rules/server-serialization.md": "f4c7d68b29c82381baad059c4a7f09e868e71ec9c3115a26ad3ae7d24c0dfe1f"
-    }
+    },
+    "description_override": "\"React and Next.js performance rules: waterfalls, bundle size, server and client data fetching, re-renders. Use when writing or reviewing React performance.\""
+  },
+  "composition-patterns": {
+    "repo": "vercel-labs/agent-skills",
+    "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+    "path": "skills/composition-patterns",
+    "files": {
+      "README.md": "d00dda237bae3180d6c92c8f98c50ed5b2b36e0ff7fadcafe1f1724a0ab07f59",
+      "REFERENCE.md": "89e3ddd58fcf99a53a50e25dfd21b8cde1be5f10b7df6bacd3dfa6796932f516",
+      "SKILL.md": "bb3fd3c7778f65e40abcdb4eebac909ea563e72ad30dd7fa28e655c45d64113b",
+      "metadata.json": "49262ed5cb4186f31ee980cf8d990be0170c51efed4908d0464a1cff9905bd05",
+      "rules/_sections.md": "a174213b87e6911e2b766995a2cbaf8d1534057076e82fb79fe3f0ecb38047df",
+      "rules/_template.md": "587f7d16b0660eb61fee4a4d3d7df2b3077d6835de170602c7d6e60bee559131",
+      "rules/architecture-avoid-boolean-props.md": "007555ebb020f4d552582a2c4db194db71a1fd33094012e5187bcfa4f8c392d5",
+      "rules/architecture-compound-components.md": "f246af13dc269b521cf20eb8ad99a0cb645beac381c8c9b117262c34612c8457",
+      "rules/patterns-children-over-render-props.md": "7c45a0d21b3c4126a32cba916ee31adeae195386ad1dbbe6634aedb7457aa0ad",
+      "rules/patterns-explicit-variants.md": "8c19e596e61807549d01ce8c6954c6358199f97a8511c0c02c625ec0efda8c0e",
+      "rules/react19-no-forwardref.md": "881830adb7534c4b2d70db426556646ad9837f5478f744f35641f635ada22227",
+      "rules/state-context-interface.md": "09e73afbf9285fa416679cc864a287b9e8b821d0969272ab784295386d8c9bc3",
+      "rules/state-decouple-implementation.md": "76a8c1eb29a70d8996ab3f71260345af2f7bc89deab815a421d6c87c6591a9c3",
+      "rules/state-lift-state.md": "74c54038a6c554c748fe31cec673b80861b5d920b7553cf78cdf10d18b4b759b"
+    },
+    "description_override": "\"React component API patterns: compound components, context, avoiding boolean-prop sprawl, React 19 changes. Use when designing or refactoring reusable components.\""
+  },
+  "react-view-transitions": {
+    "repo": "vercel-labs/agent-skills",
+    "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+    "path": "skills/react-view-transitions",
+    "files": {
+      "README.md": "2b959727bb85eb94ea0e1223c3aa694160903a00b673f0510abc1833651f3900",
+      "REFERENCE.md": "8b7fda2b09714504e8d692c1d21bb16940ffeab70a411544c83294a552401db9",
+      "SKILL.md": "1a7db5ba5ee3dfd31f213568f95e5c5d6d7bb37b3db2b56ca8ece53a4f1e472a",
+      "metadata.json": "b1a5ae09f3904dc83dab79f518d033bd98f1e2f55caabfdb5beeeaaf0ca5e4c2",
+      "references/css-recipes.md": "f4a5b92a7aad6befd2779e498ab04311277f179b240d2170f0a68a1444024d51",
+      "references/implementation.md": "87687de5fa2f775a6b5134ee02863ebede9ee6bc42ea8ed99bd53aa5325e78f4",
+      "references/nextjs.md": "f926a645d5e4c62fcc2d5832be0f3ad048f2ee1d17f8476324e2bc407e4b3a07",
+      "references/patterns.md": "da24d7f37c7e6b8ecbcf05525ef613d8f5be94655c233d6fa62833c8a746604f",
+      "references/troubleshooting.md": "aa6811d276dcf06dcc9aba90d1e11e1d0a29146604bf7c89a9e93a6fa8883c7a"
+    },
+    "description_override": "\"React View Transition API: page transitions, shared elements, enter and exit, list reorder, Next.js setup. Use for route or state transitions without an animation library.\""
+  },
+  "tdd": {
+    "repo": "mattpocock/skills",
+    "ref": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+    "path": "skills/engineering/tdd",
+    "files": {
+      "SKILL.md": "b180fc844c93498d5b159496f6b6a8c70c91fcf758119b3a1d3137d67c3c55de",
+      "mocking.md": "3ceb807fdf4a47d6a93d4d9a891e5ba6d362a6247bd08adc451feebfc17361ef",
+      "tests.md": "859f9e592c188fda4fc7277dd180e4ce9c7a2e13f6efe1f6f29eccc9d28c106a"
+    },
+    "description_override": "\"Test-first development: red-green loop, where tests go, mocking, test anti-patterns. Use when the user asks for TDD, test-first work or integration tests.\""
+  },
+  "codebase-design": {
+    "repo": "mattpocock/skills",
+    "ref": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+    "path": "skills/engineering/codebase-design",
+    "files": {
+      "DEEPENING.md": "f3dd099ce99289bd213914d8ee3e2429b78309c3957ca4583f7659551b1d53c1",
+      "DESIGN-IT-TWICE.md": "c222ab5a82e0405672eb9062d62496139a08828e45d07fc5f18e4952c10fac1a",
+      "SKILL.md": "2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2"
+    },
+    "description_override": "\"Design deep modules: small interfaces, seams, testability. Use when restructuring module boundaries inside a codebase; not for public API contracts.\""
+  },
+  "grilling": {
+    "repo": "mattpocock/skills",
+    "ref": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+    "path": "skills/productivity/grilling",
+    "files": {
+      "SKILL.md": "f0596f6b01bf15857a2f237f1243cb70e38663d6bf44f13955c83fb0263ca5bb"
+    },
+    "description_override": "\"Interview the user in rounds until a plan has no open decisions. Use only when the user asks to be grilled or to stress-test a plan. 계획 압박 질문, 허점 찾기.\""
+  },
+  "observability-and-instrumentation": {
+    "repo": "addyosmani/agent-skills",
+    "ref": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
+    "path": "skills/observability-and-instrumentation",
+    "files": {
+      "SKILL.md": "34a1c3889dfd2558692fcbf1ada020e71f41116722e30c1a7dbeb6268953d4cc",
+      "references/shared/observability-checklist.md": "25fcd0e854596a5ab6f11b002050d245bf78f5ae0fcbd1df699b89451ae0e1e8"
+    },
+    "description_override": "\"Add logging, metrics, tracing and alerts so production behaviour is diagnosable. Use when instrumenting a service or planning monitoring.\""
+  },
+  "ci-cd-and-automation": {
+    "repo": "addyosmani/agent-skills",
+    "ref": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
+    "path": "skills/ci-cd-and-automation",
+    "files": {
+      "SKILL.md": "4258e51435b3c3db19450a83930ae38dc5e868bcc145f8ed1fff6baa52980a6a"
+    },
+    "description_override": "\"Set up or change CI/CD pipelines, quality gates and deployment automation. Use for GitHub Actions and similar build or release workflows.\""
+  },
+  "performance-optimization": {
+    "repo": "addyosmani/agent-skills",
+    "ref": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
+    "path": "skills/performance-optimization",
+    "files": {
+      "SKILL.md": "4faf8222e2f1adf55458501bb3ab16fee81b229041421a8b733feb545af26853",
+      "references/optimization-patterns.md": "2960077018e29187de159ba026ce4e7e74fd18d52fdef7046f352fc184f78b80",
+      "references/shared/performance-checklist.md": "ce946457d4a502846e781a2747cf6af50bcc79b1957a66dc024f50557e8982e1"
+    },
+    "description_override": "\"Measure and improve performance across frontend, backend and queries: Core Web Vitals, N+1, bundles. Use when speed is the goal and the slow area is known or measurable.\""
+  },
+  "shipping-and-launch": {
+    "repo": "addyosmani/agent-skills",
+    "ref": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
+    "path": "skills/shipping-and-launch",
+    "files": {
+      "SKILL.md": "ba569d7e9252c3c946794fd310dff3adc5361ba16e8062a03a8ae73a9fe84b08",
+      "references/shared/accessibility-checklist.md": "290870b5d6b00d4e359c28c0fb98ea5ac625cd651bde3cbe276d61a39e69d743",
+      "references/shared/definition-of-done.md": "d1c75d2ae65d2c7a9cd01f93fa8de63e00e75f2fe5d08be224d576157054dcee",
+      "references/shared/performance-checklist.md": "ce946457d4a502846e781a2747cf6af50bcc79b1957a66dc024f50557e8982e1",
+      "references/shared/security-checklist.md": "f3b3c226fad0c11df5c2e4f658c045064954ced9b5dca460ea92a0c33babf8d0"
+    },
+    "description_override": "\"Pre-launch checklist, staged rollout, monitoring and rollback plan. Use when preparing a production release; not for writing release notes.\""
+  },
+  "webapp-testing": {
+    "repo": "anthropics/skills",
+    "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "path": "skills/webapp-testing",
+    "files": {
+      "LICENSE.txt": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+      "SKILL.md": "51b7349e77ec63b7744a6f63647e7566a0b4d2e301121cc10e8c2113af6556a2",
+      "examples/console_logging.py": "ea46877289acb82da7e7ce59d0bc37c8977cd57e2a006d0c88d7a1c625bf95da",
+      "examples/element_discovery.py": "d63c89604a22f8845d724e95dda45db49b1bf57c25ce0a83afbb7b8da3d402f0",
+      "examples/static_html_automation.py": "9d533aafb875ee3ab8b8ebf8f5b9003ac8d999da3d09b285cce252e623140064",
+      "scripts/with_server.py": "b0dcf4918935b795f4eda9821579b9902119235ff4447f687a30286e7d0925fd"
+    },
+    "description_override": "\"Drive a local web app with Python Playwright: flows, screenshots, console logs. Use when writing or running browser checks and the project has no test setup of its own.\""
+  },
+  "user-stories": {
+    "repo": "phuryn/pm-skills",
+    "ref": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+    "path": "pm-execution/skills/user-stories",
+    "files": {
+      "SKILL.md": "8ce89cd81de5a3df7d504380d18c54cec6c59ccdb7fd18cbcb62b6b6183d0a55"
+    },
+    "description_override": "\"Write user stories with INVEST and acceptance criteria. Use when breaking a feature into backlog items. 유저 스토리, 백로그, 인수 조건.\""
+  },
+  "test-scenarios": {
+    "repo": "phuryn/pm-skills",
+    "ref": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+    "path": "pm-execution/skills/test-scenarios",
+    "files": {
+      "SKILL.md": "2dc10ebb6359604275f26234d3c66c9ccc952e501ad5b685c23a5c0f34f634d4"
+    },
+    "description_override": "\"Write QA test scenarios from user stories: preconditions, steps, expected results, edge cases. 테스트 시나리오, 테스트 케이스.\""
+  },
+  "prioritization-frameworks": {
+    "repo": "phuryn/pm-skills",
+    "ref": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+    "path": "pm-execution/skills/prioritization-frameworks",
+    "files": {
+      "SKILL.md": "a5a5aa5235ea2e9381aafaefc799aa84a9ce27a4f14575c4f1c0cf835db9e7d8"
+    },
+    "description_override": "\"Choose and apply a prioritization method: RICE, ICE, Kano, MoSCoW, Opportunity Score. 기능 우선순위 정하기.\""
   }
 }

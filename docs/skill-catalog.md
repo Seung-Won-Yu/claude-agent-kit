@@ -7,10 +7,9 @@
 | `api-and-interface-design` | Design or review an API, module boundary, type contract, REST endpoint, or GraphQL schema. | 자동 |
 | `ax-consulting-planner` | Plan AI transformation or AX consulting: AI 도입/전환, 업무 자동화, agent adoption, PoC, roadmap, architecture, ROI, and delivery planning for a business workflow. | 자동 |
 | `create-prd` | Create or review a formal Product Requirements Document. | 자동 |
-| `database-schema-designer` | Design or optimize a SQL/NoSQL schema, relationships, indexes, constraints, ERD, or migration. | 자동 |
 | `design-handoff` | Generate developer handoff specs from a design. | 자동 |
 | `design-system` | Audit, document, or extend your design system. | 자동 |
-| `diagnose` | Diagnose a bug, failure, crash, or performance regression using available evidence; reproduce and verify where feasible, and fix only within the user's authorized scope. | 자동 |
+| `diagnosing-bugs` | Diagnose a hard bug, crash, flaky failure or performance regression through a tight reproduction loop; fix only when the user asked for a fix. | 자동 |
 | `documentation-and-adrs` | Record an architectural decision, tradeoff, public-API change, or repository convention as an ADR or focused engineering document. | 자동 |
 | `frontend-design-audit` | Audit an existing frontend, component, flow, or live site and prioritize UI/UX improvements. | 자동 |
 | `frontend-ui-engineering` | Implement a specified interface, component, layout, interaction, or state flow at production quality. | 자동 |
@@ -25,6 +24,7 @@
 | `risk-assessment` | Identify, rank, and mitigate operational risks for a project, vendor, process, or decision. | 자동 |
 | `security-and-hardening` | Review or harden auth, permissions, secrets, tenant isolation, payments, webhooks, sensitive data, or untrusted input. | 자동 |
 | `status-report` | Generate a project status report with KPIs, risks, decisions needed and next priorities. | 자동 |
+| `supabase-postgres-best-practices` | Design or change a Postgres database: tables, column types, constraints, indexes, migrations, RLS, slow queries, connections and locks. | 자동 |
 | `system-design` | Design or evaluate whole-system architecture, service boundaries, scaling, reliability, data flow, and major tradeoffs. | 자동 |
 | `technical-writer` | Write structured technical documentation such as user guides, how-to articles, architecture docs, onboarding, tutorials, API explanations, or knowledge-base content. | 자동 |
 

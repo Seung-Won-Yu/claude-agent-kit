@@ -27,7 +27,7 @@ Do not jump from "AI 도입" to implementation. First identify the workflow, bus
 - Use-case discovery and prioritization -> score directly using the bundled playbook; add a dedicated risk-analysis section when operational risk analysis is an explicit deliverable.
 - PRD, requirements, flowchart, feature spec, screen flow, API/DB docs -> `planning-document-writer`.
 - Product/service planning -> `planning-document-writer`.
-- System architecture, service boundaries, API contracts, DB design -> `system-design`, `api-and-interface-design`, `database-schema-designer`.
+- System architecture, service boundaries, API contracts, DB design -> `system-design`, `api-and-interface-design`, `supabase-postgres-best-practices`.
 - OpenAI API, ChatGPT Apps, agents, MCP, or model/tool choices -> `claude-api` for Claude/Anthropic work, otherwise official vendor documentation via web research.
 - Implementation planning -> `incremental-implementation`.
 - Change adoption, stakeholders, risks, rollout -> handle the operating model directly; add a dedicated risk-analysis section when risk is a primary deliverable.

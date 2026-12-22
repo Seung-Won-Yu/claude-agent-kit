@@ -170,6 +170,22 @@
   ["#e8640a", "#0b7f3a", "#6a2bd9", "#e0246c", "#1f3df0"].forEach(function (c, i) { var li = make("li", data.skills[i].group); li.style.setProperty("--c", c); $("groups").appendChild(li); });
   choose(items.findIndex(function (k) { return k.name === "risk-assessment"; }), true);
 
+  /* 전문가 스킬 색인: 이름을 누르면 요청 예시와 출처가 바뀐다 */
+  var chosen;
+  function meet(item, button) {
+    if (chosen) chosen.setAttribute("aria-pressed", "false"); button.setAttribute("aria-pressed", "true"); chosen = button;
+    var link = make("a", item.repo); link.href = item.url;
+    var from = make("p", "", "from"); from.append(link, " 별 " + item.stars + "k");
+    var say = item.ask ? make("q", item.ask) : make("code", item.name === "review-animations" ? "/review-animations" : item.name); if (!item.ask) say.translate = false;
+    $("expert").replaceChildren(say, make("p", item.does), from);
+  }
+  data.experts.forEach(function (g) {
+    var box = make("div"); box.setAttribute("role", "group"); box.setAttribute("aria-label", g.group); box.appendChild(make("h3", g.group));
+    var list = make("div", "", "faces");
+    g.items.forEach(function (item) { var b = make("button", item.short); b.type = "button"; b.setAttribute("aria-pressed", "false"); b.addEventListener("click", function () { meet(item, b); }); list.appendChild(b); if (item.name === "gestures") meet(item, b); });
+    box.appendChild(list); $("roster").appendChild(box);
+  });
+
   data.requests.forEach(function (r) { var tr = make("tr"); [r.prompt, owner(r), EFFECT[r.effect], r.confirm ? "예" : "아니요"].forEach(function (t) { tr.appendChild(make("td", t)); }); $("all").appendChild(tr); });
 
   /* 메뉴: 구역 위치는 크기가 바뀔 때만 잰다 */
@@ -186,7 +202,7 @@
   var watch; function band() {
     if (watch) watch.disconnect(); crossing.clear();
     watch = new IntersectionObserver(function (list) { list.forEach(function (e) { if (e.isIntersecting) crossing.add(e.target); else crossing.delete(e.target); }); header.classList.toggle("under", crossing.size > 0); }, { rootMargin: "0px 0px -" + Math.max(0, innerHeight - 70) + "px 0px" });
-    document.querySelectorAll("h2:not(.solid), .lede, .code, .sheet, .notes p, .scene .row").forEach(function (el) { watch.observe(el); });
+    document.querySelectorAll("h2:not(.solid), .lede, .code, .sheet, .notes p, .roster, .scene .row").forEach(function (el) { watch.observe(el); });
   }
   new ResizeObserver(function () { measure(); band(); }).observe(document.body);
   addEventListener("resize", band); addEventListener("scroll", where, { passive: true }); measure();

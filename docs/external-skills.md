@@ -2,53 +2,104 @@
 
 이 저장소에 파일을 넣지 않은 스킬입니다. 각자 관리하는 곳에서 따로 설치하고, 여기서는 어떤 일에 쓰는지와 다른 스킬과의 경계만 정합니다.
 
-## 커밋을 고정해 설치하는 2개
+## 커밋을 고정해 설치하는 30개
 
 ```bash
-python3 scripts/install-specialists.py
-python3 scripts/install-specialists.py --apply
+python3 scripts/install-specialists.py          # 확인만
+python3 scripts/install-specialists.py --apply  # 설치
 ```
 
-로그인한 GitHub CLI가 필요합니다. [고정 목록](../scripts/specialists.lock.json)에 커밋과 파일별 SHA-256이 있고, 설치기는 해시가 맞는 파일만 씁니다. 받은 파일을 실행하지 않습니다.
+로그인한 GitHub CLI가 필요합니다. [고정 목록](../scripts/specialists.lock.json)에 커밋과 파일별 SHA-256이 있고, 설치기는 해시가 맞는 파일만 씁니다. 받은 파일을 실행하지 않습니다. 스킬 설명은 매 세션 컨텍스트에 실리므로 대부분 짧은 설명으로 바꿔 씁니다.
+
+### 움직임
 
 | 스킬 | 담당 | 출처 |
 | --- | --- | --- |
-| `web-design-guidelines` | UI 코드를 Vercel 웹 인터페이스 규칙에 대조해 `file:line`으로 보고 | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/web-design-guidelines) |
-| `react-best-practices` | React·Next.js 성능 규칙. 관련 규칙만 참고 | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices), MIT |
+| `animate` | 요소 하나를 움직일지부터 정하고 도구, 곡선, 시간, 끝나는 방식까지 구현합니다. | [emilkowalski/skills](https://github.com/emilkowalski/skills/tree/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/animate), MIT |
+| `choreograph` | 여러 요소가 함께 움직일 때 무엇이 먼저 가고 무엇이 멈춰 있을지 정합니다. | [emilkowalski/skills](https://github.com/emilkowalski/skills/tree/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/choreograph), MIT |
+| `emil-design-eng` | 버튼 반응, 팝오버 위치, 전환 속도 같은 작은 감각을 다듬습니다. | [emilkowalski/skills](https://github.com/emilkowalski/skills/tree/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/emil-design-eng), MIT |
+| `gestures` | 손가락을 그대로 따라오고 중간에 다시 잡을 수 있는 조작을 만듭니다. | [emilkowalski/skills](https://github.com/emilkowalski/skills/tree/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/gestures), MIT |
+| `mobile-native` | 입력창 확대, 잘리는 하단, 눌림 자국처럼 웹 티가 나는 곳을 고칩니다. | [emilkowalski/skills](https://github.com/emilkowalski/skills/tree/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/mobile-native), MIT |
+| `review-animations` | 움직임 코드를 읽고 고칠 곳을 짚습니다. 이름을 불러야 실행됩니다. | [emilkowalski/skills](https://github.com/emilkowalski/skills/tree/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/review-animations), MIT |
+| `gsap-core` | GSAP으로 움직이는 기본 문법과 움직임 줄이기 설정을 다룹니다. | [greensock/gsap-skills](https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-core), MIT |
+| `gsap-timeline` | 여러 동작을 한 시간표에 올려 순서와 겹침을 맞춥니다. | [greensock/gsap-skills](https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-timeline), MIT |
+| `gsap-scrolltrigger` | 스크롤에 맞춰 고정되고 바뀌는 장면을 만듭니다. | [greensock/gsap-skills](https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-scrolltrigger), MIT |
+| `gsap-plugins` | 글자 쪼개기, 선 그리기, 위치 바꾸기 같은 효과를 붙입니다. | [greensock/gsap-skills](https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-plugins), MIT |
+| `gsap-react` | React 안에서 GSAP을 쓰고 깨끗이 정리하는 방법을 다룹니다. | [greensock/gsap-skills](https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-react), MIT |
 
-`web-design-guidelines`는 2026-11-09 이후 판부터 규칙을 스킬 안에 고정해 담습니다. 그 전 판은 실행할 때마다 GitHub에서 규칙을 받아 따랐으므로 옛 판을 쓰고 있다면 갱신하세요.
+### 3D
 
-## 각자 설치하는 디자인 스킬
+| 스킬 | 담당 | 출처 |
+| --- | --- | --- |
+| `threejs-fundamentals` | Three.js로 장면, 카메라, 조명 틀을 세우고 정리합니다. | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills/tree/208aaaf983468db1eb9d110ad3cb53afbd0039eb/skills/threejs-fundamentals), MIT |
+| `threejs-shaders` | 유리, 물결처럼 직접 짠 재질과 효과를 만듭니다. | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills/tree/208aaaf983468db1eb9d110ad3cb53afbd0039eb/skills/threejs-shaders), MIT |
+| `threejs-interaction` | 3D 물체를 누르고, 집고, 돌리게 합니다. | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills/tree/208aaaf983468db1eb9d110ad3cb53afbd0039eb/skills/threejs-interaction), MIT |
+| `threejs-performance` | 휴대폰에서도 버벅이지 않게 그리는 양과 메모리를 줄입니다. | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills/tree/208aaaf983468db1eb9d110ad3cb53afbd0039eb/skills/threejs-performance), MIT |
 
-`CLAUDE.md` §7은 프론트 작업의 주인 스킬을 먼저 정하고, 아래 스킬은 빈 부분에만 하나를 덧붙이도록 정합니다.
+### React와 화면
+
+| 스킬 | 담당 | 출처 |
+| --- | --- | --- |
+| `react-best-practices` | Vercel이 정리한 React·Next.js 성능 규칙을 적용합니다. | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices), 스킬 머리말에 MIT |
+| `composition-patterns` | 옵션이 불어난 컴포넌트를 조립해서 쓰는 구조로 바꿉니다. | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/composition-patterns), 스킬 머리말에 MIT |
+| `react-view-transitions` | 목록에서 상세로 이어지는 전환을 브라우저 기능으로 만듭니다. | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-view-transitions), 스킬 머리말에 MIT |
+| `web-design-guidelines` | 접근성과 입력, 초점 규칙을 어긴 줄을 찾아 줍니다. | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/web-design-guidelines), 라이선스 표기 없음 |
+| `webapp-testing` | 실제 브라우저를 띄워 흐름을 눌러 보고 화면을 남깁니다. | [anthropics/skills](https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing), 폴더의 LICENSE.txt |
+
+### 서버와 배포
+
+| 스킬 | 담당 | 출처 |
+| --- | --- | --- |
+| `codebase-design` | 코드 안의 경계를 다시 나눠 고치고 시험하기 쉽게 만듭니다. | [mattpocock/skills](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/codebase-design), MIT |
+| `tdd` | 실패하는 테스트를 먼저 쓰고 통과할 만큼만 구현합니다. | [mattpocock/skills](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/tdd), MIT |
+| `performance-optimization` | 먼저 재고, 가장 느린 곳부터 줄이고, 다시 잽니다. | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/6d9652ef3c1d10676d2bd61284e66c86cd3c6b41/skills/performance-optimization), MIT |
+| `observability-and-instrumentation` | 운영 중인 서비스에서 무슨 일이 있었는지 보이게 합니다. | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/6d9652ef3c1d10676d2bd61284e66c86cd3c6b41/skills/observability-and-instrumentation), MIT |
+| `ci-cd-and-automation` | 검사를 통과해야만 배포되는 파이프라인을 만듭니다. | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/6d9652ef3c1d10676d2bd61284e66c86cd3c6b41/skills/ci-cd-and-automation), MIT |
+| `shipping-and-launch` | 배포 전 점검표, 단계 출시, 되돌리기 계획을 세웁니다. | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/tree/6d9652ef3c1d10676d2bd61284e66c86cd3c6b41/skills/shipping-and-launch), MIT |
+
+### 기획
+
+| 스킬 | 담당 | 출처 |
+| --- | --- | --- |
+| `user-stories` | 기능을 백로그에 넣을 이야기와 인수 조건으로 쪼갭니다. | [phuryn/pm-skills](https://github.com/phuryn/pm-skills/tree/9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef/pm-execution/skills/user-stories), MIT |
+| `test-scenarios` | QA가 그대로 따라 할 수 있는 순서와 기대 결과를 씁니다. | [phuryn/pm-skills](https://github.com/phuryn/pm-skills/tree/9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef/pm-execution/skills/test-scenarios), MIT |
+| `prioritization-frameworks` | RICE, Kano, MoSCoW 가운데 맞는 방법으로 순서를 정합니다. | [phuryn/pm-skills](https://github.com/phuryn/pm-skills/tree/9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef/pm-execution/skills/prioritization-frameworks), MIT |
+| `grilling` | 계획에 정해지지 않은 것이 없어질 때까지 되묻습니다. | [mattpocock/skills](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/productivity/grilling), MIT |
+
+저장소 별 수(2026-12-22): mattpocock/skills 355k, anthropics/skills 211k, addyosmani/agent-skills 126k, emilkowalski/skills 67k, vercel-labs/agent-skills 36k, phuryn/pm-skills 29k, greensock/gsap-skills 20k, CloudAI-X/threejs-skills 5.5k. 여러 스킬이 든 저장소의 합계이며 스킬 하나의 인기를 뜻하지 않습니다.
+
+고를 때 본 것: 불러오는 즉시 명령을 실행하는 구문, 외부 전송, 숨은 문자, 실행 파일. 실행 파일이 있는 것은 `webapp-testing`(파이썬 4개, 로컬 서버를 띄우고 브라우저를 조작)뿐입니다. 정규식 검사와 본문 확인이며 보안 감사는 아닙니다.
+
+## 각자 설치하는 스킬
 
 | 스킬 | 담당 | 호출 | 출처·라이선스 |
 | --- | --- | --- | --- |
 | `impeccable` | 기존 화면의 시각 완성도 점검·다듬기, DESIGN.md 추출 | 자동 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable), Apache-2.0 |
 | `unslop` | AI가 만든 티가 나는 기존 화면을 실제로 고치기 | 자동 | [heydamir.design/unslop](https://heydamir.design/unslop), CC-BY-4.0 |
-| `emil-design-eng` | 누름 반응·호버·전환 같은 움직임 판단 | 자동 | [emilkowalski/skills](https://github.com/emilkowalski/skills) |
-| `choreograph` | 여러 요소가 함께 움직이는 순서 | 자동 | [emilkowalski/skills](https://github.com/emilkowalski/skills) |
-| `review-animations` | 움직임 코드 검토 | 이름 | [emilkowalski/skills](https://github.com/emilkowalski/skills) |
-| `ask-emil` | 위 스킬 중 무엇을 쓸지 고르기 | 이름 | [emilkowalski/skills](https://github.com/emilkowalski/skills) |
 | `hallmark` | 새 페이지를 처음부터 디자인 | 이름 | 스킬 폴더의 LICENSE 참고 |
-| `hairline-create` | 선으로 그린 인터랙티브 그림 | 이름 | `@lucasmarkes/hairline` |
-| `hairline-adopt` | 기존 SVG를 같은 방식으로 바꾸기 | 이름 | `@lucasmarkes/hairline` |
-| `astryx` | Astryx 디자인 시스템을 쓰는 React 프로젝트 | 이름 | `astryx` 명령 |
-| `21st` | 21st 컴포넌트 찾기·가져오기 | 이름 | `@21st-dev/cli`, API 키 필요 |
-| `21st-ai` | 21st AI로 UI 초안 만들기 | 이름 | `@21st-dev/cli`, API 키 필요 |
 | `gpt-image` | ChatGPT 구독으로 이미지 생성·편집 | 자동 | 개인 설치본 |
 
-"이름"은 사용자가 `/스킬이름`을 입력할 때만 실행된다는 뜻입니다.
+"이름"은 사용자가 `/스킬이름`을 입력할 때만 실행된다는 뜻입니다. 위 30개 중에서는 `review-animations`가 여기에 해당합니다.
 
-## 이름으로만 부르는 스킬을 목록에서 빼기
+## 넣지 않은 것
 
-Claude Code는 설치된 스킬의 설명을 매 세션 컨텍스트에 싣습니다. 스킬 머리말에 `disable-model-invocation: true`를 넣으면 설명이 실리지 않고 `/이름`으로 부를 때만 본문을 읽습니다. 위 표에서 호출이 "이름"인 스킬 가운데 상류 머리말에 이 값이 없는 6개에 넣어 줍니다.
+| 후보 | 이유 |
+| --- | --- |
+| [shadcn](https://github.com/shadcn-ui/ui/tree/main/skills/shadcn) | 스킬을 불러오는 순간 `npx shadcn@latest`를 내려받아 실행. shadcn/ui를 쓰는 프로젝트에서만 직접 설치 |
+| [archify](https://github.com/tt-a1i/archify) | 실행 파일이 500개가 넘고 전역 지침 파일을 고침 |
+| [diagram-design](https://github.com/cathrynlavery/diagram-design) | 스크립트 15,000줄과 별도 첫 설정이 필요. 도표는 기존 스킬로 충분 |
+| [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), [taste-skill](https://github.com/Leonxlnx/taste-skill) | `impeccable`·`unslop`·`hallmark`와 역할이 겹침 |
+| [superpowers](https://github.com/obra/superpowers) | 작업 방식 전체를 바꿔 이 설정의 라우터와 부딪힘 |
+
+## 세션 목록에 실리는 설명 줄이기
+
+Claude Code는 설치된 스킬의 설명을 매 세션 컨텍스트에 싣습니다. 아래 명령은 이름으로만 부르는 `hallmark`에 `disable-model-invocation: true`를 넣고, `unslop`의 긴 설명을 짧게 바꿉니다.
 
 ```bash
 python3 scripts/tune-external-skills.py
 python3 scripts/tune-external-skills.py --apply
 ```
 
-이 설정에서 사용자 스킬 설명 합계는 10,822자였고, 그중 이 6개가 2,747자였습니다. 스킬을 갱신하면 머리말이 상류 값으로 돌아가므로 갱신한 뒤 다시 실행합니다.
+이 환경의 사용자 스킬 57개 설명은 합쳐 10,285자이고, 그중 세션에 실리는 것은 9,786자입니다. 스킬을 갱신하면 머리말이 원래 값으로 돌아가므로 다시 실행합니다.
 
 Impeccable 설치기는 전역 `settings.json`에 훅 세 개(세션 시작, 파일 편집 후, 응답 종료)를 넣습니다. 이 설정은 그 훅을 전역에서 빼고, 디자인 작업을 하는 프로젝트에서만 `/impeccable hooks on`으로 켭니다.

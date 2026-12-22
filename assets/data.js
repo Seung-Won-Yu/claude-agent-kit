@@ -13,7 +13,7 @@ globalThis.KIT_DATA = {
  "requests": [
   {
    "prompt": "이 버튼 왜 클릭이 안 되는지 원인만 찾아줘",
-   "skill": "diagnose",
+   "skill": "diagnosing-bugs",
    "agent": "none",
    "effect": "read-only",
    "confirm": false,
@@ -24,7 +24,7 @@ globalThis.KIT_DATA = {
    "skill": "status-report",
    "agent": "none",
    "effect": "workspace-write",
-   "confirm": false,
+   "confirm": true,
    "bin": 0
   },
   {
@@ -101,7 +101,7 @@ globalThis.KIT_DATA = {
   },
   {
    "prompt": "주문 테이블 스키마랑 인덱스 설계해줘",
-   "skill": "database-schema-designer",
+   "skill": "supabase-postgres-best-practices",
    "agent": "none",
    "effect": "workspace-write",
    "confirm": false,
@@ -208,7 +208,7 @@ globalThis.KIT_DATA = {
    "skill": "dataviz",
    "agent": "none",
    "effect": "workspace-write",
-   "confirm": false,
+   "confirm": true,
    "bin": 4
   },
   {
@@ -223,7 +223,7 @@ globalThis.KIT_DATA = {
    "prompt": "좀 더 좋게 해줘",
    "skill": "intent-refiner",
    "agent": "none",
-   "effect": "workspace-write",
+   "effect": "read-only",
    "confirm": true,
    "bin": 5
   },
@@ -309,11 +309,308 @@ globalThis.KIT_DATA = {
   }
  ],
  "context": {
-  "full": 48608,
-  "noTools": 12580,
+  "full": 40256,
+  "noTools": 29580,
   "window": 1000000,
   "compact": 400000
  },
+ "experts": [
+  {
+   "group": "움직임",
+   "items": [
+    {
+     "name": "animate",
+     "short": "등장 움직임",
+     "does": "요소 하나를 움직일지부터 정하고 도구, 곡선, 시간, 끝나는 방식까지 구현합니다.",
+     "ask": "이 버튼에 어울리는 등장 애니메이션 하나 넣어줘",
+     "repo": "emilkowalski/skills",
+     "url": "https://github.com/emilkowalski/skills/tree/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/animate",
+     "stars": 67
+    },
+    {
+     "name": "choreograph",
+     "short": "움직임 순서",
+     "does": "여러 요소가 함께 움직일 때 무엇이 먼저 가고 무엇이 멈춰 있을지 정합니다.",
+     "ask": null,
+     "repo": "emilkowalski/skills",
+     "url": "https://github.com/emilkowalski/skills/tree/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/choreograph",
+     "stars": 67
+    },
+    {
+     "name": "emil-design-eng",
+     "short": "누름과 호버",
+     "does": "버튼 반응, 팝오버 위치, 전환 속도 같은 작은 감각을 다듬습니다.",
+     "ask": null,
+     "repo": "emilkowalski/skills",
+     "url": "https://github.com/emilkowalski/skills/tree/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/emil-design-eng",
+     "stars": 67
+    },
+    {
+     "name": "gestures",
+     "short": "끌기와 밀기",
+     "does": "손가락을 그대로 따라오고 중간에 다시 잡을 수 있는 조작을 만듭니다.",
+     "ask": "토스트를 옆으로 밀어서 닫게 해줘, 손가락을 따라와야 해",
+     "repo": "emilkowalski/skills",
+     "url": "https://github.com/emilkowalski/skills/tree/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/gestures",
+     "stars": 67
+    },
+    {
+     "name": "mobile-native",
+     "short": "휴대폰 감각",
+     "does": "입력창 확대, 잘리는 하단, 눌림 자국처럼 웹 티가 나는 곳을 고칩니다.",
+     "ask": "웹앱이 아이폰에서 앱처럼 안 느껴져. 입력창 누르면 확대되고 하단이 잘려",
+     "repo": "emilkowalski/skills",
+     "url": "https://github.com/emilkowalski/skills/tree/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/mobile-native",
+     "stars": 67
+    },
+    {
+     "name": "review-animations",
+     "short": "움직임 검토",
+     "does": "움직임 코드를 읽고 고칠 곳을 짚습니다. 이름을 불러야 실행됩니다.",
+     "ask": null,
+     "repo": "emilkowalski/skills",
+     "url": "https://github.com/emilkowalski/skills/tree/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/review-animations",
+     "stars": 67
+    },
+    {
+     "name": "gsap-core",
+     "short": "GSAP 기초",
+     "does": "GSAP으로 움직이는 기본 문법과 움직임 줄이기 설정을 다룹니다.",
+     "ask": null,
+     "repo": "greensock/gsap-skills",
+     "url": "https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-core",
+     "stars": 20
+    },
+    {
+     "name": "gsap-timeline",
+     "short": "GSAP 순서",
+     "does": "여러 동작을 한 시간표에 올려 순서와 겹침을 맞춥니다.",
+     "ask": null,
+     "repo": "greensock/gsap-skills",
+     "url": "https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-timeline",
+     "stars": 20
+    },
+    {
+     "name": "gsap-scrolltrigger",
+     "short": "GSAP 스크롤",
+     "does": "스크롤에 맞춰 고정되고 바뀌는 장면을 만듭니다.",
+     "ask": "스크롤하면 제품 사진이 고정되고 글이 바뀌는 장면을 GSAP으로 만들어줘",
+     "repo": "greensock/gsap-skills",
+     "url": "https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-scrolltrigger",
+     "stars": 20
+    },
+    {
+     "name": "gsap-plugins",
+     "short": "GSAP 플러그인",
+     "does": "글자 쪼개기, 선 그리기, 위치 바꾸기 같은 효과를 붙입니다.",
+     "ask": null,
+     "repo": "greensock/gsap-skills",
+     "url": "https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-plugins",
+     "stars": 20
+    },
+    {
+     "name": "gsap-react",
+     "short": "GSAP과 React",
+     "does": "React 안에서 GSAP을 쓰고 깨끗이 정리하는 방법을 다룹니다.",
+     "ask": null,
+     "repo": "greensock/gsap-skills",
+     "url": "https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-react",
+     "stars": 20
+    }
+   ]
+  },
+  {
+   "group": "3D",
+   "items": [
+    {
+     "name": "threejs-fundamentals",
+     "short": "3D 장면",
+     "does": "Three.js로 장면, 카메라, 조명 틀을 세우고 정리합니다.",
+     "ask": null,
+     "repo": "CloudAI-X/threejs-skills",
+     "url": "https://github.com/CloudAI-X/threejs-skills/tree/208aaaf983468db1eb9d110ad3cb53afbd0039eb/skills/threejs-fundamentals",
+     "stars": 5.5
+    },
+    {
+     "name": "threejs-shaders",
+     "short": "3D 재질",
+     "does": "유리, 물결처럼 직접 짠 재질과 효과를 만듭니다.",
+     "ask": null,
+     "repo": "CloudAI-X/threejs-skills",
+     "url": "https://github.com/CloudAI-X/threejs-skills/tree/208aaaf983468db1eb9d110ad3cb53afbd0039eb/skills/threejs-shaders",
+     "stars": 5.5
+    },
+    {
+     "name": "threejs-interaction",
+     "short": "3D 조작",
+     "does": "3D 물체를 누르고, 집고, 돌리게 합니다.",
+     "ask": "Three.js 구슬을 마우스로 집어서 끌 수 있게 해줘",
+     "repo": "CloudAI-X/threejs-skills",
+     "url": "https://github.com/CloudAI-X/threejs-skills/tree/208aaaf983468db1eb9d110ad3cb53afbd0039eb/skills/threejs-interaction",
+     "stars": 5.5
+    },
+    {
+     "name": "threejs-performance",
+     "short": "3D 속도",
+     "does": "휴대폰에서도 버벅이지 않게 그리는 양과 메모리를 줄입니다.",
+     "ask": "Three.js로 만든 3D 장면이 휴대폰에서 버벅여, 가볍게 해줘",
+     "repo": "CloudAI-X/threejs-skills",
+     "url": "https://github.com/CloudAI-X/threejs-skills/tree/208aaaf983468db1eb9d110ad3cb53afbd0039eb/skills/threejs-performance",
+     "stars": 5.5
+    }
+   ]
+  },
+  {
+   "group": "React와 화면",
+   "items": [
+    {
+     "name": "react-best-practices",
+     "short": "React 속도",
+     "does": "Vercel이 정리한 React·Next.js 성능 규칙을 적용합니다.",
+     "ask": null,
+     "repo": "vercel-labs/agent-skills",
+     "url": "https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices",
+     "stars": 36
+    },
+    {
+     "name": "composition-patterns",
+     "short": "컴포넌트 설계",
+     "does": "옵션이 불어난 컴포넌트를 조립해서 쓰는 구조로 바꿉니다.",
+     "ask": "Button 컴포넌트에 불리언 props가 12개야. 재사용하기 좋게 API를 다시 잡아줘",
+     "repo": "vercel-labs/agent-skills",
+     "url": "https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/composition-patterns",
+     "stars": 36
+    },
+    {
+     "name": "react-view-transitions",
+     "short": "화면 전환",
+     "does": "목록에서 상세로 이어지는 전환을 브라우저 기능으로 만듭니다.",
+     "ask": "Next.js에서 목록에서 상세로 갈 때 썸네일이 이어지게 전환해줘",
+     "repo": "vercel-labs/agent-skills",
+     "url": "https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-view-transitions",
+     "stars": 36
+    },
+    {
+     "name": "web-design-guidelines",
+     "short": "UI 규칙 점검",
+     "does": "접근성과 입력, 초점 규칙을 어긴 줄을 찾아 줍니다.",
+     "ask": "배포 전에 UI 코드가 접근성 규칙을 어긴 데 있는지 파일별로 점검해줘",
+     "repo": "vercel-labs/agent-skills",
+     "url": "https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/web-design-guidelines",
+     "stars": 36
+    },
+    {
+     "name": "webapp-testing",
+     "short": "브라우저 검사",
+     "does": "실제 브라우저를 띄워 흐름을 눌러 보고 화면을 남깁니다.",
+     "ask": null,
+     "repo": "anthropics/skills",
+     "url": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing",
+     "stars": 211
+    }
+   ]
+  },
+  {
+   "group": "서버와 배포",
+   "items": [
+    {
+     "name": "codebase-design",
+     "short": "모듈 설계",
+     "does": "코드 안의 경계를 다시 나눠 고치고 시험하기 쉽게 만듭니다.",
+     "ask": null,
+     "repo": "mattpocock/skills",
+     "url": "https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/codebase-design",
+     "stars": 355
+    },
+    {
+     "name": "tdd",
+     "short": "테스트 먼저",
+     "does": "실패하는 테스트를 먼저 쓰고 통과할 만큼만 구현합니다.",
+     "ask": "장바구니 할인 계산을 테스트부터 작성하는 방식으로 구현해줘",
+     "repo": "mattpocock/skills",
+     "url": "https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/tdd",
+     "stars": 355
+    },
+    {
+     "name": "performance-optimization",
+     "short": "속도 개선",
+     "does": "먼저 재고, 가장 느린 곳부터 줄이고, 다시 잽니다.",
+     "ask": "첫 화면 LCP가 4초야. 2.5초 밑으로 줄여줘",
+     "repo": "addyosmani/agent-skills",
+     "url": "https://github.com/addyosmani/agent-skills/tree/6d9652ef3c1d10676d2bd61284e66c86cd3c6b41/skills/performance-optimization",
+     "stars": 126
+    },
+    {
+     "name": "observability-and-instrumentation",
+     "short": "로그와 알림",
+     "does": "운영 중인 서비스에서 무슨 일이 있었는지 보이게 합니다.",
+     "ask": "서버에서 뭐가 느린지 보이게 로그랑 지표, 알림을 붙여줘",
+     "repo": "addyosmani/agent-skills",
+     "url": "https://github.com/addyosmani/agent-skills/tree/6d9652ef3c1d10676d2bd61284e66c86cd3c6b41/skills/observability-and-instrumentation",
+     "stars": 126
+    },
+    {
+     "name": "ci-cd-and-automation",
+     "short": "자동 배포",
+     "does": "검사를 통과해야만 배포되는 파이프라인을 만듭니다.",
+     "ask": "GitHub Actions로 테스트 통과해야만 배포되게 파이프라인 만들어줘",
+     "repo": "addyosmani/agent-skills",
+     "url": "https://github.com/addyosmani/agent-skills/tree/6d9652ef3c1d10676d2bd61284e66c86cd3c6b41/skills/ci-cd-and-automation",
+     "stars": 126
+    },
+    {
+     "name": "shipping-and-launch",
+     "short": "출시 점검",
+     "does": "배포 전 점검표, 단계 출시, 되돌리기 계획을 세웁니다.",
+     "ask": "내일 운영 배포야. 배포 전 점검표랑 되돌리기 계획 만들어줘",
+     "repo": "addyosmani/agent-skills",
+     "url": "https://github.com/addyosmani/agent-skills/tree/6d9652ef3c1d10676d2bd61284e66c86cd3c6b41/skills/shipping-and-launch",
+     "stars": 126
+    }
+   ]
+  },
+  {
+   "group": "기획",
+   "items": [
+    {
+     "name": "user-stories",
+     "short": "유저 스토리",
+     "does": "기능을 백로그에 넣을 이야기와 인수 조건으로 쪼갭니다.",
+     "ask": "예약 취소 기능을 유저 스토리랑 인수 조건으로 쪼개줘",
+     "repo": "phuryn/pm-skills",
+     "url": "https://github.com/phuryn/pm-skills/tree/9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef/pm-execution/skills/user-stories",
+     "stars": 29
+    },
+    {
+     "name": "test-scenarios",
+     "short": "테스트 시나리오",
+     "does": "QA가 그대로 따라 할 수 있는 순서와 기대 결과를 씁니다.",
+     "ask": null,
+     "repo": "phuryn/pm-skills",
+     "url": "https://github.com/phuryn/pm-skills/tree/9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef/pm-execution/skills/test-scenarios",
+     "stars": 29
+    },
+    {
+     "name": "prioritization-frameworks",
+     "short": "우선순위",
+     "does": "RICE, Kano, MoSCoW 가운데 맞는 방법으로 순서를 정합니다.",
+     "ask": "백로그 기능 20개를 RICE로 우선순위 매겨줘",
+     "repo": "phuryn/pm-skills",
+     "url": "https://github.com/phuryn/pm-skills/tree/9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef/pm-execution/skills/prioritization-frameworks",
+     "stars": 29
+    },
+    {
+     "name": "grilling",
+     "short": "집요한 질문",
+     "does": "계획에 정해지지 않은 것이 없어질 때까지 되묻습니다.",
+     "ask": "내 출시 계획 허점이 없어질 때까지 집요하게 질문해줘",
+     "repo": "mattpocock/skills",
+     "url": "https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/productivity/grilling",
+     "stars": 355
+    }
+   ]
+  }
+ ],
  "skills": [
   {
    "group": "문서와 보고",
@@ -500,8 +797,8 @@ globalThis.KIT_DATA = {
      ]
     },
     {
-     "name": "database-schema-designer",
-     "role": "테이블, 인덱스, 마이그레이션을 설계합니다.",
+     "name": "supabase-postgres-best-practices",
+     "role": "Postgres 테이블, 인덱스, 마이그레이션을 설계하고 느린 쿼리를 고칩니다.",
      "prompt": "주문 테이블 스키마랑 인덱스 설계해줘",
      "measured": true,
      "output": [
@@ -526,8 +823,8 @@ globalThis.KIT_DATA = {
      ]
     },
     {
-     "name": "diagnose",
-     "role": "원인을 모르는 버그와 성능 저하를 근거로 좁혀 갑니다.",
+     "name": "diagnosing-bugs",
+     "role": "원인을 모르는 버그와 성능 저하를 재현부터 하고 좁혀 갑니다.",
      "prompt": "이 버튼 왜 클릭이 안 되는지 원인만 찾아줘",
      "measured": true,
      "output": [

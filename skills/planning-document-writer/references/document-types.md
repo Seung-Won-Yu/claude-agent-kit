@@ -13,7 +13,7 @@ Use this table to choose a document format before drafting.
 | 화면설계서, IA | Screen Flow / IA Spec | Designer/frontend handoff needs screens, states, navigation | `product-frontend-engineer`, `frontend-ui-engineering` |
 | 플로우차트, user flow | Flowchart / User Flow | Need process, user journey, state transition, or decision path | `product-frontend-engineer`, `system-design` |
 | API 명세 | API Specification | Endpoints, request/response, errors, auth, versioning | `api-and-interface-design`, `technical-writer` |
-| DB 설계서 | Data Model / Schema Spec | Entities, relationships, indexes, migrations | `database-schema-designer` |
+| DB 설계서 | Data Model / Schema Spec | Entities, relationships, indexes, migrations | `supabase-postgres-best-practices` |
 | 시스템 설계서 | System Design Doc | Services, boundaries, data flow, scaling, reliability | `system-design` |
 | 개발계획서 | Implementation Plan | Work needs tasks, sequencing, risk, verification | `incremental-implementation`, `risk-assessment` |
 | QA 시나리오 | Test Scenarios / UAT Plan | QA or acceptance validation is the main output | `webapp-testing`, `mobile-game-qa` when game-related |

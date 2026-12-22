@@ -4,7 +4,7 @@
 Two measurements, both using your account's usage:
 
 1. Fixed context: tokens loaded on the first request of a session, under
-   three conditions (full setup, skills listing off, bare).
+   two conditions (full setup, no tools).
 2. Routing: for each Korean request in docs/evaluations/routing-cases.json the
    model states, without doing the work, which skill and agent it would use,
    the maximum effect, and whether it would confirm first. Answers are scored
@@ -40,7 +40,7 @@ BASE = ["claude", "-p", "--output-format", "json", "--no-session-persistence", "
 
 def run(prompt, model, extra=()):
     started = time.time()
-    proc = subprocess.run(BASE + ["--model", model, *extra, prompt], capture_output=True, text=True, timeout=300)
+    proc = subprocess.run(BASE + ["--model", model, *extra, "--", prompt], capture_output=True, text=True, timeout=300)
     line = next((l for l in proc.stdout.splitlines() if l.startswith("{")), "")
     try:
         data = json.loads(line)
@@ -75,18 +75,19 @@ def main():
     parser.add_argument("--model", default="claude-opus-5-6")
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--out", default=str(ROOT / "docs" / "evaluations" / "results.json"))
+    parser.add_argument("--cases", default=str(ROOT / "docs" / "evaluations" / "routing-cases.json"))
     args = parser.parse_args()
 
     probe = "한 단어로만 답해: 준비됐나?"
     fixed = {
         "full setup": run(probe, args.model),
-        "skills listing off": run(probe, args.model, ["--disable-slash-commands"]),
-        "bare": run(probe, args.model, ["--bare"]),
+        'no tools (--tools "")': run(probe, args.model, ["--tools", ""]),
     }
-    for name, item in fixed.items():
-        print(f"fixed  {name}: {item.get('context_tokens', item.get('error'))}", flush=True)
+    fixed = {name: item.get("context_tokens", item.get("error")) for name, item in fixed.items()}
+    for name, tokens in fixed.items():
+        print(f"fixed  {name}: {tokens}", flush=True)
 
-    cases = json.loads((ROOT / "docs" / "evaluations" / "routing-cases.json").read_text(encoding="utf-8"))
+    cases = json.loads(Path(args.cases).read_text(encoding="utf-8"))
 
     def one(case):
         item = run(case["prompt"], args.model, ["--append-system-prompt", INSTRUCTION])

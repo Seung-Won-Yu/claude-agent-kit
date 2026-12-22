@@ -21,6 +21,10 @@ Use for implementing an agreed interface or fixing an existing UI. For an unreso
 - Adding interactivity or state management
 - Fixing visual or UX issues
 
+## Verify With What the Project Has
+
+Run the project's own test, type-check, or lint commands. Don't install a framework, test runner, or type checker just to check your work; if the project has none, review the code against the [Verification](#verification) list and say what you could not run.
+
 ## Component Architecture
 
 ### File Structure
@@ -119,6 +123,17 @@ Deep prop passing is a signal to inspect ownership, not an automatic refactor tr
 
 ## Design System Adherence
 
+### Reference-led UI quality
+
+When the product needs a distinct visual direction, collect evidence before choosing a layout:
+
+1. Search a trusted reference catalogue or use references supplied by the product team.
+2. Study two or three relevant screens. Record decisions about hierarchy, density, navigation, controls, responsive behavior, and interaction states.
+3. Turn those decisions into a short design contract before implementation. Name the screen's job, primary action, required states, responsive rules, and patterns to reject.
+4. Rebuild the useful structure in the product's own components, tokens, content, and visual language. Never copy another product's branding, proprietary text, imagery, or exact layout.
+
+Use references as evidence, not as templates. If references are unavailable, document the assumptions and verify the result against the product's existing design system.
+
 ### Avoid the AI Aesthetic
 
 Follow the user's references, brand, and product purpose first. The patterns below are diagnostic examples of unmotivated styling, not banned colors, components, or effects. Keep them when they serve the intended design.
@@ -169,6 +184,8 @@ Don't skip heading levels. Don't use heading styles for non-heading content.
 ## Accessibility (WCAG 2.1 AA)
 
 Preserve accessibility in changed components. Apply the relevant standards below; a local fix does not require a whole-site accessibility audit.
+
+For menus, dialogs, tabs, listboxes and comboboxes, follow the [WAI-ARIA APG pattern](https://www.w3.org/WAI/ARIA/apg/patterns/).
 
 ### Keyboard Navigation
 

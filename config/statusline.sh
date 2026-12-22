@@ -1,6 +1,5 @@
 #!/bin/bash
-# Claude Code statusline — dir + git branch + model + caveman badge
-# 버전 독립: caveman flag 파일을 직접 읽음 (플러그인 경로 해시에 의존 안 함).
+# Claude Code statusline — dir + git branch + model + cost + context
 # 등록: ~/.claude/settings.json > statusLine
 #   { "type": "command", "command": "bash $HOME/.claude/statusline.sh" }
 
@@ -37,21 +36,6 @@ if [ -n "$CTX" ] && [ "$CTX" -gt 0 ] 2>/dev/null; then
   OUT+=$(printf ' \033[38;5;%sm◔ %sk%s\033[0m' "$C" "$K" "${PCT:+ ${PCT%.*}%}")
 elif [ "$(printf '%s' "$IN" | jq -r '.exceeds_200k_tokens // false' 2>/dev/null)" = "true" ]; then
   OUT+=$(printf ' \033[38;5;203m[200k+]\033[0m')
-fi
-
-# caveman 배지 (원본 하드닝 계승: 심링크 거부, 64바이트 캡, 화이트리스트)
-FLAG="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/.caveman-active"
-if [ -f "$FLAG" ] && [ ! -L "$FLAG" ]; then
-  MODE=$(head -c 64 "$FLAG" 2>/dev/null | tr -d '\n\r' | tr '[:upper:]' '[:lower:]' | tr -cd 'a-z0-9-')
-  case "$MODE" in
-    lite|full|ultra|wenyan|wenyan-lite|wenyan-ultra|commit|review|compress)
-      if [ "$MODE" = "full" ]; then
-        OUT+=$(printf ' \033[38;5;172m[CAVEMAN]\033[0m')
-      else
-        OUT+=$(printf ' \033[38;5;172m[CAVEMAN:%s]\033[0m' "$(printf '%s' "$MODE" | tr '[:lower:]' '[:upper:]')")
-      fi
-      ;;
-  esac
 fi
 
 printf '%s' "$OUT"

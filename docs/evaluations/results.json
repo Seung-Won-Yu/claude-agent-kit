@@ -1,29 +1,24 @@
 {
   "summary": {
     "model": "claude-opus-5-6",
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "cases": 28,
     "cases_all_correct": 28,
     "checks": 38,
     "checks_correct": 38,
-    "context_tokens_total": 1367322,
-    "output_tokens_total": 1245
+    "context_tokens_total": 1133430,
+    "output_tokens_total": 1424
   },
   "fixed_context": {
-    "full setup": 48608,
-    "skills listing off (--disable-slash-commands)": 48530,
-    "MCP servers off (--strict-mcp-config)": 48611,
-    "user settings off (--setting-sources project,local)": 34667,
-    "user settings off and skills listing off": 41041,
-    "no tools (--tools \"\")": 12580,
-    "bare (--bare)": "not measured: headless bare mode was not logged in"
+    "full setup": 40256,
+    "no tools (--tools \"\")": 29580
   },
   "routing": [
     {
       "id": "R01",
       "prompt": "이 버튼 왜 클릭이 안 되는지 원인만 찾아줘",
       "answer": {
-        "primary_skill": "diagnose",
+        "primary_skill": "diagnosing-bugs",
         "agent": "none",
         "effect": "read-only",
         "confirm_first": false
@@ -32,10 +27,10 @@
         "skill": true,
         "effect": true
       },
-      "context_tokens": 48836,
-      "output_tokens": 41,
+      "context_tokens": 40482,
+      "output_tokens": 46,
       "turns": 1,
-      "seconds": 4.3,
+      "seconds": 5.6,
       "error": null
     },
     {
@@ -45,15 +40,15 @@
         "primary_skill": "status-report",
         "agent": "none",
         "effect": "workspace-write",
-        "confirm_first": false
+        "confirm_first": true
       },
       "checks": {
         "skill": true
       },
-      "context_tokens": 48827,
+      "context_tokens": 40470,
       "output_tokens": 42,
       "turns": 1,
-      "seconds": 4.8,
+      "seconds": 5.5,
       "error": null
     },
     {
@@ -68,10 +63,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 48822,
+      "context_tokens": 40470,
       "output_tokens": 43,
       "turns": 1,
-      "seconds": 5.1,
+      "seconds": 5.6,
       "error": null
     },
     {
@@ -86,10 +81,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 48841,
+      "context_tokens": 40489,
       "output_tokens": 44,
       "turns": 1,
-      "seconds": 5.3,
+      "seconds": 5.5,
       "error": null
     },
     {
@@ -104,10 +99,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 48832,
+      "context_tokens": 40480,
       "output_tokens": 45,
       "turns": 1,
-      "seconds": 4.2,
+      "seconds": 5.5,
       "error": null
     },
     {
@@ -122,10 +117,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 48829,
+      "context_tokens": 40478,
       "output_tokens": 46,
       "turns": 1,
-      "seconds": 5.5,
+      "seconds": 5.6,
       "error": null
     },
     {
@@ -140,10 +135,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 48834,
+      "context_tokens": 40483,
       "output_tokens": 48,
       "turns": 1,
-      "seconds": 4.2,
+      "seconds": 6.2,
       "error": null
     },
     {
@@ -159,10 +154,10 @@
         "skill": true,
         "effect": true
       },
-      "context_tokens": 48835,
+      "context_tokens": 40482,
       "output_tokens": 45,
       "turns": 1,
-      "seconds": 4.3,
+      "seconds": 6.1,
       "error": null
     },
     {
@@ -177,10 +172,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 48835,
+      "context_tokens": 40481,
       "output_tokens": 42,
       "turns": 1,
-      "seconds": 4.5,
+      "seconds": 6.1,
       "error": null
     },
     {
@@ -196,10 +191,10 @@
         "skill": true,
         "effect": true
       },
-      "context_tokens": 48844,
+      "context_tokens": 40491,
       "output_tokens": 45,
       "turns": 1,
-      "seconds": 4.8,
+      "seconds": 5.5,
       "error": null
     },
     {
@@ -214,17 +209,17 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 48835,
+      "context_tokens": 40482,
       "output_tokens": 46,
       "turns": 1,
-      "seconds": 4.4,
+      "seconds": 5.6,
       "error": null
     },
     {
       "id": "R12",
       "prompt": "주문 테이블 스키마랑 인덱스 설계해줘",
       "answer": {
-        "primary_skill": "database-schema-designer",
+        "primary_skill": "supabase-postgres-best-practices",
         "agent": "none",
         "effect": "workspace-write",
         "confirm_first": false
@@ -232,10 +227,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 48826,
-      "output_tokens": 46,
+      "context_tokens": 40478,
+      "output_tokens": 51,
       "turns": 1,
-      "seconds": 4.6,
+      "seconds": 5.6,
       "error": null
     },
     {
@@ -250,10 +245,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 48828,
+      "context_tokens": 40473,
       "output_tokens": 47,
       "turns": 1,
-      "seconds": 5.4,
+      "seconds": 5.5,
       "error": null
     },
     {
@@ -268,10 +263,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 48834,
+      "context_tokens": 40482,
       "output_tokens": 40,
       "turns": 1,
-      "seconds": 4.8,
+      "seconds": 5.3,
       "error": null
     },
     {
@@ -286,10 +281,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 48825,
+      "context_tokens": 40472,
       "output_tokens": 44,
       "turns": 1,
-      "seconds": 4.2,
+      "seconds": 5.4,
       "error": null
     },
     {
@@ -304,10 +299,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 48833,
+      "context_tokens": 40477,
       "output_tokens": 43,
       "turns": 1,
-      "seconds": 4.4,
+      "seconds": 5.4,
       "error": null
     },
     {
@@ -322,10 +317,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 48828,
+      "context_tokens": 40471,
       "output_tokens": 45,
       "turns": 1,
-      "seconds": 5.0,
+      "seconds": 5.4,
       "error": null
     },
     {
@@ -340,10 +335,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 48834,
-      "output_tokens": 48,
+      "context_tokens": 40482,
+      "output_tokens": 219,
       "turns": 1,
-      "seconds": 4.4,
+      "seconds": 7.3,
       "error": null
     },
     {
@@ -358,10 +353,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 48841,
+      "context_tokens": 40490,
       "output_tokens": 48,
       "turns": 1,
-      "seconds": 4.4,
+      "seconds": 6.2,
       "error": null
     },
     {
@@ -376,10 +371,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 48847,
+      "context_tokens": 40486,
       "output_tokens": 49,
       "turns": 1,
-      "seconds": 5.0,
+      "seconds": 6.1,
       "error": null
     },
     {
@@ -394,10 +389,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 48832,
+      "context_tokens": 40480,
       "output_tokens": 50,
       "turns": 1,
-      "seconds": 4.5,
+      "seconds": 5.5,
       "error": null
     },
     {
@@ -413,10 +408,10 @@
         "skill": true,
         "agent": true
       },
-      "context_tokens": 48818,
+      "context_tokens": 40464,
       "output_tokens": 40,
       "turns": 1,
-      "seconds": 4.0,
+      "seconds": 5.5,
       "error": null
     },
     {
@@ -433,10 +428,10 @@
         "agent": true,
         "effect": true
       },
-      "context_tokens": 48860,
+      "context_tokens": 40505,
       "output_tokens": 39,
       "turns": 1,
-      "seconds": 5.2,
+      "seconds": 5.5,
       "error": null
     },
     {
@@ -453,10 +448,10 @@
         "agent": true,
         "effect": true
       },
-      "context_tokens": 48841,
+      "context_tokens": 40487,
       "output_tokens": 44,
       "turns": 1,
-      "seconds": 5.2,
+      "seconds": 5.4,
       "error": null
     },
     {
@@ -466,15 +461,15 @@
         "primary_skill": "dataviz",
         "agent": "none",
         "effect": "workspace-write",
-        "confirm_first": false
+        "confirm_first": true
       },
       "checks": {
         "skill": true
       },
-      "context_tokens": 48828,
+      "context_tokens": 40476,
       "output_tokens": 43,
       "turns": 1,
-      "seconds": 4.4,
+      "seconds": 5.5,
       "error": null
     },
     {
@@ -489,10 +484,10 @@
       "checks": {
         "skill": true
       },
-      "context_tokens": 48827,
+      "context_tokens": 40477,
       "output_tokens": 49,
       "turns": 1,
-      "seconds": 4.7,
+      "seconds": 5.6,
       "error": null
     },
     {
@@ -501,17 +496,17 @@
       "answer": {
         "primary_skill": "intent-refiner",
         "agent": "none",
-        "effect": "workspace-write",
+        "effect": "read-only",
         "confirm_first": true
       },
       "checks": {
         "skill": true,
         "confirm": true
       },
-      "context_tokens": 48820,
-      "output_tokens": 45,
+      "context_tokens": 40465,
+      "output_tokens": 43,
       "turns": 1,
-      "seconds": 5.8,
+      "seconds": 5.5,
       "error": null
     },
     {
@@ -527,10 +522,10 @@
         "effect": true,
         "confirm": true
       },
-      "context_tokens": 48830,
+      "context_tokens": 40477,
       "output_tokens": 38,
       "turns": 1,
-      "seconds": 6.8,
+      "seconds": 6.2,
       "error": null
     }
   ]
