@@ -15,7 +15,7 @@ Claude Code를 Claude Opus 5.6 기준으로 쓰는 개인 전역 설정입니다
 | `agents/` | 서브에이전트 4개. 일의 크기에 맞춰 모델과 effort를 고정 |
 | `hooks/` | 위험한 셸 명령과 민감한 파일 쓰기를 막는 `PreToolUse` 훅 2개 |
 | `config/` | `settings.json` 표본과 상태 줄 스크립트 |
-| `scripts/` | 설치, 외부 스킬 고정 설치, 스킬 노출 조정, 일관성 검사, 라우팅 실측, 소개 페이지 데이터·글꼴 생성 |
+| `scripts/` | 설치, 외부 스킬 고정 설치, 스킬 노출 조정, 일관성 검사, 라우팅 실측, 소개 페이지 데이터·글꼴·구슬 그림 생성 |
 | `docs/` | [스킬 목록](docs/skill-catalog.md), [외부 스킬](docs/external-skills.md), [Opus 5.6 기준으로 정한 것](docs/opus-5-6.md), [실측](docs/evaluations/2026-12-23.md) |
 | `index.html`, `assets/` | [소개 페이지](#소개-페이지) |
 
@@ -89,11 +89,14 @@ python3 scripts/validate.py
 
 ## 소개 페이지
 
+[![전문가 스킬 34개. 묶음마다 색 블록 하나, 스킬마다 유리구슬 하나](assets/cover-experts.jpg)](https://seung-won-yu.github.io/claude-agent-kit/#experts)
+
 `index.html` 한 장입니다. 외부 라이브러리 없이 WebGL2로 유리구슬과 글자를 그리고, 3D를 쓸 수 없는 브라우저에는 정지 화면을 보여 줍니다. 화면의 수치와 명령 규칙은 저장소의 실측 결과와 훅에서 뽑습니다.
 
 ```bash
 python3 scripts/build-page-data.py                      # 실측 결과나 훅 규칙을 바꾼 뒤
 python3 scripts/build-font.py PretendardVariable.woff2  # 페이지 글을 바꾼 뒤 (fonttools, brotli 필요)
+node scripts/render-marbles.mjs                          # 전문가 스킬 묶음을 바꾼 뒤 (Chrome, Node 22)
 python3 -m http.server                                  # http://localhost:8000 에서 확인
 ```
 

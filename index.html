@@ -129,14 +129,19 @@ cd claude-agent-kit
   </section>
 
   <section class="block notes" id="more">
-    <div class="wrap experts" id="experts">
-      <div class="experts-head">
-        <h2>전문가 스킬 34개를<br>더 붙일 수 있습니다</h2>
-        <p>GSAP 공식, Vercel, Anthropic처럼 널리 쓰이는 공개 스킬입니다. 자동 실행과 외부 전송이 없는지 살핀 판을 커밋과 파일 해시로 고정해 받습니다.</p>
-        <article class="expert" id="expert" aria-live="polite"></article>
+    <div class="experts" id="experts">
+      <div class="wrap experts-head">
+        <h2>전문가 34명이 더 있습니다</h2>
+        <p>구슬 하나가 스킬 하나입니다. GSAP 공식, Vercel, Anthropic처럼 널리 쓰이는 공개 스킬을 커밋과 파일 해시로 고정해 받습니다. 이름을 누르면 부탁하는 말의 예시가 나옵니다.</p>
       </div>
-      <div class="roster" id="roster"></div>
-      <pre class="code" tabindex="0" aria-label="전문가 스킬 설치 명령"><code translate="no">python3 scripts/install-specialists.py <span class="whole">--apply</span></code></pre>
+      <div class="wall" id="wall">
+        <div class="patch patch-install">
+          <h3>한 줄로 34개 모두</h3>
+          <p>먼저 확인만 하려면 --apply를 빼고 실행하세요.</p>
+          <pre class="code" tabindex="0" aria-label="전문가 스킬 설치 명령"><code translate="no">python3 scripts/install-specialists.py <span class="whole">--apply</span></code></pre>
+          <div class="row"><a class="btn ghost" href="https://github.com/Seung-Won-Yu/claude-agent-kit/blob/main/docs/external-skills.md">34개 출처 보기</a></div>
+        </div>
+      </div>
     </div>
     <div class="wrap" id="notes">
       <details>

@@ -170,39 +170,46 @@
   ["#e8640a", "#0b7f3a", "#6a2bd9", "#e0246c", "#1f3df0"].forEach(function (c, i) { var li = make("li", data.skills[i].group); li.style.setProperty("--c", c); $("groups").appendChild(li); });
   choose(items.findIndex(function (k) { return k.name === "risk-assessment"; }), true);
 
-  /* 전문가 스킬 색인: 이름을 누르면 요청 예시와 출처가 바뀐다 */
-  var chosen;
-  function meet(item, button) {
-    if (chosen) chosen.setAttribute("aria-pressed", "false"); button.setAttribute("aria-pressed", "true"); chosen = button;
-    var link = make("a", item.repo); link.href = item.url;
-    var from = make("p", "", "from"); from.append(link, " 별 " + (item.stars < 1 ? Math.round(item.stars * 1000) : item.stars + "k"));
-    var say = item.ask ? make("q", item.ask) : make("code", item.name === "review-animations" ? "/review-animations" : item.name); if (!item.ask) say.translate = false;
-    $("expert").replaceChildren(say, make("p", item.does), from);
-  }
-  data.experts.forEach(function (g) {
-    var box = make("div"); box.setAttribute("role", "group"); box.setAttribute("aria-label", g.group); box.appendChild(make("h3", g.group));
-    var list = make("div", "", "faces");
-    g.items.forEach(function (item) { var b = make("button", item.short); b.type = "button"; b.setAttribute("aria-pressed", "false"); b.addEventListener("click", function () { meet(item, b); }); list.appendChild(b); if (item.name === "better-layout") meet(item, b); });
-    box.appendChild(list); $("roster").appendChild(box);
+  /* 전문가 스킬: 묶음마다 색 블록 하나. 이름을 누르면 그 블록의 요청 예시와 출처가 바뀐다 */
+  var PATCHES = [["layout", "#ffcd28", 720], ["3d", "#c8beff", 720], ["motion", "#ff8646", 1180], ["react", "#8ccdfa", 720], ["server", "#d4f7e9", 720], ["plan", "#ff9ec8", 720]];
+  data.experts.forEach(function (g, n) {
+    var look = PATCHES[n], box = make("section", "", "patch patch-" + look[0]), pic = make("img"), told = make("div", "", "told"), list = make("div", "", "faces"), chosen;
+    box.style.setProperty("--c", look[1]); box.dataset.c = look[1]; box.setAttribute("aria-label", g.group);
+    pic.src = "assets/rack-" + look[0] + ".webp"; pic.alt = ""; pic.loading = "lazy"; pic.decoding = "async"; pic.width = look[2]; pic.height = look[2] > 720 ? 440 : 480;
+    told.setAttribute("aria-live", "polite");
+    function meet(item, button) {
+      if (chosen) chosen.setAttribute("aria-pressed", "false"); button.setAttribute("aria-pressed", "true"); chosen = button;
+      var link = make("a", item.repo), from = make("p", "", "from"), say = make("q", item.ask);
+      link.href = item.url; from.append(link, " 별 " + (item.stars < 1 ? Math.round(item.stars * 1000) : item.stars + "k"));
+      told.replaceChildren(say, make("p", item.does), from);
+    }
+    list.setAttribute("role", "group"); list.setAttribute("aria-label", g.group + " 스킬");
+    g.items.forEach(function (item, i) { var b = make("button", item.short); b.type = "button"; b.setAttribute("aria-pressed", "false"); b.addEventListener("click", function () { meet(item, b); }); list.appendChild(b); if (!i) meet(item, b); });
+    box.append(make("h3", g.group), told, pic, list); $("wall").insertBefore(box, $("wall").lastElementChild);
   });
+  $("wall").lastElementChild.dataset.c = "#0b1030";
 
   data.requests.forEach(function (r) { var tr = make("tr"); [r.prompt, owner(r), EFFECT[r.effect], r.confirm ? "예" : "아니요"].forEach(function (t) { tr.appendChild(make("td", t)); }); $("all").appendChild(tr); });
 
   /* 메뉴: 구역 위치는 크기가 바뀔 때만 잰다 */
-  var links = Array.from(document.querySelectorAll(".top nav a:not(.pill)")), parts = Array.from(document.querySelectorAll("main > section")), tops = [], active = "", crossing = new Set();
-  function measure() { tops = parts.map(function (el) { return el.getBoundingClientRect().top + scrollY; }); notesTop = tops[tops.length - 1]; where(); }
+  var links = Array.from(document.querySelectorAll(".top nav a:not(.pill)")), parts = Array.from(document.querySelectorAll("main > section")), tops = [], patches = [], paper0 = "", active = "", crossing = new Set();
+  function measure() { tops = parts.map(function (el) { return el.getBoundingClientRect().top + scrollY; }); notesTop = tops[tops.length - 1]; patches = Array.from(document.querySelectorAll(".patch")).map(function (el) { var r = el.getBoundingClientRect(); return [r.top + scrollY, r.bottom + scrollY, el.dataset.c, r.left < 1, r.right > innerWidth * 0.75]; }); where(); }
   function where() {
     var y = scrollY, k = 0; while (k < tops.length - 1 && tops[k + 1] < y + innerHeight * 0.5) k++;
     var id = parts[k].id; id = id === "ask" ? "guard" : id === "context" ? "agents" : id;
     if (id !== active) { active = id; links.forEach(function (a) { if (a.hash === "#" + id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); }
     if (!glass) header.classList.toggle("on-dark", parts[k].id === "guard");
-    header.classList.toggle("on-paper", notesTop < y + 38);
+    var paper = notesTop < y + 38, sides = ["#fff", "#fff"]; header.classList.toggle("on-paper", paper);
+    if (paper) { patches.forEach(function (p) { if (p[0] <= y + 38 && p[1] > y + 38) { if (p[3]) sides[0] = p[2]; if (p[4]) sides[1] = p[2]; } }); }
+    // 블록이 나란히 놓이면 메뉴 바탕도 반씩 나눈다
+    var under0 = "linear-gradient(90deg, " + sides[0] + " 50%, " + sides[1] + " 0)";
+    if (under0 !== paper0) { paper0 = under0; header.style.setProperty("--paper", under0); header.classList.toggle("on-night", sides[0] === "#0b1030"); }
   }
   // 글자가 메뉴 밑을 지날 때만 바탕을 깐다
   var watch; function band() {
     if (watch) watch.disconnect(); crossing.clear();
     watch = new IntersectionObserver(function (list) { list.forEach(function (e) { if (e.isIntersecting) crossing.add(e.target); else crossing.delete(e.target); }); header.classList.toggle("under", crossing.size > 0); }, { rootMargin: "0px 0px -" + Math.max(0, innerHeight - 70) + "px 0px" });
-    document.querySelectorAll("h2:not(.solid), .lede, .code, .sheet, .notes p, .roster, .scene .row").forEach(function (el) { watch.observe(el); });
+    document.querySelectorAll("h2:not(.solid), .lede, .code, .sheet, .notes p, .patch, .scene .row").forEach(function (el) { watch.observe(el); });
   }
   new ResizeObserver(function () { measure(); band(); }).observe(document.body);
   addEventListener("resize", band); addEventListener("scroll", where, { passive: true }); measure();

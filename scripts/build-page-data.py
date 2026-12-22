@@ -83,6 +83,12 @@ EXPERTS = {
         "better-colors": ("색 구성", "팔레트와 색 이름을 역할대로 정리하고 대비를 잽니다."),
         "gridlines": ("정렬 실측", "화면에 안내선을 긋고 몇 px 어긋났는지 재서 맞춥니다."),
     },
+    "3D": {
+        "threejs-fundamentals": ("3D 장면", "Three.js로 장면, 카메라, 조명 틀을 세우고 정리합니다."),
+        "threejs-shaders": ("3D 재질", "유리, 물결처럼 직접 짠 재질과 효과를 만듭니다."),
+        "threejs-interaction": ("3D 조작", "3D 물체를 누르고, 집고, 돌리게 합니다."),
+        "threejs-performance": ("3D 속도", "휴대폰에서도 버벅이지 않게 그리는 양과 메모리를 줄입니다."),
+    },
     "움직임": {
         "animate": ("등장 움직임", "요소 하나를 움직일지부터 정하고 도구, 곡선, 시간, 끝나는 방식까지 구현합니다."),
         "choreograph": ("움직임 순서", "여러 요소가 함께 움직일 때 무엇이 먼저 가고 무엇이 멈춰 있을지 정합니다."),
@@ -95,12 +101,6 @@ EXPERTS = {
         "gsap-scrolltrigger": ("GSAP 스크롤", "스크롤에 맞춰 고정되고 바뀌는 장면을 만듭니다."),
         "gsap-plugins": ("GSAP 플러그인", "글자 쪼개기, 선 그리기, 위치 바꾸기 같은 효과를 붙입니다."),
         "gsap-react": ("GSAP과 React", "React 안에서 GSAP을 쓰고 깨끗이 정리하는 방법을 다룹니다."),
-    },
-    "3D": {
-        "threejs-fundamentals": ("3D 장면", "Three.js로 장면, 카메라, 조명 틀을 세우고 정리합니다."),
-        "threejs-shaders": ("3D 재질", "유리, 물결처럼 직접 짠 재질과 효과를 만듭니다."),
-        "threejs-interaction": ("3D 조작", "3D 물체를 누르고, 집고, 돌리게 합니다."),
-        "threejs-performance": ("3D 속도", "휴대폰에서도 버벅이지 않게 그리는 양과 메모리를 줄입니다."),
     },
     "React와 화면": {
         "react-best-practices": ("React 속도", "Vercel이 정리한 React·Next.js 성능 규칙을 적용합니다."),
@@ -123,6 +123,22 @@ EXPERTS = {
         "prioritization-frameworks": ("우선순위", "RICE, Kano, MoSCoW 가운데 맞는 방법으로 순서를 정합니다."),
         "grilling": ("집요한 질문", "계획에 정해지지 않은 것이 없어질 때까지 되묻습니다."),
     },
+}
+# Sample requests for experts without a measured one.
+SAMPLES = {
+    "threejs-fundamentals": "Three.js로 제품을 돌려 보는 3D 장면을 처음부터 만들어줘",
+    "threejs-shaders": "3D 로고를 물결치는 유리 재질로 바꿔줘",
+    "choreograph": "첫 화면에서 제목, 사진, 버튼이 한 흐름으로 들어오게 해줘",
+    "emil-design-eng": "버튼 누르는 느낌이랑 팝오버 열리는 게 어색해. 다듬어줘",
+    "review-animations": "/review-animations",
+    "gsap-core": "GSAP으로 카드가 차례로 떠오르게 해줘",
+    "gsap-timeline": "GSAP으로 인트로 다섯 동작을 한 순서로 묶어줘",
+    "gsap-plugins": "제목 글자가 하나씩 쪼개져 나타나게 GSAP으로 해줘",
+    "gsap-react": "React 컴포넌트 안에서 GSAP이 두 번 실행돼. 고쳐줘",
+    "react-best-practices": "이 Next.js 화면이 쓸데없이 다시 그려져. 줄여줘",
+    "webapp-testing": "로그인부터 결제까지 브라우저로 눌러 보고 화면을 남겨줘",
+    "codebase-design": "주문 모듈이 너무 얽혀 있어. 경계를 다시 나눠줘",
+    "test-scenarios": "예약 취소 기능의 QA 테스트 시나리오를 써줘",
 }
 # Repository stars in thousands, 2026-12-22 and 23.
 STARS = {
@@ -187,7 +203,7 @@ def main():
     asked = {row["answer"]["primary_skill"]: row["prompt"] for row in tried["routing"] if all(row["checks"].values())}
     asked.setdefault("web-design-guidelines", measured["web-design-guidelines"])
     experts = [{"group": group, "items": [
-        {"name": name, "short": short, "does": does, "ask": asked.get(name), "repo": lock[name]["repo"],
+        {"name": name, "short": short, "does": does, "ask": asked.get(name) or SAMPLES[name], "repo": lock[name]["repo"],
          "url": f'https://github.com/{lock[name]["repo"]}/tree/{lock[name]["ref"]}/{lock[name]["path"]}',
          "stars": STARS[lock[name]["repo"]]}
         for name, (short, does) in skills.items()]} for group, skills in EXPERTS.items()]

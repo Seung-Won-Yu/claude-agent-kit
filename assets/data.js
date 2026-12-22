@@ -357,6 +357,47 @@ globalThis.KIT_DATA = {
    ]
   },
   {
+   "group": "3D",
+   "items": [
+    {
+     "name": "threejs-fundamentals",
+     "short": "3D 장면",
+     "does": "Three.js로 장면, 카메라, 조명 틀을 세우고 정리합니다.",
+     "ask": "Three.js로 제품을 돌려 보는 3D 장면을 처음부터 만들어줘",
+     "repo": "CloudAI-X/threejs-skills",
+     "url": "https://github.com/CloudAI-X/threejs-skills/tree/208aaaf983468db1eb9d110ad3cb53afbd0039eb/skills/threejs-fundamentals",
+     "stars": 5.5
+    },
+    {
+     "name": "threejs-shaders",
+     "short": "3D 재질",
+     "does": "유리, 물결처럼 직접 짠 재질과 효과를 만듭니다.",
+     "ask": "3D 로고를 물결치는 유리 재질로 바꿔줘",
+     "repo": "CloudAI-X/threejs-skills",
+     "url": "https://github.com/CloudAI-X/threejs-skills/tree/208aaaf983468db1eb9d110ad3cb53afbd0039eb/skills/threejs-shaders",
+     "stars": 5.5
+    },
+    {
+     "name": "threejs-interaction",
+     "short": "3D 조작",
+     "does": "3D 물체를 누르고, 집고, 돌리게 합니다.",
+     "ask": "Three.js 구슬을 마우스로 집어서 끌 수 있게 해줘",
+     "repo": "CloudAI-X/threejs-skills",
+     "url": "https://github.com/CloudAI-X/threejs-skills/tree/208aaaf983468db1eb9d110ad3cb53afbd0039eb/skills/threejs-interaction",
+     "stars": 5.5
+    },
+    {
+     "name": "threejs-performance",
+     "short": "3D 속도",
+     "does": "휴대폰에서도 버벅이지 않게 그리는 양과 메모리를 줄입니다.",
+     "ask": "Three.js로 만든 3D 장면이 휴대폰에서 버벅여, 가볍게 해줘",
+     "repo": "CloudAI-X/threejs-skills",
+     "url": "https://github.com/CloudAI-X/threejs-skills/tree/208aaaf983468db1eb9d110ad3cb53afbd0039eb/skills/threejs-performance",
+     "stars": 5.5
+    }
+   ]
+  },
+  {
    "group": "움직임",
    "items": [
     {
@@ -372,7 +413,7 @@ globalThis.KIT_DATA = {
      "name": "choreograph",
      "short": "움직임 순서",
      "does": "여러 요소가 함께 움직일 때 무엇이 먼저 가고 무엇이 멈춰 있을지 정합니다.",
-     "ask": null,
+     "ask": "첫 화면에서 제목, 사진, 버튼이 한 흐름으로 들어오게 해줘",
      "repo": "emilkowalski/skills",
      "url": "https://github.com/emilkowalski/skills/tree/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/choreograph",
      "stars": 67
@@ -381,7 +422,7 @@ globalThis.KIT_DATA = {
      "name": "emil-design-eng",
      "short": "누름과 호버",
      "does": "버튼 반응, 팝오버 위치, 전환 속도 같은 작은 감각을 다듬습니다.",
-     "ask": null,
+     "ask": "버튼 누르는 느낌이랑 팝오버 열리는 게 어색해. 다듬어줘",
      "repo": "emilkowalski/skills",
      "url": "https://github.com/emilkowalski/skills/tree/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/emil-design-eng",
      "stars": 67
@@ -408,7 +449,7 @@ globalThis.KIT_DATA = {
      "name": "review-animations",
      "short": "움직임 검토",
      "does": "움직임 코드를 읽고 고칠 곳을 짚습니다. 이름을 불러야 실행됩니다.",
-     "ask": null,
+     "ask": "/review-animations",
      "repo": "emilkowalski/skills",
      "url": "https://github.com/emilkowalski/skills/tree/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/review-animations",
      "stars": 67
@@ -417,7 +458,7 @@ globalThis.KIT_DATA = {
      "name": "gsap-core",
      "short": "GSAP 기초",
      "does": "GSAP으로 움직이는 기본 문법과 움직임 줄이기 설정을 다룹니다.",
-     "ask": null,
+     "ask": "GSAP으로 카드가 차례로 떠오르게 해줘",
      "repo": "greensock/gsap-skills",
      "url": "https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-core",
      "stars": 20
@@ -426,7 +467,7 @@ globalThis.KIT_DATA = {
      "name": "gsap-timeline",
      "short": "GSAP 순서",
      "does": "여러 동작을 한 시간표에 올려 순서와 겹침을 맞춥니다.",
-     "ask": null,
+     "ask": "GSAP으로 인트로 다섯 동작을 한 순서로 묶어줘",
      "repo": "greensock/gsap-skills",
      "url": "https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-timeline",
      "stars": 20
@@ -444,7 +485,7 @@ globalThis.KIT_DATA = {
      "name": "gsap-plugins",
      "short": "GSAP 플러그인",
      "does": "글자 쪼개기, 선 그리기, 위치 바꾸기 같은 효과를 붙입니다.",
-     "ask": null,
+     "ask": "제목 글자가 하나씩 쪼개져 나타나게 GSAP으로 해줘",
      "repo": "greensock/gsap-skills",
      "url": "https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-plugins",
      "stars": 20
@@ -453,51 +494,10 @@ globalThis.KIT_DATA = {
      "name": "gsap-react",
      "short": "GSAP과 React",
      "does": "React 안에서 GSAP을 쓰고 깨끗이 정리하는 방법을 다룹니다.",
-     "ask": null,
+     "ask": "React 컴포넌트 안에서 GSAP이 두 번 실행돼. 고쳐줘",
      "repo": "greensock/gsap-skills",
      "url": "https://github.com/greensock/gsap-skills/tree/aed9cfd3277740755f6bfc1155c7aa645403b760/skills/gsap-react",
      "stars": 20
-    }
-   ]
-  },
-  {
-   "group": "3D",
-   "items": [
-    {
-     "name": "threejs-fundamentals",
-     "short": "3D 장면",
-     "does": "Three.js로 장면, 카메라, 조명 틀을 세우고 정리합니다.",
-     "ask": null,
-     "repo": "CloudAI-X/threejs-skills",
-     "url": "https://github.com/CloudAI-X/threejs-skills/tree/208aaaf983468db1eb9d110ad3cb53afbd0039eb/skills/threejs-fundamentals",
-     "stars": 5.5
-    },
-    {
-     "name": "threejs-shaders",
-     "short": "3D 재질",
-     "does": "유리, 물결처럼 직접 짠 재질과 효과를 만듭니다.",
-     "ask": null,
-     "repo": "CloudAI-X/threejs-skills",
-     "url": "https://github.com/CloudAI-X/threejs-skills/tree/208aaaf983468db1eb9d110ad3cb53afbd0039eb/skills/threejs-shaders",
-     "stars": 5.5
-    },
-    {
-     "name": "threejs-interaction",
-     "short": "3D 조작",
-     "does": "3D 물체를 누르고, 집고, 돌리게 합니다.",
-     "ask": "Three.js 구슬을 마우스로 집어서 끌 수 있게 해줘",
-     "repo": "CloudAI-X/threejs-skills",
-     "url": "https://github.com/CloudAI-X/threejs-skills/tree/208aaaf983468db1eb9d110ad3cb53afbd0039eb/skills/threejs-interaction",
-     "stars": 5.5
-    },
-    {
-     "name": "threejs-performance",
-     "short": "3D 속도",
-     "does": "휴대폰에서도 버벅이지 않게 그리는 양과 메모리를 줄입니다.",
-     "ask": "Three.js로 만든 3D 장면이 휴대폰에서 버벅여, 가볍게 해줘",
-     "repo": "CloudAI-X/threejs-skills",
-     "url": "https://github.com/CloudAI-X/threejs-skills/tree/208aaaf983468db1eb9d110ad3cb53afbd0039eb/skills/threejs-performance",
-     "stars": 5.5
     }
    ]
   },
@@ -508,7 +508,7 @@ globalThis.KIT_DATA = {
      "name": "react-best-practices",
      "short": "React 속도",
      "does": "Vercel이 정리한 React·Next.js 성능 규칙을 적용합니다.",
-     "ask": null,
+     "ask": "이 Next.js 화면이 쓸데없이 다시 그려져. 줄여줘",
      "repo": "vercel-labs/agent-skills",
      "url": "https://github.com/vercel-labs/agent-skills/tree/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/react-best-practices",
      "stars": 36
@@ -544,7 +544,7 @@ globalThis.KIT_DATA = {
      "name": "webapp-testing",
      "short": "브라우저 검사",
      "does": "실제 브라우저를 띄워 흐름을 눌러 보고 화면을 남깁니다.",
-     "ask": null,
+     "ask": "로그인부터 결제까지 브라우저로 눌러 보고 화면을 남겨줘",
      "repo": "anthropics/skills",
      "url": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing",
      "stars": 211
@@ -558,7 +558,7 @@ globalThis.KIT_DATA = {
      "name": "codebase-design",
      "short": "모듈 설계",
      "does": "코드 안의 경계를 다시 나눠 고치고 시험하기 쉽게 만듭니다.",
-     "ask": null,
+     "ask": "주문 모듈이 너무 얽혀 있어. 경계를 다시 나눠줘",
      "repo": "mattpocock/skills",
      "url": "https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/codebase-design",
      "stars": 355
@@ -626,7 +626,7 @@ globalThis.KIT_DATA = {
      "name": "test-scenarios",
      "short": "테스트 시나리오",
      "does": "QA가 그대로 따라 할 수 있는 순서와 기대 결과를 씁니다.",
-     "ask": null,
+     "ask": "예약 취소 기능의 QA 테스트 시나리오를 써줘",
      "repo": "phuryn/pm-skills",
      "url": "https://github.com/phuryn/pm-skills/tree/9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef/pm-execution/skills/test-scenarios",
      "stars": 29
