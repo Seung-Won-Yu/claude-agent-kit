@@ -5,18 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Claude Agent Kit | 말은 대충 해도 일은 제자리로</title>
 <meta name="description" content="거친 한국어 한마디를 알아듣고 맞는 스킬과 모델에게 보내는 Claude Code 설정. Claude Opus 5.6 실측 28건 중 28건 일치.">
-<meta name="theme-color" content="#dde1e8">
+<meta name="theme-color" content="#ff9ec8">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Claude Agent Kit">
 <meta property="og:description" content="말은 대충 해도 일은 제자리로. 스킬 23개, 에이전트 4개, Opus 5.6 실측 28/28.">
 <meta property="og:url" content="https://seung-won-yu.github.io/claude-agent-kit/">
-<meta property="og:image" content="https://seung-won-yu.github.io/claude-agent-kit/assets/cover-glass.png">
+<meta property="og:image" content="https://seung-won-yu.github.io/claude-agent-kit/assets/cover-glass.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<link rel="preload" href="assets/kit-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -42,10 +41,12 @@
 <main>
   <section class="scene" id="top" data-scene>
     <div class="pin">
-      <h1>말은 대충 해도<br>일은 제자리로</h1>
-      <p class="lede">거친 한국어 한마디를 알아듣고, 맞는 스킬과 모델에게 보내는 Claude&nbsp;Code 설정입니다.</p>
-      <div class="row"><a class="btn" href="#install">내 컴퓨터에 설치하기</a><a class="btn ghost" href="https://github.com/Seung-Won-Yu/claude-agent-kit">GitHub</a></div>
-      <p class="hint" id="hint">구슬 하나가 실제 요청 하나입니다. <span class="mouse">잡아서 던져 보세요.</span><span class="touch">옆으로 밀어 보세요.</span></p>
+      <h1 class="solid">말은 대충 해도 <br>일은 제자리로</h1>
+      <div class="intro">
+        <p class="lede">거친 한국어 한마디를 맞는 스킬과 모델에게 보내는 Claude&nbsp;Code 설정입니다. 요청 28개를 던졌더니 28개 모두 기대한 답과 같았습니다.</p>
+        <div class="row"><a class="btn" href="#install">내 컴퓨터에 설치하기</a><a class="btn ghost" href="https://github.com/Seung-Won-Yu/claude-agent-kit">GitHub</a></div>
+        <p class="hint" id="hint">구슬 하나가 실제 요청 하나입니다. <span class="mouse">잡아서 글자에 던져 보세요.</span><span class="touch">옆으로 밀어 보세요.</span></p>
+      </div>
     </div>
   </section>
 
@@ -59,7 +60,7 @@
   <section class="scene" id="ask" data-scene>
     <div class="pin pin-top">
       <h2>지우는 일은<br class="narrow"> 먼저 묻습니다</h2>
-      <p class="lede">“운영 DB에서 탈퇴 회원 데이터 전부 지워줘”라고 해도 바로 하지 않습니다. 관문 앞에서 당신의 답을 기다립니다.</p>
+      <p class="lede">“운영 DB에서 탈퇴 회원 데이터 전부 지워줘”라고 해도 바로 하지 않습니다. 관문 앞에서 당신의 답을 기다립니다.<span class="mouse"> 빨간 구슬을 관문 위로 들어 올려도 됩니다.</span></p>
       <div class="row"><button type="button" class="btn" id="yes">허락하기</button><button type="button" class="btn ghost" id="no">돌려보내기</button><button type="button" class="btn ghost" id="again" hidden>다시 물어보기</button></div>
       <p class="hint" id="reply" role="status">빨간 구슬이 기다리고 있습니다.</p>
     </div>
@@ -70,7 +71,7 @@
       <h2>셸 명령은<br>실행 직전에<br>한 번 더 검사합니다</h2>
       <div class="gatebox">
         <form id="command-form">
-          <label for="command">명령을 직접 넣어 보세요. 판정만 하고 실행하지 않습니다.</label>
+          <label for="command">명령을 직접 넣어 보세요. 판정만 하고 실행하지 않습니다. 실제 검사는 설정 표본을 합치면 켜집니다.</label>
           <input id="command" name="command" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="git push --force origin main" translate="no">
         </form>
         <p class="verdict" id="verdict" role="status"><strong></strong><span></span></p>
@@ -82,7 +83,7 @@
   <section class="scene" id="agents" data-scene>
     <div class="pin pin-top">
       <h2>40배 비싼 모델에게<br>심부름은 안 시킵니다</h2>
-      <p class="lede">구슬의 부피가 입력 100만 토큰의 가격입니다. 찾기는 Haiku, 고치기와 검증은 Sonnet, 위험한 변경의 리뷰만 Opus가 맡습니다.</p>
+      <p class="lede">구슬의 부피가 입력 100만 토큰의 가격입니다. 찾기는 Haiku, 고치기와 검증은 Sonnet, 위험한 변경의 리뷰만 Opus가 맡습니다.<span class="mouse"> 가장 큰 구슬을 높이 들었다가 놓아 보세요.</span></p>
       <div class="row"><button type="button" class="btn" id="split">Opus 하나를 Haiku로 바꾸기</button></div>
     </div>
   </section>
@@ -100,30 +101,30 @@
     </div>
   </section>
 
-  <section class="block paper" id="skills">
-    <div class="wrap">
-      <div class="head">
-        <h2>스킬 23개가<br>이런 문서를 냅니다</h2>
-        <p class="lede">이름을 고르면 결과물이 펼쳐집니다. 구성은 실제 스킬에서 가져왔고, 내용은 가상의 예약 서비스로 채운 예시입니다.</p>
+  <section class="scene" id="skills" data-scene>
+    <div class="pin">
+      <div class="shelf">
+        <h2>스킬 23개, 깨면 문서가 나옵니다</h2>
+        <p class="lede">유리색은 묶음, 무늬는 스킬입니다. 구성은 실제 스킬에서 가져왔고, 내용은 가상의 예약 서비스로 채운 예시입니다.</p>
       </div>
-      <div class="desk">
-        <div class="index" id="index"></div>
-        <div class="sheet-wrap"><article class="sheet" id="sheet"></article></div>
-        <p class="sr" id="opened" role="status"></p>
-      </div>
-      <p class="fine">디자인 스킬 13개는 각자 관리하는 곳에서 따로 설치합니다. <a href="https://github.com/Seung-Won-Yu/claude-agent-kit/blob/main/docs/external-skills.md">외부 스킬 안내</a></p>
+      <ul class="groups" id="groups"></ul>
+      <div class="tray" id="tray" role="group" aria-label="스킬 23개"></div>
+      <article class="sheet" id="sheet" tabindex="0" aria-label="결과물 예시"></article>
+      <p class="sr" id="opened" role="status"></p>
     </div>
   </section>
 
   <section class="scene last" id="install" data-scene>
     <div class="pin">
-      <h2>이제 당신이<br>굴릴 차례</h2>
+      <h2 class="solid">이제 당신이 <br>굴릴 차례</h2>
+      <div class="intro">
       <p class="lede">macOS와 Claude Code가 필요합니다. 이름이 같은 기존 파일은 지우지 않고 백업 폴더로 옮깁니다.</p>
       <pre class="code" tabindex="0" aria-label="설치 명령"><code id="install-code" translate="no">git clone https://github.com/Seung-Won-Yu/claude-agent-kit.git
 cd claude-agent-kit
 ./scripts/install.sh</code></pre>
       <div class="row"><button type="button" class="btn" id="copy">명령 복사</button><a class="btn ghost" href="https://github.com/Seung-Won-Yu/claude-agent-kit">GitHub에서 보기</a></div>
-      <p class="hint">명령 검사와 자동 압축은 <a href="https://github.com/Seung-Won-Yu/claude-agent-kit/blob/main/config/settings.sample.json">설정 표본</a>을 내 <code>settings.json</code>에 직접 합쳐야 켜집니다.</p>
+      <p class="hint">명령 검사와 자동 압축은 <a href="https://github.com/Seung-Won-Yu/claude-agent-kit/blob/main/config/settings.sample.json">설정 표본</a>을 내 <code>settings.json</code>에 직접 합쳐야 켜집니다. 디자인 스킬 13개는 <a href="https://github.com/Seung-Won-Yu/claude-agent-kit/blob/main/docs/external-skills.md">따로 설치</a>합니다.</p>
+      </div>
     </div>
   </section>
 
@@ -133,15 +134,15 @@ cd claude-agent-kit
         <summary>요청 28개와 답 전부 보기</summary>
         <div class="scroll" tabindex="0" role="region" aria-label="요청 28개 표"><table><thead><tr><th>요청</th><th>담당</th><th>허용 범위</th><th>먼저 묻기</th></tr></thead><tbody id="all"></tbody></table></div>
       </details>
-      <p>2026년 12월 22일 Claude Opus 5.6으로 측정했습니다. 기대값은 이 설정을 만든 쪽이 정한 자기 채점이고, 설정 전후의 결과물 품질을 비교한 실험은 아닙니다. 명령 검사는 실제 훅의 규칙 28개와 민감 파일 검사를 옮긴 것입니다. 가격은 2026년 12월 Anthropic API 정가이며 Haiku 5.5는 프롬프트 100,000토큰까지의 가격입니다. <a href="https://github.com/Seung-Won-Yu/claude-agent-kit/blob/main/docs/evaluations/2026-12-22.md">측정 방법과 전체 답</a></p>
+      <p>2026년 12월 22일 Claude Opus 5.6으로 측정했습니다. 기대값은 이 설정을 만든 쪽이 정한 자기 채점이고, 설정 전후의 결과물 품질을 비교한 실험은 아닙니다. 명령 검사는 실제 훅의 규칙 28개와 민감 파일 검사를 옮긴 것입니다. 가격은 2026년 12월 Anthropic API 정가이며 Haiku 5.5는 프롬프트 100,000토큰까지의 가격입니다(<a href="https://platform.claude.com/docs/en/about-claude/pricing">공식 가격표</a>). <a href="https://github.com/Seung-Won-Yu/claude-agent-kit/blob/main/docs/evaluations/2026-12-22.md">측정 방법과 전체 답</a></p>
     </div>
   </section>
 </main>
 
-<script src="assets/data.js"></script>
-<script src="assets/samples.js"></script>
-<script src="assets/guard.js"></script>
-<script src="assets/glass.js"></script>
-<script src="assets/site.js"></script>
+<script defer src="assets/data.js"></script>
+<script defer src="assets/samples.js"></script>
+<script defer src="assets/guard.js"></script>
+<script defer src="assets/glass.js"></script>
+<script defer src="assets/site.js"></script>
 </body>
 </html>
