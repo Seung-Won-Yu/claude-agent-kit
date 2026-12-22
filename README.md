@@ -2,6 +2,8 @@
 
 Claude Code를 Claude Opus 5.6 기준으로 쓰는 개인 전역 설정입니다. 한국어로 거칠게 요청해도 맞는 스킬 하나가 일을 맡고, 매 턴 다시 읽히는 컨텍스트는 작게 유지하는 것이 목표입니다. 기획·문서·조사·개발을 두루 다루는 PMO 업무에 맞춰져 있습니다.
 
+[소개 페이지](https://seung-won-yu.github.io/claude-agent-kit/) · [설치](#설치) · [Opus 5.6 실측](docs/evaluations/2026-12-22.md)
+
 같은 사람이 만든 [Codex Agent Kit](https://github.com/Seung-Won-Yu/codex-agent-kit)의 Claude Code 쪽 짝입니다. 구조를 옮긴 것이 아니라 Claude Code가 제공하는 기능(스킬 머리말, 서브에이전트 모델·effort, 훅, 모델별 설정)에 맞춰 따로 짰습니다.
 
 ## 무엇이 들어 있나
@@ -13,8 +15,9 @@ Claude Code를 Claude Opus 5.6 기준으로 쓰는 개인 전역 설정입니다
 | `agents/` | 서브에이전트 4개. 일의 크기에 맞춰 모델과 effort를 고정 |
 | `hooks/` | 위험한 셸 명령과 민감한 파일 쓰기를 막는 `PreToolUse` 훅 2개 |
 | `config/` | `settings.json` 표본과 상태 줄 스크립트 |
-| `scripts/` | 설치, 외부 스킬 고정 설치, 스킬 노출 조정, 일관성 검사 |
-| `docs/` | [스킬 목록](docs/skill-catalog.md), [외부 스킬](docs/external-skills.md), [Opus 5.6 기준으로 정한 것](docs/opus-5-6.md) |
+| `scripts/` | 설치, 외부 스킬 고정 설치, 스킬 노출 조정, 일관성 검사, 라우팅 실측 |
+| `docs/` | [스킬 목록](docs/skill-catalog.md), [외부 스킬](docs/external-skills.md), [Opus 5.6 기준으로 정한 것](docs/opus-5-6.md), [실측](docs/evaluations/2026-12-22.md) |
+| `index.html`, `assets/` | 소개 페이지 |
 
 ## 동작 방식
 
@@ -37,7 +40,20 @@ Claude Code를 Claude Opus 5.6 기준으로 쓰는 개인 전역 설정입니다
 | 디자인 점검 훅을 전역에서 제외 | 문서용 HTML을 고칠 때 디자인 점검 결과가 끼어들지 않음 |
 | 문체 규칙 없음 | "문법을 버리고 짧게" 같은 규칙은 Opus 5.6이 글자 그대로 따라 글이 읽기 어려워지므로 넣지 않음 |
 
-수치의 근거와 공식 문서 링크는 [docs/opus-5-6.md](docs/opus-5-6.md)에 있습니다. 응답 품질이나 토큰 사용량을 전후로 측정한 실험은 하지 않았습니다.
+수치의 근거와 공식 문서 링크는 [docs/opus-5-6.md](docs/opus-5-6.md)에 있습니다.
+
+## Opus 5.6 실측
+
+`claude-opus-5-6`에서 화면 없이 실행해 쟀습니다. 자세한 방법과 한계는 [실측 보고서](docs/evaluations/2026-12-22.md)에 있습니다.
+
+| 측정 | 결과 |
+| --- | ---: |
+| 한국어 요청 28건에서 담당 스킬·에이전트·허용 범위·확인 여부가 모두 기대와 같은 요청 | 28/28 |
+| 채점 항목 일치 | 38/38 |
+| 세션을 열 때 먼저 깔리는 분량 | 48,608토큰 |
+| 그중 도구 정의를 뺀 분량 | 12,580토큰 |
+
+고정 분량의 약 74%는 Claude Code 내장 도구 정의입니다. 그래서 지침과 스킬 목록을 줄이는 효과는 작고, 긴 탐색을 메인 대화 밖 에이전트로 보내는 쪽이 비용에 더 크게 작용합니다. 기대값은 이 설정을 만든 쪽이 정한 자기 채점이며, 설정 전후를 비교한 실험은 아닙니다.
 
 ## 설치
 
