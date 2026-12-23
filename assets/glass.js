@@ -224,14 +224,14 @@ void main(){
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     return t;
   }
-  var FONT = '"Kit Sans", Pretendard, "Apple SD Gothic Neo", sans-serif';
+  var FONT = '"Kit Display", "Kit Sans", Pretendard, "Apple SD Gothic Neo", sans-serif';
   var lightTex = texture(gl.LINEAR), target0 = gl.createFramebuffer();
   gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGB10_A2, LIGHT, LIGHT); gl.bindFramebuffer(gl.FRAMEBUFFER, target0); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, lightTex, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
 
   /* 줄 이름은 바닥에 인쇄한다 */
   var printTex = texture(gl.LINEAR_MIPMAP_LINEAR);
   function printFloor() {
-    var paper = document.createElement("canvas"), c = paper.getContext("2d"); paper.width = 2944; paper.height = 160; c.textAlign = "center"; c.font = "650 84px " + FONT;
+    var paper = document.createElement("canvas"), c = paper.getContext("2d"); paper.width = 2944; paper.height = 160; c.textAlign = "center"; c.font = "800 84px " + FONT;
     data.bins.forEach(function (name, i) { c.fillText(name + " " + data.requests.filter(function (r) { return r.bin === i; }).length, (i + 1.1) * 320, 112); });
     gl.bindTexture(gl.TEXTURE_2D, printTex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, paper); gl.generateMipmap(gl.TEXTURE_2D);
   }
@@ -251,13 +251,13 @@ void main(){
   // width: 글자 폭(세계 단위), cx·cz: 가운데
   function carve(lines, width, cx, cz, paint, leading, lean) {
     var PX = 64, pad = 0.4, c = document.createElement("canvas").getContext("2d"), em = 200;
-    c.font = "800 " + em + "px " + FONT; if ("letterSpacing" in c) c.letterSpacing = -em * 0.04 + "px";
+    c.font = "800 " + em + "px " + FONT; if ("letterSpacing" in c) c.letterSpacing = -em * 0.01 + "px";
     // lean: 비스듬한 시점에서 빗금이 곧게 서 보이지 않도록 더 눕힌다
     var parts = lean ? lines[0].split(/(\/)/) : [], air = 0.14;
     var widest = lean ? parts.reduce(function (sum, t) { return sum + c.measureText(t).width; }, em * air * 2) : Math.max.apply(null, lines.map(function (t) { return c.measureText(t).width; })), size = em * width * PX / widest, pitch = size * (leading || 0.98);
     var w = Math.ceil((width + pad * 2) * PX), h = Math.ceil(pitch * lines.length + pad * 2 * PX), can = c.canvas; can.width = w; can.height = h;
-    c.font = "800 " + size + "px " + FONT; if ("letterSpacing" in c) c.letterSpacing = -size * 0.04 + "px";
-    if (lean) { var pen = pad * PX, base = pad * PX + size * 0.84; parts.forEach(function (t) { c.save(); c.translate(pen, base); if (t === "/") c.transform(1, 0, -lean, 1, -lean * size * 0.36, 0); c.fillText(t, 0, 0); c.restore(); pen += c.measureText(t).width + size * air; }); }
+    c.font = "800 " + size + "px " + FONT; if ("letterSpacing" in c) c.letterSpacing = -size * 0.01 + "px";
+    if (lean) { var pen = pad * PX, base = pad * PX + size * 0.84; parts.forEach(function (t) { c.save(); c.translate(pen, base); if (t === "/") { c.transform(1, 0, -lean, 1, -lean * size * 0.36, 0); c.transform(1, 0, 0, 0.84, 0, -0.056 * size); } c.fillText(t, 0, 0); c.restore(); pen += c.measureText(t).width + size * air; }); }
     else { c.textAlign = "center"; lines.forEach(function (t, i) { c.fillText(t, w / 2 - size * 0.02, pad * PX + pitch * i + size * 0.84); }); }
     var px = c.getImageData(0, 0, w, h).data, on = new Float64Array(w * h), off = new Float64Array(w * h);
     // 가장자리 픽셀의 흐린 정도로 윤곽의 자리를 한 픽셀보다 잘게 잡는다
@@ -326,8 +326,8 @@ void main(){
     return spots;
   }
   var INK = [24, 22, 34], BLUE = [31, 61, 240], drafts = {}, TEXTS = {
-    wide: { hero: [["말은 대충 해도", "일은 제자리로"], 12.6, 0, -0.85, BLUE, 1.1], proof: [["28/28"], 9.2, 0, 6.05, INK, 0.98, 0.5], end: [["이제 당신이", "굴릴 차례"], 9.0, 0.3, -1.2, BLUE, 1.08] },
-    tall: { hero: [["말은", "대충 해도", "일은", "제자리로"], 6.0, 0, -1.3, BLUE, 1.08], proof: [["28/28"], 7.5, 0, 5.7, INK], end: [["이제 당신이", "굴릴 차례"], 6.4, 0, -2.4, BLUE, 1.08] } };
+    wide: { hero: [["말은 대충 해도", "일은 제자리로"], 12.6, 0, -0.85, BLUE, 1.1], proof: [["28/28"], 9.1, 0, 6.15, INK, 0.98, 0.5], end: [["이제 당신이", "굴릴 차례"], 9.0, 0.3, -1.2, BLUE, 1.08] },
+    tall: { hero: [["말은", "대충 해도", "일은", "제자리로"], 6.0, 0, -1.3, BLUE, 1.08], proof: [["28/28"], 7.4, 0, 5.85, INK, 0.98, 0.02], end: [["이제 당신이", "굴릴 차례"], 6.4, 0, -2.4, BLUE, 1.08] } };
   /* 화면이 넓은지 좁은지에 따라 글자와 자리를 다시 놓는다 */
   function plan() {
     var key = wide ? "wide" : "tall"; if (planned === key) return; planned = key;
@@ -432,6 +432,7 @@ void main(){
     var firm = s > 0.8 && s < 2.4 ? 0 : 1;
     if (firm) for (var i = 0; i < N; i++) for (var j = i + 1; j < N; j++) {
       var a = balls[i], c = balls[j]; if (a.r < 0.05 || c.r < 0.05 || a.fly || c.fly || Math.abs(a.x) > 11 && Math.abs(c.x) > 11) continue;   // 화면 밖에서는 서로 밀지 않는다
+      if (i >= HAIKU && j <= OPUS && a !== held && c !== held && (a.x - c.x) * (target(a)[0] - target(c)[0]) < 0) continue;   // 자리가 뒤바뀐 모델 구슬은 서로 비켜 지나간다
       var ex = c.x - a.x, ey = c.y - a.y, ez = c.z - a.z, sum = a.r + c.r, dd = ex * ex + ey * ey + ez * ez;
       if (dd >= sum * sum || dd < 1e-9) continue;
       var l = Math.hypot(ex, ez) || 1e-3, push = sum - Math.sqrt(dd), ma = a.r * a.r * a.r, mc = c.r * c.r * c.r, wa = a === held ? 0 : c === held ? 1 : mc / (ma + mc), wc = 1 - wa;   // 손에 쥔 구슬은 밀리지 않는다
@@ -661,8 +662,9 @@ void main(){
   };
 
   // 셰이더는 뒤에서 컴파일하고, 글꼴이 오면 글자를 새긴다. 그동안 화면은 멈추지 않는다
+  var asked = performance.now();
   function begin() {
-    if (gl.isContextLost()) return hooks.lost();
+    if (gl.isContextLost() || performance.now() - asked > 8000) return hooks.lost();   // 준비가 끝나지 않으면 빈 화면 대신 정지 화면
     if (parallel && !(gl.getProgramParameter(bake, parallel.COMPLETION_STATUS_KHR) && gl.getProgramParameter(draw, parallel.COMPLETION_STATUS_KHR))) return setTimeout(begin, 24);
     try { B = finish(bake, SHARED.concat("size")); U = finish(draw, SHARED.concat(["res", "eye", "cam", "zoom", "shift", "vein", "spin", "hot", "ink", "fine", "paint", "print", "light"])); } catch (e) { console.warn(e); return hooks.lost(); }
     gl.bindVertexArray(gl.createVertexArray());
@@ -671,7 +673,7 @@ void main(){
     var key = wide ? "wide" : "tall", jobs = ["hero", "proof", "end"].map(function (n) { return function () { (drafts[key] = drafts[key] || {})[n] = carve.apply(null, TEXTS[key][n]); }; }).concat(printFloor, plan, function () { ready = true; resize(); size(); hooks.ready(); });
     (function next() { jobs.shift()(); if (jobs.length) setTimeout(next, 0); })();
   }
-  var fonts = document.fonts ? Promise.all([document.fonts.load('800 100px "Kit Sans"', "말은28"), document.fonts.load('650 100px "Kit Sans"', "문서")]).catch(function () {}) : Promise.resolve();
+  var fonts = document.fonts ? Promise.all([document.fonts.load('800 100px "Kit Display"', "말은28문서")]).catch(function () {}) : Promise.resolve();
   Promise.race([fonts, new Promise(function (r) { setTimeout(r, 2500); })]).then(begin);
   new ResizeObserver(size).observe(canvas); new ResizeObserver(size).observe(document.body);
   return api;

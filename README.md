@@ -95,7 +95,8 @@ python3 scripts/validate.py
 
 ```bash
 python3 scripts/build-page-data.py                      # 실측 결과나 훅 규칙을 바꾼 뒤
-python3 scripts/build-font.py PretendardVariable.woff2  # 페이지 글을 바꾼 뒤 (fonttools, brotli 필요)
+# 페이지 글을 바꾼 뒤 (fonttools, brotli 필요)
+python3 scripts/build-font.py --sans PretendardVariable.woff2 --display Paperlogy-8ExtraBold.woff2 --mono JetBrainsMono-Variable.woff2
 node scripts/render-marbles.mjs                          # 전문가 스킬 묶음을 바꾼 뒤 (Chrome, Node 22)
 python3 -m http.server                                  # http://localhost:8000 에서 확인
 ```
