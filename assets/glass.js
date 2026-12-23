@@ -334,7 +334,7 @@ void main(){
     if (!sets[key]) {
       var P = drafts[key] || {}; delete drafts[key]; ["hero", "proof", "end"].forEach(function (n) { if (!P[n]) P[n] = carve.apply(null, TEXTS[key][n]); });
       P.first = wide ? around(P.hero, -7.6, 7.6, -4.6, 4.7, REQ, function (x, z) { return !(x < 0.9 && z > 1.7); }) : around(P.hero, -3.6, 3.6, -5.6, 5.2, REQ, function (x, z) { return z < 2.6; });
-      P.last = wide ? around(P.end, -7.4, 7.6, -4.4, 4.7, SK, function (x, z) { return !(x < 1.6 && z > 0.9); }) : around(P.end, -3.6, 3.6, -6.4, 4, SK, function (x, z) { return z < 0.4; });
+      P.last = wide ? around(P.end, -7.4, 7.6, -4.4, 4.7, SK, function (x, z) { return !(x < 1.6 && z > 0.9); }) : around(P.end, -3.6, 3.6, -6.4, 4, SK, function (x, z) { return z < 0; });
       // 빨간 구슬은 눈에 띄는 자리
       var spot = wide ? [4.4, 2.9] : [2.4, 1.9], k = P.first.reduce(function (b, p, i) { return Math.hypot(p[0] - spot[0], p[1] - spot[1]) < Math.hypot(P.first[b][0] - spot[0], P.first[b][1] - spot[1]) ? i : b; }, 0), t = P.first[k]; P.first[k] = P.first[red]; P.first[red] = t;
       // 묶음의 첫 스킬이 크게 서고, 나머지는 같은 열에 맞춘다. [x, z, 반지름, 칸 너비]
@@ -485,7 +485,7 @@ void main(){
     { eye: [0.35, 3.6, 15], look: [0.35, 0.6, 0], zoom: 0.84, sx: 0, sy: -0.27 },
     { eye: [-1.0, 3.4, 13], look: [-1.0, 0.7, 0], zoom: 1.0, sx: 0, sy: -0.27 },
     { eye: [0, 15.5, 7], look: [0, 0, 0], zoom: 1.08, sx: 0, sy: 0.17 },
-    { eye: [0, 16.5, 9.5], look: [0, 0, -0.6], zoom: 1.14, sx: 0, sy: 0.05 }];
+    { eye: [0, 16.5, 9.5], look: [0, 0, -0.6], zoom: 1.14, sx: 0, sy: 0.1 }];
   // 장면마다 방의 색이 바뀐다
   var ROOMS = [[255, 158, 200], [255, 205, 40], [200, 190, 255], [200, 190, 255], [140, 205, 250], [255, 134, 70], [212, 247, 233], [255, 158, 200]];
   function norm(v) { var l = Math.hypot(v[0], v[1], v[2]); return [v[0] / l, v[1] / l, v[2] / l]; }
