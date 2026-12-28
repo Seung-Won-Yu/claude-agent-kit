@@ -261,11 +261,12 @@ void main(){
     else { c.textAlign = "center"; lines.forEach(function (t, i) { c.fillText(t, w / 2 - size * 0.02, pad * PX + pitch * i + size * 0.84); }); }
     var px = c.getImageData(0, 0, w, h).data, on = new Float64Array(w * h), off = new Float64Array(w * h);
     // 가장자리 픽셀의 흐린 정도로 윤곽의 자리를 한 픽셀보다 잘게 잡는다
-    for (var i = 0; i < on.length; i++) { var v = px[i * 4 + 3] / 255; on[i] = v === 1 ? 0 : v === 0 ? 1e9 : Math.pow(Math.max(0, 0.5 - v), 2); off[i] = v === 0 ? 0 : v === 1 ? 1e9 : Math.pow(Math.max(0, v - 0.5), 2); }
+    for (var i = 0; i < on.length; i++) { var v = px[i * 4 + 3]; if (v === 0) on[i] = 1e9; else if (v === 255) off[i] = 1e9; else { v = v / 255 - 0.5; if (v < 0) on[i] = v * v; else off[i] = v * v; } }
     var a = distances(on, w, h), b = distances(off, w, h), d = new Float32Array(w * h), out = new Float32Array(w * h);
     for (i = 0; i < d.length; i++) d[i] = (Math.sqrt(a[i]) - Math.sqrt(b[i])) / PX;
-    // 계단을 한 번 다듬는다
-    for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) { var s = 0, n = 0; for (var j = -1; j < 2; j++) for (var k = -1; k < 2; k++) if (x + k >= 0 && x + k < w && y + j >= 0 && y + j < h) { s += d[(y + j) * w + x + k]; n++; } out[y * w + x] = s / n; }
+    // 계단을 한 번 다듬는다. 가장자리는 글자에서 멀어 그대로 둔다
+    out.set(d);
+    for (var y = 1; y < h - 1; y++) for (var x = 1, m = y * w + 1; x < w - 1; x++, m++) out[m] = (d[m - w - 1] + d[m - w] + d[m - w + 1] + d[m - 1] + d[m] + d[m + 1] + d[m + w - 1] + d[m + w] + d[m + w + 1]) / 9;
     var tex = texture(gl.LINEAR); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, w, h, 0, gl.RED, gl.FLOAT, out);
     return { tex: tex, d: out, w: w, h: h, x: cx - w / PX / 2, z: cz - h / PX / 2, sx: w / PX, sz: h / PX, px: PX, paint: linear(paint) };
   }
@@ -338,7 +339,7 @@ void main(){
       // 빨간 구슬은 눈에 띄는 자리
       var spot = wide ? [4.4, 2.9] : [2.4, 1.9], k = P.first.reduce(function (b, p, i) { return Math.hypot(p[0] - spot[0], p[1] - spot[1]) < Math.hypot(P.first[b][0] - spot[0], P.first[b][1] - spot[1]) ? i : b; }, 0), t = P.first[k]; P.first[k] = P.first[red]; P.first[red] = t;
       // 묶음의 첫 스킬이 크게 서고, 나머지는 같은 열에 맞춘다. [x, z, 반지름, 칸 너비]
-      var pitch = wide ? 1.4 : 0.98, deep = wide ? 1.6 : 1.12, small = wide ? 0.47 : 0.41; P.pitch = pitch;
+      var pitch = wide ? 1.4 : 0.95, deep = wide ? 1.6 : 1.12, small = wide ? 0.47 : 0.41; P.pitch = pitch;
       var cells = [[0.5, 0.5, 2], [2, 0], [3, 0], [4, 0], [5, 0], [2, 1], [3, 1], [4, 1], [5, 1], [6, 0], [6, 1], [0.5, 1.94, 1.12], [2, 2], [3, 2], [4, 2], [5, 2], [6, 2], [0.5, 3.03, 1.12], [2, 3], [3, 3], [4, 3], [5, 3], [6, 3]];
       P.tray = cells.map(function (c) { return [(c[0] - 3) * pitch, (c[1] - 1.5) * deep, small * (c[2] || 1), c[2] ? 2 : 1]; });
       sets[key] = P;
@@ -471,7 +472,7 @@ void main(){
   /* 카메라: 눈, 보는 곳, 배율, 화면 밀기 */
   var WIDE = [
     { eye: [0, 11.4, 9.0], look: [0, 0, 0.25], zoom: 1.42, sx: 0, sy: 0.03 },
-    { eye: [-4.6, 9.6, 14.6], look: [0.1, 0, 2.5], zoom: 1.4, sx: 0.215, sy: 0 },
+    { eye: [-4.6, 9.6, 14.6], look: [0.1, 0, 2.5], zoom: 1.33, sx: 0.236, sy: 0 },
     { eye: [-0.9, 1.35, 9.3], look: [1.35, 0.55, 3.9], zoom: 1.25, sx: 0.13, sy: -0.13 },
     { eye: [0.7, 2.7, 10.4], look: [1.5, 0.4, 3.4], zoom: 1.55, sx: 0.32, sy: 0.17 },
     { eye: [0, 1.9, 10.4], look: [0, 1.0, 0], zoom: 1.62, sx: 0, sy: -0.17 },
@@ -485,7 +486,7 @@ void main(){
     { eye: [1.8, 2.9, 12.4], look: [1.8, 0.4, 4], zoom: 0.98, sx: 0, sy: -0.3 },
     { eye: [0.35, 3.6, 15], look: [0.35, 0.6, 0], zoom: 0.84, sx: 0, sy: -0.27 },
     { eye: [-1.0, 3.4, 13], look: [-1.0, 0.7, 0], zoom: 1.0, sx: 0, sy: -0.27 },
-    { eye: [0, 15.5, 7], look: [0, 0, 0], zoom: 1.08, sx: 0, sy: 0.17 },
+    { eye: [0, 15.5, 7], look: [0, 0, 0], zoom: 1.05, sx: -0.004, sy: 0.17 },
     { eye: [0, 16.5, 9.5], look: [0, 0, -0.6], zoom: 1.14, sx: 0, sy: 0.1 }];
   // 장면마다 방의 색이 바뀐다
   var ROOMS = [[255, 158, 200], [255, 205, 40], [200, 190, 255], [200, 190, 255], [140, 205, 250], [255, 134, 70], [212, 247, 233], [255, 158, 200]];
@@ -671,7 +672,7 @@ void main(){
     var box = canvas.getBoundingClientRect(); W = box.width; H = box.height; wide = W / H >= 0.85;
     // 글자 새기기를 나눠서 화면이 멈칫하지 않게 한다
     var key = wide ? "wide" : "tall", jobs = ["hero", "proof", "end"].map(function (n) { return function () { (drafts[key] = drafts[key] || {})[n] = carve.apply(null, TEXTS[key][n]); }; }).concat(printFloor, plan, function () { ready = true; resize(); size(); hooks.ready(); });
-    (function next() { jobs.shift()(); if (jobs.length) setTimeout(next, 0); })();
+    setTimeout(function next() { jobs.shift()(); if (jobs.length) setTimeout(next, 0); }, 0);
   }
   var fonts = document.fonts ? Promise.all([document.fonts.load('800 100px "Kit Display"', "말은28문서")]).catch(function () {}) : Promise.resolve();
   Promise.race([fonts, new Promise(function (r) { setTimeout(r, 2500); })]).then(begin);

@@ -1,14 +1,16 @@
 /* 주인공은 유리구슬과 3D 글자. 나머지 글자와 단추는 조용히 물러난다.
-   기준선 하나(--edge), 글자 크기 다섯 단계.
+   기준선 하나(--edge). 제목은 두 단계(--t2 한 줄을 다 쓰는 제목, --t2b 3D 옆에 서는 제목), 숫자와 판정은 --n1, 글은 --t3부터 --t5.
    제목과 3D 글자는 Kit Display, 읽는 글은 Kit Sans, 명령은 Kit Mono. 방의 색은 glass.js가 정한다. */
-@font-face { font-family: "Kit Sans"; src: url(kit-sans.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
+/* first:start */
+@font-face { font-family: "Kit Sans"; src: url(kit-sans.woff2) format("woff2"); font-weight: 400 800; font-display: swap; unicode-range: U+20-7E, U+AC00, U+AC19, U+AC1C, U+AC70, U+AC8C, U+ACFC, U+AD6C-AD6D, U+AE00, U+AE30, U+B098, U+B0B4, U+B294, U+B2C8, U+B2E4, U+B2F5, U+B300, U+B354, U+B358, U+B378, U+B3C4, U+B450, U+B514, U+B85C, U+B97C, U+B9AC, U+B9C8, U+B9D0, U+B9DE, U+BAA8, U+BC00, U+BCF4, U+C11C, U+C124, U+C138, U+C2A4, U+C2AC, U+C2B5, U+C2E4, U+C544, U+C548, U+C558, U+C5B4, U+C5D0, U+C606, U+C694, U+C73C, U+C740, U+C77C, U+C785, U+C790, U+C7A1, U+C804, U+C815, U+C81C, U+C838, U+C84C, U+CCAD, U+CDA9, U+CE21, U+CE58, U+CE5C, U+CEF4, U+D0AC, U+D130, U+D4E8, U+D558, U+D55C, U+D574; }
+/* first:end */
 @font-face { font-family: "Kit Display"; src: url(kit-display.woff2) format("woff2"); font-weight: 800; font-display: swap; }
-@font-face { font-family: "Kit Mono"; src: url(kit-mono.woff2) format("woff2"); font-weight: 400 600; font-display: swap; }
+/* Kit Sans에는 첫 화면의 글자만 있다. 나머지 글자와 Kit Mono는 type.css에 있고 3D가 켜진 뒤에 받는다 */
 :root {
   --ground: #ff9ec8; --ink: #181622; --mid: #211f2d; --soft: #465062; --line: #c3c9d4;
   --cobalt: #1f3df0; --red: #d3142b; --night: #0b1030;
   --edge: max(clamp(20px, 4.6vw, 72px), env(safe-area-inset-left), env(safe-area-inset-right));
-  --t1: clamp(46px, 7vw, 112px); --t2: clamp(38px, 5.4vw, 84px); --t3: clamp(1.125rem, 1.5vw, 1.5rem); --t4: 1.0625rem; --t5: 1rem;
+  --t1: clamp(46px, 7vw, 112px); --t2: clamp(36px, 5.4vw, 84px); --t2b: clamp(36px, 3.9vw, 66px); --n1: clamp(24px, 2.9vw, 46px); --t3: clamp(1.125rem, 1.5vw, 1.5rem); --t4: 1.0625rem; --t5: 1rem;
   --out: cubic-bezier(.23, 1, .32, 1);
   --title: "Kit Display", "Kit Sans", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --code: "Kit Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -22,6 +24,7 @@ button { border: 0; background: none; cursor: pointer; }
 a, button, input, summary { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 a { color: inherit; text-underline-offset: .22em; }
 code, pre { font-family: var(--code); letter-spacing: 0; font-size: .92em; }
+pre code { font-size: inherit; }
 :focus-visible { outline: 2px solid var(--cobalt); outline-offset: 4px; border-radius: 6px; }
 .dark :focus-visible { outline-color: #fff; }
 .skip { position: fixed; left: -999px; z-index: 20; background: #fff; padding: 12px 16px; }
@@ -33,7 +36,9 @@ code, pre { font-family: var(--code); letter-spacing: 0; font-size: .92em; }
 .no-gl #gl, .no-gl .float { display: none; }
 .no-gl .scene { height: auto; } .no-gl .pin { position: relative; }
 .no-gl #top { background: url(glass.webp) center 0 / max(100%, 470px) auto no-repeat; } .no-gl #top .solid { opacity: 0; }
-.no-gl #proof { background: #ffcd28; } .no-gl #ask { background: #c8beff; } .no-gl #agents { background: #8ccdfa; } .no-gl #context { background: #ff8646; } .no-gl #skills { background: #d4f7e9; }
+/* 3D가 켜지기 전에도 방마다 제 색이 있다. 캔버스는 첫 그림이 나올 때까지 숨긴다. 숨기지 않으면 검은 판이 번쩍인다 */
+html:not(.lit) #gl { visibility: hidden; }
+html:not(.lit) #proof { background: #ffcd28; } html:not(.lit) #ask { background: #c8beff; } html:not(.lit) .dark { background: var(--night); } html:not(.lit) #agents { background: #8ccdfa; } html:not(.lit) #context { background: #ff8646; } html:not(.lit) #skills { background: #d4f7e9; }
 .no-gl .tray { position: static; display: flex; flex-wrap: wrap; align-content: center; gap: 4px; opacity: 1; padding: 16px 0; } .no-gl .tray button { position: static; min-height: 44px; align-items: center; pointer-events: auto; } .no-gl .tray span { position: static; width: auto; height: auto; clip-path: none; padding: 6px 12px; background: #fff; font-size: 14px; }
 .float { position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
 
@@ -55,7 +60,7 @@ h2 { font-size: var(--t2); }
 .top > * , .top nav { pointer-events: auto; }
 .top a { text-decoration: none; }
 .top.on-dark { color: #fff; }
-.brand { font-family: var(--title); font-weight: 800; font-size: 18px; white-space: nowrap; }
+.brand { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--title); font-weight: 800; font-size: 18px; white-space: nowrap; }
 .top::before { content: ""; position: absolute; inset: 0 0 -28px; z-index: -1; background: linear-gradient(var(--under, var(--ground)) 45%, transparent); opacity: 0; transition: opacity 200ms ease; pointer-events: none; }
 .top.under::before { opacity: 1; }
 .top.on-paper::before { background: var(--paper, #fff); mask: linear-gradient(#000 80%, transparent); }
@@ -75,18 +80,24 @@ h2 { font-size: var(--t2); }
 .pin-top { justify-content: flex-start; padding-top: clamp(104px, 14vh, 140px); gap: 20px; }
 /* 첫 화면과 마지막 화면: 제목은 3D 글자가 되고, 설명은 아래에 앉는다 */
 #top .pin, .last .pin { justify-content: flex-end; padding-bottom: clamp(28px, 5vh, 56px); }
-.solid { position: absolute; left: 0; right: 0; top: 17vh; text-align: center; font-size: min(12.4vw, 25vh); line-height: .98; transition: opacity 260ms ease; }
+/* 평면 제목은 3D 글자가 설 자리에 같은 원근으로 누워 있다가 그대로 일어선다.
+   --u: 카메라 배율(glass.js의 fit), --d: 초점 거리, --a: 바닥의 기울기, --z: 보는 점에서 글자 가운데까지.
+   값은 glass.js의 WIDE·TALL 첫 장면과 TEXTS에서 왔다 */
+.solid { --v: 1vh; --u: min(var(--v), .897vw - .4 * var(--v)); --d: 142; --a: 37.5deg; --n: 2; --l: 1.1; --z: -10.87; --x: 0; --mid: 47; --size: 22.07;
+  position: absolute; left: 0; right: 0; top: calc(var(--mid) * var(--v)); width: fit-content; height: 0; margin-inline: auto; text-align: center; white-space: nowrap; font-size: calc(var(--size) * var(--u)); line-height: var(--l); letter-spacing: -.01em; transform: perspective(calc(var(--d) * var(--u))) rotateX(var(--a)) translate(calc(var(--x) * var(--u) - .02em), calc(var(--z) * var(--u) - ((var(--n) + 1) * var(--l) / 2 - .451) * 1em)); transform-origin: 50% 0; transition: opacity 150ms ease; }
+@supports (height: 1lvh) { .solid { --v: 1lvh; } }
+.solid .tall { display: none; }
 .lit .solid { opacity: 0; }
 .intro { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; max-width: 41rem; }
 .intro .lede { max-width: 30em; }
 .apart { letter-spacing: .05em; }
-.last .solid { font-size: min(9vw, 20vh); top: 12vh; }
+.last .solid { --l: 1.08; --z: -14.33; --x: 2.96; --size: 19.5; }
 #top { height: 150vh; }
 .last { height: 125vh; }
 /* 스킬 */
 #skills { height: 230vh; }
 #skills .pin { display: grid; grid-template-columns: minmax(0, 1fr) minmax(330px, 31vw); grid-template-rows: auto 1fr auto; gap: 0 clamp(24px, 3vw, 56px); padding: clamp(92px, 12vh, 116px) var(--edge) 32px; }
-.shelf h2 { font-size: clamp(30px, 3.5vw, 58px); }
+.shelf h2 { font-size: var(--t2b); }
 .shelf .lede { max-width: 38em; margin-top: 12px; font-size: 17px; }
 #skills .sheet { grid-column: 2; grid-row: 1 / -1; max-height: calc(100svh - clamp(92px, 12vh, 116px) - 32px); }
 .tray { position: fixed; inset: 0; pointer-events: none; opacity: 0; transition: opacity 160ms ease; }
@@ -101,7 +112,7 @@ h2 { font-size: var(--t2); }
 .groups li::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 7px; border-radius: 50%; background: var(--c); vertical-align: -1px; }
 
 #names div { position: absolute; left: 0; top: 0; text-align: center; font-size: 17px; font-weight: 500; line-height: 1.4; white-space: nowrap; opacity: 0; color: var(--mid); will-change: transform; }
-#names b { display: block; color: var(--ink); font-size: clamp(22px, 3vw, 46px); font-family: var(--title); font-weight: 800; letter-spacing: 0; line-height: 1.15; font-variant-numeric: tabular-nums; }
+#names b { display: block; color: var(--ink); font-size: var(--n1); font-family: var(--title); font-weight: 800; letter-spacing: 0; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .tag.wide q { font-size: clamp(17px, 1.4vw, 20px); letter-spacing: -.025em; }
 .tag { position: absolute; left: 0; top: 0; width: max-content; max-width: min(300px, calc(100vw - 32px)); padding: 13px 17px; border-radius: 14px; background: #fff; box-shadow: 0 16px 36px -14px rgb(17 24 48 / .4); opacity: 0; transition: opacity 140ms ease; will-change: transform; }
 .tag.on { opacity: 1; }
@@ -116,14 +127,13 @@ h2 { font-size: var(--t2); }
 /* 명령 검사: 같은 방의 불이 꺼진다 */
 .dark { color: #fff; }
 .dark .pin { justify-content: space-between; padding-top: clamp(104px, 14vh, 140px); padding-bottom: 48px; }
-.dark h2 { font-size: clamp(34px, 4.5vw, 72px); }
-.no-gl .dark { background: var(--night); }
+.dark h2 { font-size: var(--t2b); }
 .gatebox { width: 100%; }
 .dark label { display: block; font-weight: 500; color: #cbd2ee; }
 #command { width: 100%; padding: 6px 0 14px; border: 0; border-bottom: 2px solid #5a65a6; border-radius: 0; background: none; font: 500 clamp(20px, 3.2vw, 50px)/1.25 var(--code); letter-spacing: 0; color: #fff; caret-color: #ff5468; outline: 0; transition: border-color 180ms ease; }
 #command:focus { border-color: #fff; box-shadow: 0 2px #fff; }
 .verdict { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 22px; min-height: 3.1em; margin-top: 18px; font-size: var(--t3); }
-.verdict strong { font-size: clamp(26px, 2.8vw, 42px); font-family: var(--title); font-weight: 800; letter-spacing: 0; line-height: 1.25; }
+.verdict strong { font-size: var(--n1); font-family: var(--title); font-weight: 800; letter-spacing: 0; line-height: 1.25; }
 .verdict[data-result="block"] strong { color: #ff5468; }
 .verdict[data-result="pass"] strong { color: #7fb0ff; }
 .samples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
@@ -146,7 +156,7 @@ h2 { font-size: var(--t2); }
 .dial input::-webkit-slider-thumb { appearance: none; width: 32px; height: 32px; margin-top: -13px; border-radius: 50%; border: 0; background: radial-gradient(circle at 34% 28%, #fff 0 9%, #7d92ff 14%, #1f3df0 52%, #0c1da0 100%); box-shadow: 0 6px 12px -3px rgb(20 40 160 / .6); }
 .dial input::-moz-range-thumb { width: 32px; height: 32px; border-radius: 50%; border: 0; background: radial-gradient(circle at 34% 28%, #fff 0 9%, #7d92ff 14%, #1f3df0 52%, #0c1da0 100%); }
 #compact { min-height: 1.6em; }
-@media (min-width: 701px) and (min-aspect-ratio: 85/100) { #context .pin { padding-left: 54vw; } #context h2 { font-size: clamp(30px, 3.9vw, 62px); } }
+@media (min-width: 701px) and (min-aspect-ratio: 85/100) { #context .pin { padding-left: 54vw; } #context h2 { font-size: var(--t2b); } }
 
 /* 문서 */
 .sheet { min-height: 0; overflow: auto; overscroll-behavior: auto; scrollbar-width: thin; padding: clamp(22px, 2vw, 34px); background: #fff; border-radius: 6px; box-shadow: 0 30px 60px -30px rgb(30 22 60 / .45); }
@@ -180,7 +190,7 @@ h2 { font-size: var(--t2); }
 .code, .scroll { touch-action: auto; }
 .code { max-width: 100%; padding: 22px 26px; overflow-x: auto; border-radius: 14px; background: var(--night); color: #fff; font-size: 15px; line-height: 1.75; scrollbar-width: thin; scrollbar-color: #46508a transparent; }
 .notes { padding: 0 0 56px; background: #fff; font-size: var(--t5); color: var(--soft); }
-.notes p { max-width: 62em; margin-top: 24px; }
+.notes p { max-width: 46em; margin-top: 24px; }
 .notes summary { display: inline-block; padding: 10px 0; font-size: var(--t4); font-weight: 600; color: var(--ink); cursor: pointer; }
 .scroll { overflow-x: auto; }
 .notes table { width: 100%; min-width: 640px; border-collapse: collapse; line-height: 1.5; }
@@ -208,8 +218,8 @@ h2 { font-size: var(--t2); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 #proof .pin { max-width: 44rem; }
-#proof h2 { font-size: clamp(34px, 3.8vw, 66px); }
-#proof .lede { max-width: 17em; }
+#proof h2 { font-size: var(--t2b); }
+#proof .lede { max-width: 20.5em; }
 @media (min-width: 701px) and (max-width: 1240px) { .lede { max-width: 21em; } #proof .lede { max-width: 15em; } }
 @media (max-width: 700px) { #proof .pin { gap: 14px; } #proof .lede { max-width: 27em; } }
 /* 세로로 긴 태블릿: 글은 위, 구슬은 아래 */
@@ -223,12 +233,13 @@ h2 { font-size: var(--t2); }
   .shelf { padding: 76px var(--edge) 0; }
   .shelf h2 { font-size: clamp(25px, 6.6vw, 44px); }
   .shelf .lede { display: none; }
+  .no-gl .tray { padding-inline: var(--edge); }
   .groups { flex-wrap: nowrap; justify-content: space-between; gap: 8px; padding: 10px var(--edge) 0; font-size: 13px; white-space: nowrap; }
   .groups li::before { width: 9px; height: 9px; margin-right: 4px; }
   #skills .sheet { position: absolute; left: 12px; right: 12px; top: 53%; bottom: 12px; max-height: none; pointer-events: auto; }
   .tray span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
-@media (max-aspect-ratio: 85/100) { .solid { top: 13vh; font-size: min(23vw, 13vh); } .solid br { display: none; } .solid { padding: 0 6vw; word-break: keep-all; } .last .solid { font-size: min(17vw, 11vh); top: 11vh; } .last .solid br { display: inline; } }
+@media (max-aspect-ratio: 85/100) { .solid { --u: var(--v); --d: 114; --a: 31.5deg; --n: 4; --l: 1.08; --z: -4.13; --size: 9.58; } .solid .tall { display: inline; } .last .solid { --n: 2; --z: -10.6; --x: 0; --mid: 40; --size: 8.27; } }
 .notes { content-visibility: auto; contain-intrinsic-size: auto 2600px; }
 
 /* 전문가 스킬: 화면 끝까지 닿는 색 블록. 글은 모두 여섯 열의 시작선에 선다 */
@@ -237,28 +248,28 @@ h2 { font-size: var(--t2); }
 .notes .experts-head > p { margin: 0; max-width: 32em; text-wrap: pretty; font-size: var(--t4); line-height: 1.6; color: var(--mid); }
 .wall { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: var(--t4); color: var(--ink); }
 .patch { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto 1fr auto; column-gap: 16px; padding: clamp(32px, 4vw, 60px) var(--edge) clamp(28px, 3.2vw, 48px); background: var(--c); overflow: hidden; }
-.patch h3 { position: relative; z-index: 1; grid-column: 1 / -1; font-size: clamp(34px, 4.4vw, 72px); font-family: var(--title); font-weight: 800; letter-spacing: 0; line-height: 1.07; }
+.patch h3 { position: relative; z-index: 1; grid-column: 1 / -1; font-size: var(--t2b); font-family: var(--title); font-weight: 800; letter-spacing: 0; line-height: 1.07; }
 .patch img { grid-column: 1 / -1; grid-row: 2; justify-self: end; align-self: start; width: 66%; height: auto; margin: 0 calc(var(--edge) * -1) 0 0; mask: linear-gradient(transparent, #000 12%, #000 76%, transparent 99%), linear-gradient(90deg, transparent, #000 9%); mask-composite: intersect; }
 .told { position: relative; z-index: 1; grid-column: 1 / -1; grid-row: 2; width: 38%; min-height: 236px; margin-top: 18px; }
-.told q { display: block; quotes: none; font-size: clamp(19px, 1.55vw, 24px); font-weight: 700; line-height: 1.4; letter-spacing: -.02em; text-wrap: pretty; }
+.told q { display: block; quotes: none; font-size: clamp(19px, 1.5vw, 24px); font-weight: 700; line-height: 1.4; letter-spacing: -.02em; text-wrap: pretty; }
 .notes .told p { margin-top: 10px; font-size: 16px; font-weight: 500; line-height: 1.55; color: var(--ink); text-wrap: pretty; }
 .notes .told .from { font-size: 15px; overflow-wrap: anywhere; }
 .whole { white-space: nowrap; }
 #notes { padding-top: 48px; }
 .faces { grid-column: 1 / -1; grid-row: 3; display: grid; grid-template-columns: subgrid; row-gap: 4px; margin-top: 24px; }
-.faces button { justify-self: start; min-height: 44px; margin-left: -12px; padding: 4px 12px; border-radius: 22px; font-size: clamp(17px, 1.6vw, 25px); font-weight: 700; letter-spacing: -.015em; line-height: 1.3; white-space: nowrap; transition: transform 160ms var(--out), background-color 140ms ease, color 140ms ease; }
+.faces button { justify-self: start; min-height: 44px; margin-left: -12px; padding: 4px 12px; border-radius: 22px; font-size: clamp(17px, 1.5vw, 24px); font-weight: 700; letter-spacing: -.015em; line-height: 1.3; white-space: nowrap; transition: transform 160ms var(--out), background-color 140ms ease, color 140ms ease; }
 .faces button:active { transform: scale(.97); }
 .faces button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 @media (hover: hover) and (pointer: fine) { .faces button:not([aria-pressed="true"]):hover { background: rgb(255 255 255 / .6); } }
 .patch-layout .faces button:nth-child(odd), .patch-3d .faces button:nth-child(odd), .patch-plan .faces button:nth-child(odd) { grid-column: 1; }
 .patch-motion { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)) calc(var(--edge) * 2 - 32px) repeat(3, minmax(0, 1fr)); }
-.patch-motion img { width: 70%; margin-top: calc(clamp(34px, 4.4vw, 72px) * -1); }
+.patch-motion img { width: 70%; margin-top: calc(var(--t2b) * -1); }
 .patch-motion .told { width: 25%; }
 .patch-motion .faces button:nth-child(6n + 4) { grid-column: 5; }
 .patch-install { --c: var(--night); display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 18px; color: #fff; }
 .notes .patch-install p { margin: 0; color: #c3cbee; font-size: var(--t4); }
 .patch-install .code { width: 100%; background: #1b2350; }
-.patch-install .btn { background: #fff; }
+.patch-install .btn:not(:hover) { background: #fff; }
 .patch-install :focus-visible { outline-color: #fff; }
 @media (prefers-reduced-motion: reduce) { .faces button { transition: none; } }
 @media (max-width: 1000px), (max-aspect-ratio: 85/100) {
@@ -301,7 +312,7 @@ h2 { font-size: var(--t2); }
 }
 /* 아주 작은 휴대폰 */
 @media (max-width: 700px) and (max-height: 700px) {
-  :root { --t2: 29px; } .pin, .pin-top, .dark .pin { padding-top: 72px; gap: 10px; } .dark h2, #proof h2, #context h2 { font-size: 27px; }
+  :root { --t2: 29px; --t2b: 27px; } .pin, .pin-top, .dark .pin { padding-top: 72px; gap: 10px; }
   .lede { font-size: 15px; line-height: 1.5; } .mouse, #reply, #compact { display: none; } .btn { min-height: 44px; padding: 0 16px; }
   .read strong { font-size: 40px; } .read span { margin-top: 2px; } .dial input { height: 44px; margin-top: 0; }
   .last .intro { gap: 8px; } .last .pin { padding-bottom: 14px; } .last .lede { font-size: 14px; } .last .code { padding: 10px 14px; line-height: 1.45; } .last .hint { font-size: 12px; line-height: 1.45; }

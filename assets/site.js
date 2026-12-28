@@ -53,6 +53,10 @@
   }
   var items = data.skills.flatMap(function (g) { return g.items; }), tray = $("tray"), narrow = matchMedia("(max-width: 1000px) and (min-height: 521px), (max-aspect-ratio: 85/100)"), bare = matchMedia("(max-width: 1000px), (max-height: 520px), (max-aspect-ratio: 85/100)");
   var pins = Array.from(document.querySelectorAll(".scene .pin")), notesTop = 1e9;
+  // 첫 화면 밖의 글꼴은 3D가 켜진 뒤에 받는다. 먼저 스크롤하거나 중간으로 들어온 사람에게는 바로 준다
+  var dressed = false;
+  function dress() { if (dressed) return; dressed = true; var link = document.createElement("link"); link.rel = "stylesheet"; link.href = "assets/type.css"; document.head.appendChild(link); }
+  if (location.hash) dress(); else { addEventListener("scroll", dress, { once: true, passive: true }); setTimeout(dress, 4000); }
   var glass = null;
   try {
     glass = globalThis.KIT_GLASS($("gl"), data, Array.from(document.querySelectorAll("[data-scene]")), {
@@ -60,7 +64,7 @@
       merged: function () { swap(false); },
       arrived: function () { send(); },
       lost: fallback,
-      ready: function () { root.classList.add("lit"); weigh(); introduceSoon(); },
+      ready: function () { root.classList.add("lit"); weigh(); introduceSoon(); dress(); },
       // 구슬을 직접 들어서 답하거나 깨뜨렸을 때
       judged: function (value) { say(value); },
       cracked: function () { swap(true); if (glass) glass.split(true); },
@@ -68,7 +72,7 @@
       covered: function (y) { return y >= notesTop; }
     });
   } catch (e) { console.warn(e); }
-  function fallback() { root.classList.add("no-gl"); root.classList.remove("lit"); glass = null; pins.forEach(function (el) { el.style.opacity = ""; }); $("hint").textContent = "이 브라우저에서는 3D 대신 정지 화면을 보여 줍니다."; }
+  function fallback() { dress(); root.classList.add("no-gl"); root.classList.remove("lit"); glass = null; pins.forEach(function (el) { el.style.opacity = ""; }); $("hint").textContent = "이 브라우저에서는 3D 대신 정지 화면을 보여 줍니다."; }
   if (!glass) fallback();
 
   /* 첫 화면: 손대지 않으면 구슬이 하나씩 자기 요청을 말한다 */

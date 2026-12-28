@@ -8,6 +8,8 @@
    repository, in the pinned lock, in the documented external list, or is a
    Claude Code built-in.
 4. No personal paths or account names are left in the tree.
+5. Every Korean letter on the page is in the page fonts, and the fonts that
+   load before the first screen stay small.
 """
 import json
 import re
@@ -70,6 +72,19 @@ for name in sorted(set(re.findall(r"`([A-Za-z][A-Za-z0-9:-]+)`", section))):
         continue
     if name not in known and re.search(r"→[^\n]*`" + re.escape(name) + "`", section):
         errors.append(f"CLAUDE.md §7 routes to `{name}`, which this kit does not provide or document")
+
+assets = ROOT / "assets"
+css = "".join((assets / f).read_text(encoding="utf-8") for f in ("site.css", "type.css"))
+drawn = set()
+for low, high in re.findall(r"U\+([0-9A-F]+)(?:-([0-9A-F]+))?", css):
+    drawn |= set(range(int(low, 16), int(high or low, 16) + 1))
+page = (ROOT / "index.html").read_text(encoding="utf-8") + "".join((assets / f).read_text(encoding="utf-8") for f in ("data.js", "samples.js", "site.js"))
+missing = sorted({c for c in page if "가" <= c <= "힣" and ord(c) not in drawn})
+if missing:
+    errors.append(f"assets: letters missing from the page fonts, run scripts/build-font.py: {''.join(missing)}")
+first_load = sum((assets / f).stat().st_size for f in ("kit-display.woff2", "kit-sans.woff2"))
+if first_load > 50_000:
+    errors.append(f"assets: first-screen fonts are {first_load // 1000} KB, over the 50 KB budget")
 
 for path in ROOT.rglob("*"):
     if path.is_file() and ".git" not in path.parts and path.suffix in {".md", ".json", ".py", ".sh", ".txt"}:
