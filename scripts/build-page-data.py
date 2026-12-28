@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# name: (what it does, sample request when none was measured, what you get)
+# name: (what it does, sample request to show instead of the measured one, what you get)
 SKILLS = {
     "문서와 보고": {
         "planning-document-writer": ("기획서, 요구사항, 화면 명세, IA, QA 문서를 용도에 맞는 형식으로 씁니다.", None,
@@ -70,8 +70,8 @@ SKILLS = {
                            ["개요", "레이아웃", "사용한 토큰", "컴포넌트", "상태와 상호작용", "반응형", "예외"]),
     },
     "요청 다듬기": {
-        "intent-refiner": ("해석에 따라 결과가 갈릴 때만 요청을 한 번 정리합니다.", None,
-                           ["원하는 결과와 용도", "산출물", "완료 조건", "핵심 가정"]),
+        "intent-refiner": ("크고 막연한 요청을 목표와 확인할 조건으로 바꿉니다.", "예약 서비스 고도화해야 되는데 너가 알아서 지리게 해줘",
+                           ["목표", "수준", "전문가의 방법", "근거"]),
     },
 }
 
@@ -219,8 +219,8 @@ def main():
                     "window": 1000000, "compact": 400000},
         "experts": experts,
         "skills": [{"group": group, "items": [
-            {"name": name, "role": role, "prompt": measured.get(name) or sample,
-             "measured": name in measured, "output": output}
+            {"name": name, "role": role, "prompt": sample or measured.get(name),
+             "measured": not sample and name in measured, "output": output}
             for name, (role, sample, output) in skills.items()]} for group, skills in SKILLS.items()],
         "guard": guard_rules(),
     }

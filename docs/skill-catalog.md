@@ -15,7 +15,7 @@
 | `frontend-ui-engineering` | Implement a specified interface, component, layout, interaction, or state flow at production quality. | 자동 |
 | `handoff` | Compact the current conversation into a handoff document for another agent to pick up. | 이름 |
 | `incremental-implementation` | Implement a substantial general code change in thin, testable slices when no narrower skill owns it. | 자동 |
-| `intent-refiner` | Clarify consequential ambiguity in outcomes, quality goals, requirements, or proposed methods into an actionable brief. | 자동 |
+| `intent-refiner` | Turns a rough or quality-only request into a concrete target before substantial work - the goal behind the task, who uses the result, the methods a top professional would use, and what evidence shows it is right. | 자동 |
 | `planning-document-writer` | Choose and draft a formal planning or handoff artifact when the type is ambiguous or multi-part: 기획서, 요구사항/기능/화면 명세, IA, user flow, QA/UAT, policy, or development plan. | 자동 |
 | `product-frontend-engineer` | Plan, design, implement, and verify a working web product or substantial frontend feature from rough intent. | 자동 |
 | `release-notes` | Create user-facing release notes or changelogs from tickets, PRDs, commits, or shipped work, organized by features, improvements, and fixes. | 자동 |

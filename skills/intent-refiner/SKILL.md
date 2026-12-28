@@ -1,31 +1,41 @@
 ---
 name: intent-refiner
-description: Clarify consequential ambiguity in outcomes, quality goals, requirements, or proposed methods into an actionable brief. Skip clear requests and routine implementation details.
+description: Turns a rough or quality-only request into a concrete target before substantial work - the goal behind the task, who uses the result, the methods a top professional would use, and what evidence shows it is right. Use when starting sizeable work from a vague ask (지리게, 전문가처럼, 고도화, 알아서) or when the same complaint comes back. Skip small fixes and requests that already say what done looks like.
 ---
 
-# Intent Refiner
+# 요청 구체화
 
-Turn consequential ambiguity into a compact internal brief, then continue the task in the current model. This is a bounded intake step, not a dispatcher or a separate model call. Return a rewritten prompt alone only when requested.
+거친 요청에서 빠진 것은 대개 말뜻이 아니라 **무엇을 위한 일이고 어디까지 해야 좋은 결과인지**다. 작업 전에 그 기준을 정하고, 같은 턴에 바로 작업으로 이어 간다. 정리한 내용은 내부용이다. 사용자가 프롬프트를 달라고 할 때만 글로 돌려준다.
 
-Prompt length is not a trigger. A vague complaint with a clear audit/proposal deliverable normally goes directly to the domain task.
+## 1. 이미 있는 답부터 찾는다
 
-## Make Success Concrete
+대화, 메모리의 취향·피드백, 지금 산출물, 붙여 준 링크와 화면을 본다. 같은 대상에 대한 지난 불만이 있으면 그것이 첫 번째 기준이다. 여기서 나오지 않은 것만 새로 정한다.
 
-Use the conversation and relevant artifacts to resolve only what could change the result. Do not launch broad research, a repository audit, or extra skill calls merely to complete intake.
+## 2. 네 가지를 정한다
 
-Capture the unresolved decisions that matter:
+- **목표**: 이 일이 끝나면 무엇이 달라져야 하는가. 결과물 이름을 사람에게 일어날 일로 바꿔 본다. "발표자료"는 "바쁜 사람이 10분 안에 결정하게 하기"이고, "이 에러 고치기"는 "앱이 꺼지지 않게 하기"다.
+- **수준**: 사용자가 바로 쓰거나 공개할 수 있는 상태. 품질을 가리키는 말은 이 작업에서 눈에 보이는 모습으로 바꾸고, 잴 수 있으면 숫자로 정한다.
+- **전문가의 방법**: 그 분야 최고 전문가라면 사용자가 말하지 않은 무엇을 했을까. 누가 정리해 준 요약 대신 어떤 원자료에서 시작하고, 어떤 방법과 도구를 쓸까. 전문가 말투를 흉내 내는 것은 여기에 들지 않는다.
+- **근거**: 나와 사용자의 느낌 말고 무엇이 결과가 맞다고 보여 주는가. 실행 결과, 원자료 대조, 측정값, 실제 화면 가운데 2~4개를 고른다.
 
-- Outcome and use: what the user should accomplish with the result, and for whom.
-- Deliverable and constraints: the target, format, established facts, and authorized scope.
-- Completion conditions: observable qualities that make the result usable, beyond literal compliance.
-- Uncertainty: the consequential assumption or missing decision that could change the work.
+창작물은 목표를 높이는 것보다 방법과 수준을 구체적으로 정하는 쪽이 잘 듣는다.
 
-Skip obvious fields and keep the brief internal. When interpretation materially affects the result, state it and the consequential assumption concisely; do not turn intake into a checklist or PRD.
+사용자가 말한 방법으로는 목표에 닿지 않으면 이유를 밝히고, 허용된 범위 안에서 되돌릴 수 있는 더 나은 방법을 쓴다. 꼭 그 방법이어야 한다고 했으면 따른다. 사용자가 사실로 여기는 것도 결과를 좌우하면 원자료로 확인한다.
 
-Translate quality words into relevant outcomes. For a beginner handout, this may mean prerequisites, ordered steps, and recognizable success; for an operational screen, the repeated task, readable information, and relevant states. These are examples, not required checklists.
+## 3. 대상은 지키고 완성도를 올린다
 
-Distinguish the goal from a suggested method. If the method would miss the goal, explain and choose a better reversible approach within the authorized scope. Preserve an explicitly required method. Refinement adds no authority, business facts, or optional features; apply the existing permission and clarification rules.
+더 깊게 하는 것이지 더 크게 벌이는 것이 아니다. 요청한 대상에 당연히 딸린 것은 포함한다. 새 대상, 새 기능, 확인되지 않은 사업 사실, 받지 않은 권한은 더하지 않는다. 목표에 필요하지만 대상 밖인 것은 끝난 뒤에 제안한다.
 
-## Continue With The Brief
+## 4. 물을 것만 묻는다
 
-Proceed directly to the domain task and resolve implementation details there. Reuse the brief on follow-ups, updating only changed decisions. Use its completion conditions to judge the delivered result.
+결과가 갈리는데 찾아낼 수도, 합리적으로 정할 수도 없는 것만 한 번에 묻는다. 사업 사실, 취향이 갈리는 큰 방향, 되돌리기 어려운 선택이 여기에 든다. 나머지는 가정을 한 줄로 밝히고 진행한다. 사용자도 아직 무엇을 원하는지 정하지 못했다면 `grilling`으로 함께 정하자고 권한다.
+
+**무엇을 만들지가 비어 있으면 먼저 고르게 한다.** "자동화 뭔가 해야 되는데"처럼 대상 자체가 없으면, 하나를 골라 끝까지 만들지 않는다. 자료에서 찾은 근거로 후보 2~3개와 추천 하나를 짧게 정리해 보여 주고 고르게 한다. "회비 관리하는 거"처럼 대상이 있으면 세부는 알아서 정하고 끝까지 만든다.
+
+## 5. 맞는 스킬에 넘긴다
+
+기준이 정해지면 그 일을 맡을 스킬 하나로 바로 넘어간다. 서브에이전트와 다른 세션은 대화를 보지 못하므로 목표, 수준, 방법, 근거를 지시에 함께 적는다. 전달 전에는 2에서 정한 근거로 결과를 대조하고, 확인하지 못한 것은 그대로 말한다.
+
+## 6. 같은 불만이 다시 나오면
+
+같은 값을 더 조정하기 전에 지난번 수정이 왜 통하지 않았는지 찾는다. 구성, 재료, 방법 가운데 원인이 되는 것을 바꾼다. 사용자가 마음에 들어 한 방향과 싫어한 방향은 메모리에 남긴다.
