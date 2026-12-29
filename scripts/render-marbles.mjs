@@ -4,7 +4,7 @@
 // pictures match the live scenes: one marble per skill, on the block's colour.
 // macOS with Google Chrome and Node 22+. No packages needed.
 //
-// Usage: node scripts/render-marbles.mjs [outDir]
+// Usage: node scripts/render-marbles.mjs [outDir [name ...]]   all pictures, or only the named ones
 import { spawn } from "node:child_process";
 import { createServer } from "node:http";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
@@ -18,12 +18,13 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const orange = [1, 0.25, 0.006], green = [0.004, 0.36, 0.11], violet = [0.16, 0.015, 0.6], rose = [0.86, 0.03, 0.22], blue = [0.012, 0.055, 0.6], clear = null;
 // name, block colour, rows of marbles from the back, glass colours, picture size
 const RACKS = [
-  { name: "layout", ground: [255, 205, 40], rows: [2, 2], glass: [clear, rose, green, clear], size: [720, 480] },
+  { name: "layout", ground: [255, 205, 40], rows: [4, 3], glass: [clear, rose, green, blue, violet, clear, rose], size: [720, 480] },
   { name: "3d", ground: [200, 190, 255], rows: [2, 2], glass: [rose, clear, orange, blue], size: [720, 480] },
-  { name: "motion", ground: [255, 134, 70], rows: [6, 5], glass: [clear, rose, blue, clear, green, rose, green, clear, rose, clear, blue], size: [1180, 440] },
+  { name: "motion", ground: [255, 134, 70], rows: [5, 5], glass: [clear, rose, blue, clear, green, green, clear, rose, clear, blue], size: [1180, 440] },
   { name: "react", ground: [140, 205, 250], rows: [3, 2], glass: [violet, clear, blue, rose, clear], size: [720, 480] },
   { name: "server", ground: [212, 247, 233], rows: [3, 3], glass: [green, blue, orange, rose, violet, green], size: [720, 480] },
   { name: "plan", ground: [255, 158, 200], rows: [2, 2], glass: [blue, orange, clear, violet], size: [720, 480] },
+  { name: "game", ground: [198, 236, 74], rows: [2, 2], glass: [rose, clear, violet, orange], size: [720, 480] },
 ];
 const PATCH = `
     if (globalThis.RACK) {
@@ -58,7 +59,9 @@ try {
   let id = 0; const open = {}; ws.onmessage = (e) => { const m = JSON.parse(e.data); open[m.id]?.(m.result || m.error); };
   const send = (method, params = {}) => new Promise((r) => { open[++id] = r; ws.send(JSON.stringify({ id, method, params })); });
   await send("Page.enable");
+  const only = process.argv.slice(3);
   for (const [seed, rack] of RACKS.entries()) {
+    if (only.length && !only.includes(rack.name)) continue;
     const [width, height] = rack.size, most = Math.max(...rack.rows) + (rack.rows[0] === rack.rows[1] ? 0.5 : 0);
     const zoom = Math.min(2.5, (width / height) * 10.4 * 0.84 / (most * 2.06));
     await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1.5, mobile: false });

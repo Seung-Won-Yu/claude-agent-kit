@@ -175,7 +175,7 @@
   choose(items.findIndex(function (k) { return k.name === "risk-assessment"; }), true);
 
   /* 전문가 스킬: 묶음마다 색 블록 하나. 이름을 누르면 그 블록의 요청 예시와 출처가 바뀐다 */
-  var PATCHES = [["layout", "#ffcd28", 720], ["3d", "#c8beff", 720], ["motion", "#ff8646", 1180], ["react", "#8ccdfa", 720], ["server", "#d4f7e9", 720], ["plan", "#ff9ec8", 720]];
+  var PATCHES = [["layout", "#ffcd28", 720], ["3d", "#c8beff", 720], ["motion", "#ff8646", 1180], ["react", "#8ccdfa", 720], ["server", "#d4f7e9", 720], ["plan", "#ff9ec8", 720], ["game", "#c6ec4a", 720]];
   data.experts.forEach(function (g, n) {
     var look = PATCHES[n], box = make("section", "", "patch patch-" + look[0]), pic = make("img"), told = make("div", "", "told"), list = make("div", "", "faces"), chosen;
     box.style.setProperty("--c", look[1]); box.dataset.c = look[1]; box.setAttribute("aria-label", g.group);

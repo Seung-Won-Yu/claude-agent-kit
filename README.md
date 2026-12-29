@@ -11,7 +11,7 @@ Claude Code를 Claude Opus 5.6 기준으로 쓰는 개인 전역 설정입니다
 | 경로 | 내용 |
 | --- | --- |
 | `CLAUDE.md` | 전역 지침 8개 절. 언어, 권한 상한, 요청 보정, 스킬·에이전트 라우팅, 세션 위생 |
-| `skills/` | 스킬 23개. 문서·조사 11, 설계·구현 6, 프론트·디자인 5, 요청 보정 1. 여기에 [전문가 스킬 34개](docs/external-skills.md)를 더 붙일 수 있음 |
+| `skills/` | 스킬 23개. 문서·조사 11, 설계·구현 6, 프론트·디자인 5, 요청 보정 1. 설치할 때 [전문가 스킬 40개](docs/external-skills.md)가 함께 들어옴 |
 | `agents/` | 서브에이전트 4개. 일의 크기에 맞춰 모델과 effort를 고정 |
 | `hooks/` | 위험한 셸 명령과 민감한 파일 쓰기를 막는 `PreToolUse` 훅 2개 |
 | `config/` | `settings.json` 표본과 상태 줄 스크립트 |
@@ -33,7 +33,7 @@ Claude Code를 Claude Opus 5.6 기준으로 쓰는 개인 전역 설정입니다
 
 | 장치 | 효과 |
 | --- | --- |
-| 이름으로만 부르는 스킬에 `disable-model-invocation: true` | 스킬 설명이 세션 목록에 실리지 않음. 긴 외부 스킬 설명은 짧게 바꿔, 스킬 61개의 설명이 세션마다 10,426자 |
+| 이름으로만 부르는 스킬에 `disable-model-invocation: true` | 스킬 설명이 세션 목록에 실리지 않음. 긴 외부 스킬 설명은 짧게 바꿔, 스킬 64개의 설명이 세션마다 12,078자 |
 | `locator` 에이전트(Haiku, effort low) | 여러 파일을 훑는 위치 찾기가 메인 컨텍스트 밖에서 돌고 `file:line` 목록만 돌아옴 |
 | `quick-edit`(Sonnet, low), `verifier`(Sonnet, medium) | 내장 `general-purpose`·`Explore`·`Plan`은 메인 모델을 상속하므로, 반복 작업은 모델을 고정한 에이전트로 보냄 |
 | `modelSettings`의 `autoCompactWindow` 400000 | Opus 5.6·Sonnet 5.6에 따로 지정. 5.5용으로 저장한 값은 5.6으로 넘어가지 않음 |
@@ -51,6 +51,7 @@ Claude Code를 Claude Opus 5.6 기준으로 쓰는 개인 전역 설정입니다
 | 한국어 요청 28건에서 담당 스킬·에이전트·허용 범위·확인 여부가 모두 기대와 같은 요청 | 28/28 |
 | 채점 항목 일치 | 38/38 |
 | 전문가 스킬용 요청 20건에서 담당 스킬이 기대와 같은 요청 | 20/20 |
+| 2026-12-29에 새로 넣거나 바꾼 스킬 6개의 요청에서 담당 스킬이 기대와 같은 요청 | 6/6 |
 | 세션을 열 때 먼저 깔리는 분량 | 54,587토큰 |
 | 도구를 모두 껐을 때의 분량 | 30,655토큰 |
 
@@ -68,16 +69,40 @@ cd claude-agent-kit
 ./scripts/install.sh
 ```
 
-설치기는 `CLAUDE.md`, 스킬, 에이전트, 훅, 상태 줄 스크립트를 복사합니다. `settings.json`은 쓰지 않습니다. [config/settings.sample.json](config/settings.sample.json)을 보고 필요한 항목을 직접 합치세요. 표본의 권한 목록은 읽기 위주 명령만 허용합니다.
+이 명령 하나로 들어오는 것은 다음과 같습니다.
 
-외부 스킬은 따로 설치합니다.
+- `CLAUDE.md`, 스킬 23개, 에이전트 4개, 훅 2개, 상태 줄 스크립트
+- [전문가 스킬 40개](docs/external-skills.md). 디자인, 3D, 움직임, React, 서버·배포, 기획, 게임을 맡습니다. GitHub의 정해 둔 커밋에서 받고, 파일 해시가 맞을 때만 씁니다. 이미 있는 스킬은 그대로 둡니다.
+- `settings.json`. **없을 때만** [표본](config/settings.sample.json)으로 새로 만듭니다. 이미 있으면 건드리지 않으므로, 표본을 보고 직접 합쳐야 안전 훅과 자동 압축이 켜집니다. 표본의 권한 목록은 파일 읽기·편집과 자주 쓰는 조회·검사·빌드 명령을 묻지 않고 허용합니다.
+- 플러그인 `frontend-design`, `eli5`. `settings.json`을 새로 만들었고 터미널에서 `claude` 명령이 될 때만 설치합니다.
+
+전문가 스킬과 플러그인을 빼려면 `./scripts/install.sh --kit-only`로 실행합니다.
+
+### 다른 컴퓨터로 옮길 때
+
+위 명령을 새 컴퓨터에서 실행하면 됩니다. 다음은 따라오지 않으니 직접 해야 합니다.
+
+- Claude Code와 GitHub 로그인
+- `gpt-image` 스킬과 ChatGPT 로그인
+- 프로젝트별 메모리(`~/.claude/projects/`)와 대화 기록
+- 플러그인이 설치되지 않았다면 아래 네 줄
 
 ```bash
-python3 scripts/install-specialists.py --apply
-python3 scripts/tune-external-skills.py --apply
+claude plugin marketplace add anthropics/claude-plugins-official
+claude plugin marketplace add anthropics/claude-plugins-community
+claude plugin install frontend-design@claude-plugins-official
+claude plugin install eli5@claude-community
 ```
 
-첫 명령은 정렬·글자·색, 움직임, 3D, React, 서버·배포, 기획 전문가 스킬 34개를 커밋과 해시를 고정해 받습니다. 둘째 명령은 따로 설치한 스킬의 설명을 세션 목록에서 빼거나 줄입니다. 자세한 내용은 [docs/external-skills.md](docs/external-skills.md)에 있습니다.
+### 최신으로 맞추기
+
+```bash
+git pull
+./scripts/install.sh
+python3 scripts/install-specialists.py --apply
+```
+
+마지막 줄은 이미 있는 전문가 스킬까지 이 저장소가 정한 버전으로 바꿉니다. Windows에서는 시험하지 않았습니다.
 
 지침과 스킬 변경은 새 세션부터 적용됩니다.
 
@@ -91,7 +116,7 @@ python3 scripts/validate.py
 
 ## 소개 페이지
 
-[![전문가 스킬 34개. 묶음마다 색 블록 하나, 스킬마다 유리구슬 하나](assets/cover-experts.jpg)](https://seung-won-yu.github.io/claude-agent-kit/#experts)
+[![전문가 스킬 40개. 묶음마다 색 블록 하나, 스킬마다 유리구슬 하나](assets/cover-experts.jpg)](https://seung-won-yu.github.io/claude-agent-kit/#experts)
 
 `index.html` 한 장입니다. 외부 라이브러리 없이 WebGL2로 유리구슬과 글자를 그리고, 3D를 쓸 수 없는 브라우저에는 정지 화면을 보여 줍니다. 화면의 수치와 명령 규칙은 저장소의 실측 결과와 훅에서 뽑습니다.
 

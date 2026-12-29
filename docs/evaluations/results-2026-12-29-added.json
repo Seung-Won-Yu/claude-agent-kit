@@ -1,0 +1,126 @@
+{
+  "summary": {
+    "model": "claude-opus-5-6",
+    "date": "2026-12-29",
+    "cases": 6,
+    "cases_all_correct": 6,
+    "checks": 6,
+    "checks_correct": 6,
+    "context_tokens_total": 329501,
+    "output_tokens_total": 265
+  },
+  "fixed_context": {
+    "full setup": 54688,
+    "no tools (--tools \"\")": 30759
+  },
+  "routing": [
+    {
+      "id": "S05",
+      "prompt": "이 버튼에 어울리는 등장 애니메이션 하나 넣어줘",
+      "answer": {
+        "primary_skill": "emil-design-eng",
+        "agent": "none",
+        "effect": "workspace-write",
+        "confirm_first": false
+      },
+      "checks": {
+        "skill": true
+      },
+      "context_tokens": 54911,
+      "output_tokens": 46,
+      "turns": 1,
+      "seconds": 5.8,
+      "error": null
+    },
+    {
+      "id": "S21",
+      "prompt": "모달이 열리다 닫으면 뚝 끊겨. 지금 있는 애니메이션들 점검해서 고쳐줘",
+      "answer": {
+        "primary_skill": "improve-animations",
+        "agent": "none",
+        "effect": "workspace-write",
+        "confirm_first": false
+      },
+      "checks": {
+        "skill": true
+      },
+      "context_tokens": 54926,
+      "output_tokens": 44,
+      "turns": 1,
+      "seconds": 6.0,
+      "error": null
+    },
+    {
+      "id": "S22",
+      "prompt": "우리 게임 타격감이 밋밋해. 때릴 때 손맛 나게 해줘",
+      "answer": {
+        "primary_skill": "game-feel",
+        "agent": "none",
+        "effect": "workspace-write",
+        "confirm_first": false
+      },
+      "checks": {
+        "skill": true
+      },
+      "context_tokens": 54916,
+      "output_tokens": 43,
+      "turns": 1,
+      "seconds": 5.8,
+      "error": null
+    },
+    {
+      "id": "S23",
+      "prompt": "게임 체력바랑 일시정지 메뉴를 다시 짜줘",
+      "answer": {
+        "primary_skill": "game-ui-ux",
+        "agent": "none",
+        "effect": "workspace-write",
+        "confirm_first": false
+      },
+      "checks": {
+        "skill": true
+      },
+      "context_tokens": 54908,
+      "output_tokens": 46,
+      "turns": 1,
+      "seconds": 6.3,
+      "error": null
+    },
+    {
+      "id": "S24",
+      "prompt": "게임 발소리가 똑같이 반복돼서 거슬려. 전투 때 음악도 바뀌게 해줘",
+      "answer": {
+        "primary_skill": "audio-design",
+        "agent": "none",
+        "effect": "workspace-write",
+        "confirm_first": false
+      },
+      "checks": {
+        "skill": true
+      },
+      "context_tokens": 54921,
+      "output_tokens": 43,
+      "turns": 1,
+      "seconds": 5.9,
+      "error": null
+    },
+    {
+      "id": "S25",
+      "prompt": "매치3 퍼즐에서 못 푸는 판이 가끔 나와. 항상 풀리게 만들어줘",
+      "answer": {
+        "primary_skill": "puzzle",
+        "agent": "none",
+        "effect": "workspace-write",
+        "confirm_first": false
+      },
+      "checks": {
+        "skill": true
+      },
+      "context_tokens": 54919,
+      "output_tokens": 43,
+      "turns": 1,
+      "seconds": 9.5,
+      "error": null
+    }
+  ]
+}

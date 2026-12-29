@@ -56,93 +56,93 @@
   },
   "threejs-fundamentals": {
     "repo": "CloudAI-X/threejs-skills",
-    "ref": "208aaaf983468db1eb9d110ad3cb53afbd0039eb",
+    "ref": "9dd1234d3a3bbc23be6d0d46bce63c2962b940c6",
     "path": "skills/threejs-fundamentals",
     "files": {
-      "SKILL.md": "f9cced82d31ea657d9fa710f4b63834d14ba393a75bc6c40ef31dac9004f10df"
+      "SKILL.md": "acfdcae455a7706f09cd7d80d7eae2659293a07da55ed6df12381a6c78efc9f5"
     },
     "description_override": "\"Three.js scene, camera, renderer, animation loop, resize and disposal. Use when starting or structuring a 3D web scene.\""
   },
   "threejs-shaders": {
     "repo": "CloudAI-X/threejs-skills",
-    "ref": "208aaaf983468db1eb9d110ad3cb53afbd0039eb",
+    "ref": "9dd1234d3a3bbc23be6d0d46bce63c2962b940c6",
     "path": "skills/threejs-shaders",
     "files": {
-      "SKILL.md": "157c49c73ba598d19ea8318c042a859d5e88d2e8b102d96339dd42c88014698b"
+      "SKILL.md": "a21bffbbcf3c731916157ff4a65c6e8975b3ac7d55943e04fa992ba1ae832593"
     },
     "description_override": "\"Three.js shaders: GLSL, ShaderMaterial, uniforms, TSL. Use when writing custom materials or GPU effects.\""
   },
   "threejs-interaction": {
     "repo": "CloudAI-X/threejs-skills",
-    "ref": "208aaaf983468db1eb9d110ad3cb53afbd0039eb",
+    "ref": "9dd1234d3a3bbc23be6d0d46bce63c2962b940c6",
     "path": "skills/threejs-interaction",
     "files": {
-      "SKILL.md": "a8d8848c1ebe5a239d848990491f003fa5508595a3e10cc830b5e491b8fc5ec3"
+      "SKILL.md": "25af1051b1d00f7a5ba8fe6b6a09486a6b883faa8cfff5caeb22487b7cb9c41b"
     },
     "description_override": "\"Three.js input: raycasting, picking, dragging, camera controls. Use when users click, hover or drag 3D objects.\""
   },
   "threejs-performance": {
     "repo": "CloudAI-X/threejs-skills",
-    "ref": "208aaaf983468db1eb9d110ad3cb53afbd0039eb",
+    "ref": "9dd1234d3a3bbc23be6d0d46bce63c2962b940c6",
     "path": "skills/threejs-performance",
     "files": {
-      "SKILL.md": "86cb4307d6d58f70fa6701af733714b0281fa8658e0f831f9f8f8b1df6f7c962"
+      "SKILL.md": "c94db604182f127d42707d263ab18f3af93cc31afcd9e8c52af480bdc4d273f4"
     },
     "description_override": "\"Three.js performance: draw calls, instancing, LOD, texture and memory cost. Use when a 3D scene is slow or heavy.\""
   },
   "emil-design-eng": {
     "repo": "emilkowalski/skills",
-    "ref": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+    "ref": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
     "path": "skills/emil-design-eng",
     "files": {
-      "SKILL.md": "4227d85116f3aedbfaf59bead116ce21dbb7071d5134551ae8cca5dc2a52c6a8"
+      "RECIPES.md": "5bcb5e9d0ff4d5a59c5bb7af202ca243c6db2db7f232abb72d1923991353ef03",
+      "SKILL.md": "b610a2eb62875aecd5197d32b4922c80117b8ea9d4dc0a0291314a67d9ce8ebb",
+      "TECHNIQUES.md": "e2b27bcf2587b269004d37d7e1dae3751046ec7c67d530abf1add30b1c4dbdd5"
     },
-    "description_override": "\"Judge and polish UI interaction details: press and hover states, popover origin, easing and duration choices. Use for component feel when no narrower motion skill fits.\""
+    "description_override": "Build one animation or polish UI interaction details: whether to animate, tool, curve, duration, exit, press and hover states, popover origin. Use when adding motion or when a component feels off."
   },
   "choreograph": {
     "repo": "emilkowalski/skills",
-    "ref": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+    "ref": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
     "path": "skills/choreograph",
     "files": {
       "RECIPES.md": "c256ff760f42d905b19f97becd2c0caaf40a95b41b49770c973281374c9600cf",
-      "SKILL.md": "3e59090b754b2782e4a12d1f592f972b631d2c7718934e9b5ae27bb3a0276072"
+      "SKILL.md": "7090eec6c3fa52c1675a39fc8234d516dc14afac5ae907c2e7b30aa340917d5d"
     },
     "description_override": "\"Coordinate several elements that animate together: order, overlap, stagger, crossfade, what stays still. Use for hero entrances, view swaps and multi-step motion.\""
   },
-  "review-animations": {
+  "improve-animations": {
     "repo": "emilkowalski/skills",
-    "ref": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
-    "path": "skills/review-animations",
+    "ref": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+    "path": "skills/improve-animations",
     "files": {
-      "SKILL.md": "1b883627bc5b1fc7ed0b37dd5277ca37195b678e0474429af91129a179235d2f",
-      "STANDARDS.md": "2d2c28e9fe98dd55a879bafa1684827c812eb31f6b63fe578141d3978ddc664e"
-    }
-  },
-  "animate": {
-    "repo": "emilkowalski/skills",
-    "ref": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
-    "path": "skills/animate",
-    "files": {
-      "RECIPES.md": "129cddcba35dedacd307ef2de7f2c71e6d23efd9c1756dde44168241207581f9",
-      "SKILL.md": "939215f29270167564e16538112ab4c4a344427665afe4c8d30cbf5b1d7c5e79"
+      "AUDIT.md": "d4b1b69be3be35c38bb38429645b154785aee0d05a65ea137d8622cbf6fb461f",
+      "FIND.md": "224616a74792957d817370bb76ecd8f8e7e14c8da8de0bec7737fced71e8b79c",
+      "INTERRUPT.md": "45e5a87c397594c6374fc44bf1a967163bf5eebf51707411c3e08cd510488ba7",
+      "PERFORMANCE.md": "8c1bedef778e7d2c91fbf817e23d6111b189f18f2a7516228e90c96302830ea8",
+      "PLAN-TEMPLATE.md": "fadbace9ac9492b69e9ea159d2c20634dc86c1578e5a8ccd1c5aa5926774f9b8",
+      "REMOVE.md": "ac52192d470ac124c05e877661361c5d34213f8f553e576c4d8a6c3f5c4966ce",
+      "REVIEW.md": "d339f532132039e097885ade6fde8812c10b0e51fd55323cc8432fcc7c6ce99b",
+      "RULES.md": "3552cf8e99ce4ac6783a656647a17189876d22375355666535de5a4dda265a13",
+      "SKILL.md": "1c309fd599718e051e81649e497fbea8101bdb0b3cbdd76db8ad637d9005d73c"
     },
-    "description_override": "\"Build one animation from scratch: whether to animate, tool, properties, curve, duration, interruption, exit. Use when asked to add motion to an element.\""
+    "description_override": "Review and fix motion that already exists: a diff, a component or a whole app. Use when an animation is janky, jumps when interrupted, or there is too much motion; for one new animation use emil-design-eng."
   },
   "gestures": {
     "repo": "emilkowalski/skills",
-    "ref": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+    "ref": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
     "path": "skills/gestures",
     "files": {
-      "SKILL.md": "7fc38441b4ee9b1cb23c19f57ea879c26c043a247d289979ac91368b1787a6ea"
+      "SKILL.md": "d665df23f1b3e3d3452e3ac3fc87054b867b3872cc78c6bc66da58124feef7bb"
     },
     "description_override": "\"Build drag, swipe, fling, sheet and hold interactions that follow the finger and stay interruptible. Use for drawers, swipe-to-dismiss, reorder, or a laggy gesture.\""
   },
   "mobile-native": {
     "repo": "emilkowalski/skills",
-    "ref": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+    "ref": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
     "path": "skills/mobile-native",
     "files": {
-      "SKILL.md": "153a52f33f1dbe992404a05139616fb9e1c227fee4e81d5a0513780a5caf0331"
+      "SKILL.md": "eae237a933b6d8e7675603c93f352e61375f00d2eadf53a7c02733a9f8417a7e"
     },
     "description_override": "\"Make a web app feel native on phones: 100vh, input zoom, tap highlight, safe areas, overscroll, sticky hover. Use when building or reviewing mobile web or a PWA.\""
   },
@@ -321,11 +321,11 @@
   },
   "performance-optimization": {
     "repo": "addyosmani/agent-skills",
-    "ref": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41",
+    "ref": "702dac3bb2282d8c88c003acb15070e21331cd08",
     "path": "skills/performance-optimization",
     "files": {
       "SKILL.md": "4faf8222e2f1adf55458501bb3ab16fee81b229041421a8b733feb545af26853",
-      "references/optimization-patterns.md": "2960077018e29187de159ba026ce4e7e74fd18d52fdef7046f352fc184f78b80",
+      "references/optimization-patterns.md": "49574da9a3bdc55b15779a124cb4bfbc9e61116f5253329b676c88fdaa443550",
       "references/shared/performance-checklist.md": "ce946457d4a502846e781a2747cf6af50bcc79b1957a66dc024f50557e8982e1"
     },
     "description_override": "\"Measure and improve performance across frontend, backend and queries: Core Web Vitals, N+1, bundles. Use when speed is the goal and the slow area is known or measurable.\""
@@ -386,29 +386,31 @@
   },
   "better-layout": {
     "repo": "jakubkrehel/skills",
-    "ref": "2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a",
+    "ref": "0c1a63218beb7600046ab5e8b5bd6b6518468a36",
     "path": "skills/better-layout",
     "files": {
-      "SKILL.md": "1678ef28c62e5d915fc216f318d629ca48cc213be24e3adad0a56ce25625506e",
+      "SKILL.md": "9b6f84505100aa7d1273a8022a4f50480e348869d37f8e00a513110bf62e7162",
+      "agents/openai.yaml": "d51a2ca663c9331f8f23b7a550e5f848f83e81361e21f2280cc384e99cc0ae15",
       "grouping-and-alignment.md": "1e336424914cafb1e3afbcc599cacf1eb3211c24b09f4298b060a3ea84886ca2",
       "reporting.md": "57a9bb08903f5005254bf09fe771f72f383934272812c21160041a704121ee3c",
-      "spacing-and-adaptivity.md": "72323eed8434d18e78ab8d216246caae09465d7f253d1f0dd62fa273e5d30e8e"
+      "spacing-and-adaptivity.md": "f1c2cefaf54a81bc159350345ef91ea5ae5af845aaa8f72d6b6c87ee6db0e236"
     },
     "description_override": "\"Set or fix page layout: shared alignment edges, grouping, spacing rhythm, reading order, breakpoints. Use when a screen looks misaligned, cramped or scattered. 정렬, 배치, 간격.\""
   },
   "better-typography": {
     "repo": "jakubkrehel/skills",
-    "ref": "2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a",
+    "ref": "0c1a63218beb7600046ab5e8b5bd6b6518468a36",
     "path": "skills/better-typography",
     "files": {
       "SKILL.md": "b3ce4facc8a774baa5b456d1f1958e91bf4b12e489789ea4308a25dcdc9bf2b4",
+      "agents/openai.yaml": "01d8b8f835112e97ba0e4d97a07775e919407ebb5aab0cce9b4fa280e66b19b8",
       "choosing-fonts.md": "f5afd27055735fc48d03b2ffb92b26eb561421912fea6f9e47d5bcce1af2afd4",
       "css-cheat-sheet.md": "c8af752864f740583c183d1793bc6049c5e11475f4ddca16d325429f3578e3f8",
       "details-and-accessibility.md": "aa4b8740252a90ae0e26b23104c7794a7d4450f0de2679497e19d4e8ce7500cd",
       "reporting.md": "f644606a4e399860501c2f106987e7d5d34518e59e427402fcaed75b0eba2991",
       "spacing-and-sizing.md": "d0805a042917001533785350f9ef5b6885cfc45d72f27659673cf0f8beb2f905",
       "variable-fonts-and-opentype.md": "bd590fbb10001e69771ddfd0eaec656d72de04eaccba45cae769dcc8c7e4963d",
-      "wrapping-and-punctuation.md": "db373af9d72884eb5d84cd7ad89a7e62519fe3e6cb03c7aa15f1bae818072e2c"
+      "wrapping-and-punctuation.md": "1db2d56d2bcef42d6908d39e0500b39d0e7819a6880e33b5542091a9974aaf8c"
     },
     "description_override": "\"Set or fix type: size scale, line height, letter spacing, measure, wrapping, font loading. Use when text looks unrefined or hierarchy is weak. 글자 크기, 자간, 줄바꿈.\""
   },
@@ -438,5 +440,378 @@
       "probe.js": "3a18f734124929fe0f14532b5d48f329031cc6120b8d28b01f86b43966e987a1"
     },
     "description_override": "\"Measure alignment in a rendered page with guide lines, list items that miss their edge in px, and fix the padding. Use for a pixel-level alignment pass. 정렬 실측, 픽셀 맞춤.\""
+  },
+  "game-feel": {
+    "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+    "ref": "07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1",
+    "path": "skills/disciplines/game-feel",
+    "files": {
+      "SKILL.md": "c95f387aff35f84f7830dbd213db6d3891be636b8723ca12901440cf7b3ce03a",
+      "references/feedback-recipes.md": "566d115236e67365c20a63a027c5a2bf23d1dff4372b6bf3612232385525aee2"
+    },
+    "also": {
+      "LICENSE": {
+        "to": "skills/game-feel/LICENSE",
+        "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+      }
+    }
+  },
+  "game-ui-ux": {
+    "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+    "ref": "07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1",
+    "path": "skills/disciplines/game-ui-ux",
+    "files": {
+      "SKILL.md": "094467853b1f376d26530e548da134835eee2cfc26d283938dc6540c2cf62260",
+      "references/layout-and-flow.md": "b7892e5526c44730977efda80beedad441bea296d4365e928d73ed7390f22bc7"
+    },
+    "also": {
+      "LICENSE": {
+        "to": "skills/game-ui-ux/LICENSE",
+        "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+      }
+    }
+  },
+  "audio-design": {
+    "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+    "ref": "07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1",
+    "path": "skills/disciplines/audio-design",
+    "files": {
+      "SKILL.md": "c3bbd2bc5147802f618cd1b0fc407930664ba6c8704d17d21794f3d72aa78221",
+      "references/adaptive-music.md": "009352dde03611e1b633558b5b5268d3785ca1416211376b7fda3717c137a27d"
+    },
+    "also": {
+      "LICENSE": {
+        "to": "skills/audio-design/LICENSE",
+        "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+      }
+    }
+  },
+  "puzzle": {
+    "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+    "ref": "07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1",
+    "path": "skills/genres/puzzle",
+    "files": {
+      "SKILL.md": "c361d9b010c4ad74c72391e1f36f7433d96f88b2b6f75ebfc5726feeb11a30ba",
+      "references/board-and-resolution.md": "92d09fce733b6860db4c3f1b50ab9004a3abaff5ca7e5312b0de8e34ae388359"
+    },
+    "also": {
+      "LICENSE": {
+        "to": "skills/puzzle/LICENSE",
+        "sha256": "6f82dcfeb95a1c0a0452180a3b16f21bf82111780018fed59d95a052b5b75f6c"
+      }
+    }
+  },
+  "impeccable": {
+    "repo": "pbakaus/impeccable",
+    "ref": "0e1a11e3f501388468b5d9949534f95a45dbb554",
+    "path": ".claude/skills/impeccable",
+    "files": {
+      "SKILL.md": "60c6951607fd8baf393d49ddf512eb43ef0445f1a172b519af9cc3f62621a710",
+      "reference/adapt.md": "ea9dfb9576f5f6566d488e3f2b9b3770e974e2b4b05d6e69724898f1e16845dd",
+      "reference/adapt.native.md": "acbeecbcbf6558d438ed4aec6b85027d72587bf181b8ae12d4dfbe8dce62e9a5",
+      "reference/android.md": "43780abcf10ac12a569d98001ae38af2b337727a0f7ce66268246ac1d54b5d34",
+      "reference/animate.md": "564070a983ccca80e172178003b4cd6341e919d99ab7f9c46432ac962209b83f",
+      "reference/audit.md": "686904efec732259bbb782eb25f97cb9f123c7e6950119ffa58b5d9e2ed09df6",
+      "reference/audit.native.md": "4085e20bb01ace9032dbce1f35d32c117e9f6cf4489e0b248cd72b0858cf7db5",
+      "reference/bolder.md": "7c8a1bc801a49c2c2e51765bb663d5b8bc5b3cd0021876844a5ded9e07c780cc",
+      "reference/clarify.md": "6c382f8283756e8a693d832b750f7e4cbff1ca5bdcc3825b2b4ef4da9f21876a",
+      "reference/colorize.md": "d1fbd55074abb2251bdaa03749d34acc42c38e46e47549f18f5848df57d43c42",
+      "reference/component-review.md": "6996198844d6459392b816e7bfb7d256f07b6884614e88069ffab5544b4886df",
+      "reference/craft-floor.md": "a4d75df8d960659913eb7ff665c319bfdc3afa19623e5403454560002fed90ab",
+      "reference/craft.md": "9205e222bc6565b37fb504ceec93233c2d2a456802b69d16e6b1c44723907c4c",
+      "reference/critique-rubric.md": "ba070404e3f61c62b40c25a5d096b803825408de12a0fbb559b1587c89692866",
+      "reference/critique.md": "d4e8516e85bb8e7e603de93eea3c6269880c3770a7e90755ebc02c29c2d9aac1",
+      "reference/degraded/asset-producer.md": "153936d4487fd9bf495f50b96c0c4fee258144583192d7f040310fc08384a02d",
+      "reference/degraded/documenter.md": "5a175082e1357b20cbf25c965e18b520700aa441d9fdb76757cc43fc590b9305",
+      "reference/degraded/finish-reviewer.md": "905e318d3664baae7ac01afa8d52446e8e9aff92ed549a582cd71f6569411ae9",
+      "reference/degraded/manual-edit-applier.md": "4e377450509b555420c94d7c63e4273c4cf304c8aa8825766d1c945e24f09a3a",
+      "reference/degraded/motion-reviewer.md": "363003cd992724abdec08c30d54e79e33829d1938b5f875a7770be98d15e043f",
+      "reference/delight.md": "56500b1f9d2fcec8324d7f448d813048b5831a46d3feeb1055bd3eb17ec3660f",
+      "reference/distill.md": "a5702d46b5a17a38c555044439c2e76585848ee8c5a74b8470fa5de06aaa03f8",
+      "reference/doctor.md": "90d7ece9c5b92251aa743b4870cd63cff8f7d53b7afdebd2c3041b250b9f0fd1",
+      "reference/document.md": "de6586aba5089b57551da38f799fefef3d8c54d16f0c131bf22a8492413e97d9",
+      "reference/extract.md": "29044a3df6598786b2f9023af89aa6683b9745b7cd9a0c89386da2d0e50e0166",
+      "reference/generate.md": "40694df2d6826bfed818ca4cd9dc3e277fc4f388da4ca9e3d248694a07498427",
+      "reference/harden.md": "865b1ddd58f96c2d1b90dcbb1109cd0e66183bfc3feccc9638ba5ba082e5dcab",
+      "reference/hooks.md": "ebd4bb0e81c27875adf008fcc6804d18bf0624f5e91012d220ea3bfaa9fadb63",
+      "reference/init.md": "c21fbad192978ab7901187fbaa84deddbf6da06df04b8abb318a47fe398b2e91",
+      "reference/ios.md": "40c87038b5f75147a5952a96237acf312a327bf70c1bcd8e0a5f064625ae9668",
+      "reference/layout.md": "ee406671565e206eb2ed69dc921bb3e3dbd30863c0607f462ed65b390d198055",
+      "reference/live-setup.md": "55b437e94bc847adee50315ce1ffe78267e11092cddc2a4dbba7ef15780cc423",
+      "reference/live.md": "1b183147f1b06cc61c667dfab84fdf59d88a17dfa9df04b485177d1b3572e183",
+      "reference/mode-operate.md": "7a52dd7a94ee75f6ae89542c86a1b6e1d306812b16e0d9dbf12d4acad44d148b",
+      "reference/mode-persuade.md": "21e78c8a77badb3f83290cd4577ed3b24bd4dd3b57136d7da75733d4f3ee9ac0",
+      "reference/mode-read.md": "a569989e6a3d6453b4c45e9474e162a15cc54e11732ac6baa7990a6e7cccc0b5",
+      "reference/new-work-comp.md": "54370543dab4e003a4637cecd63490dc5ec8d268e2d18aa57314a6fdd4d89010",
+      "reference/new-work-world.md": "3c6432cc408211b8ae57325df80feb788b55f3db9a19126a733bbc7a43b7e9e0",
+      "reference/new-work.md": "3e4a4925754b06a57f92d04a35ac016229d01715cb4487530ac5fb46a5da7c5a",
+      "reference/onboard.md": "9fa9e5cd55b00cc17ddf0d8053b8f238ad833d0d4527933257d9f1622833c8de",
+      "reference/operate.md": "66db3c97508195074f8dbaee1bf964dc69424c99d3d0ac2b65bc8ceac966e37f",
+      "reference/optimize.md": "7ecc07226fa99b198eba37ea57f3c3e2465a80cc65093f0098dc888f7ee27273",
+      "reference/overdrive.md": "3dcde0d10ba7098b8fc10557663ec10af3505d72cb78282e9a9168ade0ef1009",
+      "reference/polish.md": "db2196c470fd1c9ec8fc463220be9ecc58ac7b4588d6f4f52711f9e359956b31",
+      "reference/quieter.md": "51592b206ae91048701d221391a1ecd9011c6a103ecf8f2c29d7c0896198ecf5",
+      "reference/region-map.md": "4ea8e05d0f88d24f182ad554da84317f90b9730e29fad262143ddf423a1f8645",
+      "reference/routing.md": "6f2c2af465340992b8866e6f037712cf109b9fc3c54111afb997947ee405e05a",
+      "reference/shape.md": "e037e5165c316255fde107dadfbdd34aaf9064941c751a066bf57014d48e2317",
+      "reference/typeset.md": "62a04df778967da932a786763b998f128b673ec50255641c9c6516baab208040",
+      "reference/visualize.md": "7a7f5c1d27b06a8526506311c9c65ce2767315d54004e9bb699fdf5ab9921721",
+      "scripts/VERSION": "ccb09fa5c8658c6e6fdfef90e7baea1ca7a38c53d0e83c1da4666c4ad51a06ea",
+      "scripts/command-metadata.json": "c6dcbeed7f13152205ca022c8f24d08683770835083f0a7325261c1c2d5f215c",
+      "scripts/data/font-index-failures.json": "835f19a0a3812f3652dd6979a2ce5597f654fd01f26e1b420b92d5f42b997ce4",
+      "scripts/data/font-index.json": "47edbdfaf27073c47033d1ac7dfee881be49e2dcbda7671d1157300481dde6da",
+      "scripts/engine-checksums.txt": "556cef9269e1a2d312bc0479e95e423cc069735a252903dca315746ed6057869",
+      "scripts/impeccable": "302b7d6ffccfc3255d55edf2de7244d396432b7fec4f372fd30eb1fa22c7b613",
+      "scripts/impeccable.cmd": "2aec73107203ca9952e1bbda826967e43abce30733a380b1f427da6e162dae35",
+      "scripts/live-browser-dom.js": "4b379aff87ce0f485008a2b6a0dc711d00a869f5cf0ec2459279d6364fbf0c9e",
+      "scripts/live-browser-ignores.js": "ba8905ab865fde5162e34fc17eb80eba26cc990b319b14a6eed6ca89fd491897",
+      "scripts/live-browser-session.js": "e042339a54d4521fc47555b602013ed5b51410ec9d7d8878d99a526f5f237f68",
+      "scripts/live-browser.js": "80edce2a2d4789c9f24e4bdd13c68b939ce436c997259f87a1abc61ffaa82013",
+      "scripts/modern-screenshot.umd.js": "bb36665889124a0b6e15f16045265737449c3bdcf2712cdb08af3cfa01563e2b"
+    },
+    "also": {
+      ".claude/agents/impeccable-asset-producer.md": {
+        "to": "agents/impeccable-asset-producer.md",
+        "sha256": "381ce24761836e932444fa2d9642c5c7d343c8540ddbb9cb80ef6a6af279b3bc"
+      },
+      ".claude/agents/impeccable-documenter.md": {
+        "to": "agents/impeccable-documenter.md",
+        "sha256": "7ee1d7ca89bff39beca45de80ec388dbaebe904a836f7f2c62de70d4ca707009"
+      },
+      ".claude/agents/impeccable-finish-reviewer.md": {
+        "to": "agents/impeccable-finish-reviewer.md",
+        "sha256": "2ac34bc0806f167f7b0103a93b21b322e3e20ac7c0764a1473628d2cac61c426"
+      },
+      ".claude/agents/impeccable-manual-edit-applier.md": {
+        "to": "agents/impeccable-manual-edit-applier.md",
+        "sha256": "735e07db00ce1df5a23260b26b43980e1d452c6bf123afdbb37411a2da756a35"
+      },
+      ".claude/agents/impeccable-motion-reviewer.md": {
+        "to": "agents/impeccable-motion-reviewer.md",
+        "sha256": "4f64705713e7fcde30f18ada24eece89a424df25e3f7d29b2231a31bb958d50c"
+      }
+    },
+    "executable": [
+      "scripts/impeccable"
+    ]
+  },
+  "unslop": {
+    "repo": "heydamir/unslop",
+    "ref": "86c7e48a902b3ebab404a79489efdf16ae068773",
+    "path": "skills/unslop",
+    "files": {
+      "SKILL.md": "fba6d17aefcc4035d883821f02766e01063b46d40ac7e5a492c1d5e97c4e3daf",
+      "agents/openai.yaml": "170d0b33a418d9d82beb7d15f8a91e314adef2edf53a81c37155b6f40dd52f06",
+      "references/cjk.md": "065f9a4efea41580ff4ab5aebfdf591ed8b8ed66f0c266b2e354170127789bcc",
+      "references/effects.md": "fde56f95dabe8f104452009bd3595dea65553805c929ec1c954c5cdc16cf7fa2",
+      "references/refs/beacon-engraving.webp": "44e7680e9c944f03c8fe45df999bdf74077a106925a8189eebf89e751e306e5b",
+      "references/refs/meadow-3d.webp": "84f526b68021a06fc6d32f162406fab6cc8074da1ef76d2ae4530e1b58219b14",
+      "references/refs/story-dashboard-frames.webp": "cfbf837e40b7626d5a5789dbce54f5c197aab303aa350d13a042048310717137",
+      "references/refs/unslop-dashboard-after.webp": "48067794f86b43dab20515b3810f245d67bff05d10bfa83c0f5885bee93cea52",
+      "references/refs/unslop-hero-after.webp": "92b2d796c5b6116a2039f5ca2b0f3edf700c92b41846b11b9501a4e32f72af6e",
+      "references/refs.md": "12a70ce17d574914ea69eb0809e5a9605de044df1b66619159c6d0b38d6b8353",
+      "references/rtl.md": "bfa83d78954d51b88ecbe83b68bb0f491c98ca07bf11e54b6375eb39bad0fc5a",
+      "references/signs.md": "ed051b2ed17758145ff5563a3b20fbc9203380f882130b1f25bf6c2e22b69120",
+      "references/tokens.md": "97d932a6a8908cd820f6c56479e9dc12a05b2bf5e61c4db069a80cbb4adb30fc",
+      "references/visuals.md": "7247da579d2d95ace1e051b867c757bd1e05aa02f3ab8dea0ead4cd4bf14d7d7",
+      "scripts/snapshot.mjs": "81741fbbdeb67669c1d3b58eb1d350f546210974f232ab17a222c182ea21f461",
+      "scripts/story-letters.mjs": "29703bb3149403948f9e8eaa7c8d95519adf08c9796383cbbe6cba2d982d677c",
+      "scripts/story-path.mjs": "8da27d67ccc95d4aab5988e392a1a9877714dfd2347954205b37615760ded8ed",
+      "scripts/story.mjs": "6c4b12de8acef2936aa088dcd53f1a8ebd876f172200bf867749a4e158ba51f4"
+    }
+  },
+  "hallmark": {
+    "repo": "Nutlope/hallmark",
+    "ref": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+    "path": "skills/hallmark",
+    "files": {
+      "LICENSE": "06088a8b94598626f27612dea42300154bf7be967c85d9d3eee4490cb056af7d",
+      "SKILL.md": "25a1ff92d925b2389e8409f42fb8ad7e033fceca8b5d1f07ed4ca4c28da53dc3",
+      "agents/openai.yaml": "0bc6fa7d573c926e8d3fe04a5afc8191096e5aa7287598a59b6c7e6321b53298",
+      "references/anatomy.md": "70f570279d42ac0bef4af809c80b522e550c6dacaaa0a93349a0fff0d5b93500",
+      "references/brand-truth.md": "01c17c45d3b213f80ef28c93548d1b99aa2afad75ed8b236811ba56169c3f068",
+      "references/comp.md": "597f16de607e136f93ea5829c9d82663223a1c1c0423d581b55fa0b51c08f37f",
+      "references/craft.md": "1b7b40f81f0fe1c04dce133696182ca1229d16162f8f3203603f24a0f585c41c",
+      "references/dark-mode.md": "99e86439eed1caa9e898a31baa05e65c856c53918faf6fdcb5d71a8e0f1ef131",
+      "references/data-viz.md": "1a26f9e8e16ca065d7412d2db57200698459cdbda498e08e8eaf0ea7a82097dc",
+      "references/design-md.md": "839d4cd8d5b07007854e9c6de95491691725f2968a0922f9b8fcfdbe42e2784c",
+      "references/direction.md": "19e00099e95be52df2ae893881e29a23cd7a5ee5dc8434a87588376818851642",
+      "references/export-formats.md": "3078bcb08e6324904ee156b6871dc0f47aa170e5d4baf09d43a5c48c46ca7c6b",
+      "references/flow.md": "d24fa0bbfd8ea6f8add579029598e09815a697fc99a4abdb8c17f67155e368e5",
+      "references/fonts.md": "87d50b1b32b9c901d9df5376870cf6d8e39334f468fe9a582a2720d9da5586ec",
+      "references/gates.md": "63ad234a1acab5e081dfe8ecf2331518a43cbf42760dc5c6ababfb24d7b3e50c",
+      "references/genres/atmospheric.md": "39c2ba5b282fcc934742aeb410d1bb4d6c65f1da1514b0f18a9600aa8f13f289",
+      "references/genres/editorial.md": "1d47311bfd4d3e4c02f88f25e4852d920d168eb838370fee77b917bcc6e3592c",
+      "references/genres/modern-minimal.md": "5f84b3c056be101707c6f2d7ac929e879f5ab7b009ac8426156c11054193cd9b",
+      "references/genres/playful.md": "974e13a9ada8b49e2cfcc05efb8235be60103acef02e390d8f819cd8e2abd3a9",
+      "references/imagery.md": "b5a4abaa3fd949ac2e2890c9aa37b2953587ed419fdd1b4ff343a4fc04838e7e",
+      "references/interaction-and-states.md": "08e232008734fce86b1ec6085db72342e90d2f855351eb84f20ea3799fe0808a",
+      "references/layout.md": "fa904b5b46f19ca08ee325c99deb1cf30c67acb00106e7b74945c30e428c7eab",
+      "references/macrostructures/01-bento-grid.md": "1efd7da3e1857d22da50307af0effa92200198b59c26f0e429b8ffcaa9cd96ae",
+      "references/macrostructures/02-long-document.md": "4d7524c16b764daef6fd8bc5e6757dcc4d886addf33f324b32f024c64bcbc573",
+      "references/macrostructures/03-marquee-hero.md": "cb379a2eb56d8503265ab541ef9711e59bb2d51dadedfe3e47ccb697b3948e79",
+      "references/macrostructures/04-stat-led.md": "2a065807340244d188de455fdb21c7ff8906bb95240873d0993f734c85c8f4a1",
+      "references/macrostructures/05-workbench.md": "6bc0ccd0604afef8c749706189cf91b35078bcc52738eb29603840db0db151c6",
+      "references/macrostructures/06-conversational-faq.md": "000a182731d543eaa9e2fda2be50fd4032ff25ed83a6befbbb0cd03567dbe15b",
+      "references/macrostructures/07-manifesto.md": "3ac47d67fa8e0ee8db2fba2fd329c5ffcbf981a0b760e482748935f6e3411c46",
+      "references/macrostructures/08-photographic.md": "d07d2508845277b68cb8cacc8f82d8fac84b69063277ec277d19a7f59fe43992",
+      "references/macrostructures/09-quote-led.md": "1609ddc34d842c730e4d18bacc010b1b43cfa59892043c523b51bdffead0fb56",
+      "references/macrostructures/10-specimen.md": "18313a17c6512afda417c8c19f4e0bea1549ecd5fc43e87ba89fb4e526b56eea",
+      "references/macrostructures/11-catalogue.md": "20708e7e61ed610506971f48d36eec88512423b77855f78cc8c65b75ba90e0ae",
+      "references/macrostructures/12-letter.md": "0d6779b5da3e3a44b573b3665daefe489fbd4857c1124ca4b8ff0fe6fc17a34f",
+      "references/macrostructures/13-index-first.md": "ba7b085f91a8c2eb0baf376b88e4307b38250a2d4dd707fb22f2e5faeb32a7e2",
+      "references/macrostructures/14-narrative-workflow.md": "4e120a5cb04a54aa172a5d2b5e727c27603ccddf37a2f8c9a15756993a9337fc",
+      "references/macrostructures/15-split-studio.md": "49c758082ce6d4a6e541bb8706412fe4eb92ffd9dd772208b6a21142aa4bf3c6",
+      "references/macrostructures/16-feature-stack.md": "df26d2d4094b3059c0a35db94389524b0ba76f8fe64e89d4e6ba3def7eed1ece",
+      "references/macrostructures/17-type-specimen.md": "4ff06c001a10f973b9c70b1a0fa21ea1ce54ac0e3727cf8b5ec2e0a1b6bf568d",
+      "references/macrostructures/18-portfolio-grid.md": "d035dee299e329efeea7dd3b4b897b11f0547f03ac4c2f0c62a3fd422d30f618",
+      "references/macrostructures/19-map-diagram.md": "b8c0021c01fb8a970907caefa74a8c462cb573a2666fc4b223082812f9b19399",
+      "references/macrostructures/20-ecosystem-index.md": "27b1909d028f553efbc112ecd5a8c843e191e97a286bf2bd258daad86bfa64c4",
+      "references/macrostructures/21-component-playground.md": "830b52f62bdb722f3bd954f4f9ce60fc8c6e521ba2cc1f173e6c0fc3b5611413",
+      "references/macrostructures.md": "3389dbc0434bd9a6161896a19b4ec6664859d49f1b0329cd0e8fae6f045e1c43",
+      "references/microinteractions.md": "e7ec31f08e58edcdb8986fc57d276466c1f7b08445756f3a7cf6f46e8b5a8c8e",
+      "references/patterns.md": "bb15954cb04083c9a3b796dda5df5c33c9c05dddf2341d7befe2571e715f613b",
+      "references/redesign.md": "cd3fc1dd10af22bb0374b41340fbab8f2b3be997ea5b63716da3d44ba0bb0552",
+      "references/responsive.md": "7ed0cd54fda3351be9e7b5514ebf4a5306a837cf3d893b31e96c7fd490b348ea",
+      "references/review-finish.md": "9d00de59e71ee2516212140b0512d6d2e90a120d4a328eeba9cb12396ff38d64",
+      "references/review-hero.md": "e84702982bcad34fc8ef4aaf032a5482356912992ce72d84b12e05cd4a519fb2",
+      "references/scroll-choreography.md": "809c0fc84011412766db10e3e14def2b3ce02f0452d7fb2e60adecfa85991393",
+      "references/texture.md": "b5749c008fef0511188d491aec0c5556b19f6731b13539934ecc1cb584a2e756",
+      "references/themes/README.md": "aece9d5f273ef6a4eb3e59833bc428c17232ad4ade1247637355636087d5264d",
+      "references/themes/almanac.jpg": "a78b5a78a662ebd6a54be31b581bfd7447d391cff549c503025f0f762f4bddb5",
+      "references/themes/almanac.md": "b5c85e7c96cda4f13af81dd42c020c7eae7c4f63b4530b7e9fcef09340d96efc",
+      "references/themes/arcade.jpg": "dad3bbcf4cc25bf8e97e03d034ceed2f2bf0f8a9ea308afe60b559f04bb40f04",
+      "references/themes/arcade.md": "a6e6d644412e9cbe0172fa784bc05a69767c792a642ab860e6da1af33ef861f9",
+      "references/themes/atelier.jpg": "1f7d16373c8ab9d949084599c87777060c24b298fec9fd382fe7cc0066d6ec03",
+      "references/themes/atelier.md": "8cffffd26a857adab803fd0e1c5eb49ade86cd486a8dc3c576728032a84a5ccf",
+      "references/themes/bloom.jpg": "6dcda211f142627c455ec800442038475341cfcbdae83c529753283427066081",
+      "references/themes/bloom.md": "2965adfc995a5605078f45b4ca09a549f1587e6b960fa1986890850668543660",
+      "references/themes/blueprint.jpg": "dec761657594b854635572f498e6d7428068b132e314df782b07d31e7e06d777",
+      "references/themes/blueprint.md": "9de09c493df045f8b3f720638248d21f857b076be264e7ee0262e9877a5040d6",
+      "references/themes/broadside.jpg": "86e56076fb37223a448c354ea1148890167e85036b3189c51296a176c97bc978",
+      "references/themes/broadside.md": "9a4ebceef5ca462a0b7ade98250a07ad33cfa40f97f6e78434e638fa9e626222",
+      "references/themes/brutal.jpg": "cafd8a53eb83fe09efb0250f2006fd517c3218959afc337024bfe775e4bc7bbf",
+      "references/themes/brutal.md": "4e087f62f815635cbf9c1a7f2a58db77c610ae97f31bef70acd777871859aa97",
+      "references/themes/carnival.jpg": "9a0a139afb7f1ca0ac65d55157432c5ed91e23371b7b6116e3e6937b675712a5",
+      "references/themes/carnival.md": "fc8e876e5a1c23bda103719b61a7440e203ff91ff050ebded53f732108c43b82",
+      "references/themes/cobalt.jpg": "695cf419c3cc734c8fa9e6d23e0692385990bcd55349bb689300431392d0e3cd",
+      "references/themes/cobalt.md": "d24a5609f0c42e6ff6a1976d5f7f0651ec40eed69db5d6c4680c1385a65f2007",
+      "references/themes/console.jpg": "665f07532303613d55c3832ac7141c2b007cb3a34bb245882bef3ab74e6e1cf1",
+      "references/themes/console.md": "d52eda46d5480ab0123f78ab83ea1187813f4b26ddb02d0f4e61e2b511ae6309",
+      "references/themes/coral.jpg": "dbb7596586c0563122935ab602e627cc621fe6939013619b6a1c552d5f25a03e",
+      "references/themes/coral.md": "f8444921b5e751b3b9be94d448aaee502e509729aa89411ff887087777bb1c28",
+      "references/themes/darkroom.jpg": "d8a7136d01223a7b6d2193d30c0c2e549e2967da65fb69fd33eee55df9f149c1",
+      "references/themes/darkroom.md": "946e2233f310dde0304f970070408a7ff6581e3b442faaa14da80f39e31e9499",
+      "references/themes/dose.jpg": "7bdf523555d21e8c89b04ab77af15a816a3c7bf84055c7c780b77d891cd4c735",
+      "references/themes/dose.md": "780a5e57a813b3008ac6a8c7287affc5516a68e51310d77df890286f6d6369f5",
+      "references/themes/dusk.jpg": "f38be2c20d3d2183dfdb127fc2a9df71e3f16e413b8fda56146567a05e5a9514",
+      "references/themes/dusk.md": "47cf0ede99ba90b88cec14eb2ec80d5fd9e003e9ed3878708275553e2c52d4bf",
+      "references/themes/editorial.jpg": "a5f3ecdbe561cfbe06374706beac154bc47a77b12ac964c742b412eec6a3e0df",
+      "references/themes/editorial.md": "cafd967f2ac736c9927a749de1b8f4216183e3fa3adce95e638d124b2de5876f",
+      "references/themes/formwork.jpg": "dc52b44d0dd300d54d0fad5f18b032e7b29f0288da546fbfa4dd73baa0d4e255",
+      "references/themes/formwork.md": "e2c0f88b2a83eec6ac076be536cd71cfd883bb21a234c268bba0ccd12e773416",
+      "references/themes/furrow.jpg": "2f6decb95504070eaf484c051da77a4ec0713d2b2cc55eabdc7d99ce740acc99",
+      "references/themes/furrow.md": "16f9ffc0fe9588754d25a96a32d6ca25e4b5a918623e90a1ee0dc5006953fc89",
+      "references/themes/garden.jpg": "a0d649ed96f7462dbef00047685151a3ca3e8a72e9672f240b21a82d798a9740",
+      "references/themes/garden.md": "2f2197da95ef795a10eeef1c60f9ae98e62ca110c34260035b9789c1f3486185",
+      "references/themes/grid.jpg": "511ed8d58f8abb1fe86d53166c3966c4046c1000ccc7075d6c312ba3efc67f70",
+      "references/themes/grid.md": "0f81c1efa45ec32ae3bd24b15eb96144edff8e018eec7a3d6a6a8bb25e42f520",
+      "references/themes/halftone.jpg": "a84cb1876366b5e1070ce1a70b22f263a7a963372587ff92076c0492c7f2d9db",
+      "references/themes/halftone.md": "a19da44930e5c475cf9c285f939d959ab590da17faea21426387332a5d8ca682",
+      "references/themes/hedgerow.jpg": "ac564eb0f3c8553cd5a077b8f5da38a1bb1d2c7a78e4e8ebb8aafe91ee448f95",
+      "references/themes/hedgerow.md": "23371c7894032ccc4f51236539d535d9c47b201b3007a40949db234c19b84ddd",
+      "references/themes/hum.jpg": "22c73e8bdb16fd96165cc4d003a82cf321e1d274f6c3c538015e0d3ae823802e",
+      "references/themes/hum.md": "180ef874894a544230f4e3a867a7120da3a79d5994d15737e806e0373e4cc5c7",
+      "references/themes/index.json": "df8299332a805b9c8504c10574258a98057fb9e63e87e85a7e8bbb76333fb403",
+      "references/themes/ink.jpg": "18802cca6d7428c50a0e9d3051f7aa321f0f4749e14dd941107b30266346c62e",
+      "references/themes/ink.md": "7dd419ccec59a33461c86d894856085edaeddd6139f8eb9eff22f22e45fbdf9f",
+      "references/themes/kiln.jpg": "2ef6da1860464f7d189d6e0e371b97b1e17b4ee107e1e68b7555aafc96685123",
+      "references/themes/kiln.md": "94909cf878a89b88ba96d3a69dfccb64ce32968a3a4544a920a9c927d5a56fd4",
+      "references/themes/loom.jpg": "a71f16f59ec0c9710d5f6cd4f3eec0fbe3536e31b194b1e25dbb924618765f64",
+      "references/themes/loom.md": "835789caae2ef444b1db967411856f79ddcf844c8a988f75a62f3f5d4b53d819",
+      "references/themes/lumen.jpg": "d7f66625e11d7d495c89748c6f43db49b5542040d1c091a109802a7098d1cc84",
+      "references/themes/lumen.md": "8a202bde1d9eb9b4615b0f0e2279adeb5c95a82dedd003fdba1613c70b715450",
+      "references/themes/manifesto.jpg": "c900e70ac48d01d133acdcbda0310d9c0fd53a0474d7a1b1344291a70b3c89bd",
+      "references/themes/manifesto.md": "326c63f732128ed5cda8ff3187793ffe9bcb56936387367cc932b5a3e216b862",
+      "references/themes/midnight.jpg": "6f49568b885ba74035faa5a2608c51a079cd7a2eebe7e1967fa0225958b0c82e",
+      "references/themes/midnight.md": "cb29035685b63a56762c291dc4246c6a66c6ec6d8bc4559d6823ee2d2a80e40d",
+      "references/themes/newsprint.jpg": "fdac566be09a8ea6891f79ccb70f1f2c47abe12a3fb476c3874031eece6e0fe6",
+      "references/themes/newsprint.md": "2fd477d10f9dde600993486a7dab5ff5f643c8821833cb3837f176005eafb5e0",
+      "references/themes/overprint.jpg": "415342811cfecc22d267d93afb07c12dfa12d8823a2e2c5852c9a587d9f462de",
+      "references/themes/overprint.md": "79010c27e619fad842da18559658c83cec86172266b00bb5933871b3f7bf852b",
+      "references/themes/pasteup.jpg": "664423a43e4906e63ab9610b8c327af1baddb611a14109b453a7ed04505ba0c2",
+      "references/themes/pasteup.md": "7e8d5013bda81e945f27b401f967f08e41bbc7d10ddc14d1ef7dd91c25f95c3d",
+      "references/themes/piste.jpg": "39c73cb56040dc5ab13b6bb7927d0dfdacfc7802ef1d22d9c1c13f39faf1500b",
+      "references/themes/piste.md": "79c1b4b7297467d9a0d057ad790d475f4b88a41af1867172dfd77b951cda803a",
+      "references/themes/refract.jpg": "43b0c7245536dc7f83608b3881221a90e68f78a6c7223006b75e47cc86b1a719",
+      "references/themes/refract.md": "74970c11c5759685610608fc569e18eb409f12ac479c3409c9156a8a352c5fdc",
+      "references/themes/ribbon.jpg": "a5848452f358eb7e8f7fae3b1592fe04b9f1fb09c92551c372def878529512d0",
+      "references/themes/ribbon.md": "0bcc8708d3ceec0cb246fa134a4fcf8e019fa8012af1f87646737cc1c8b324a1",
+      "references/themes/rim.jpg": "bbc6f916316da6f6d03b01dfc798efd0c8f8b94d80155049f0a1a497a3560811",
+      "references/themes/rim.md": "ac134e8ccbda501b660f4cd83ace56059f2b254b187f574a612460c7c796e49f",
+      "references/themes/riso.jpg": "b02f0c68760cab70cf971cacc2669fe32472f1f3eb2998f8c7706c4fafb678ca",
+      "references/themes/riso.md": "333577e736f793c94161994dd8087c583ab53dd5af50a5dc63c3bfc5f4bf28ad",
+      "references/themes/solstice.jpg": "5d6bcf025a79c4b117ccc2ede5cc69f5334bfc65ed8107b1068a9689cfff7abf",
+      "references/themes/solstice.md": "6813e8556faa9e34637ce52a2cefadbf74795e7956503f14cf1c672c3f92c5d1",
+      "references/themes/specimen.jpg": "9735716ddda7bba0f62d1d35743256ad1b718038fbd6924e341bceb3dfa62150",
+      "references/themes/specimen.md": "f9ed583e2adfe885eced94374fed3f697ff932705eee029a9c226d4db39667ed",
+      "references/themes/spore.jpg": "b2493347715fb49d6d30040ae3ea85885571709bd588f2222722a1af317a704a",
+      "references/themes/spore.md": "2b4f30287f6779404104a98bddd2f2876f000abad2533228c9aa105b3c30ca7d",
+      "references/themes/sport.jpg": "51a51694055ef122de7e6be01f5d881fec696d86df5192557aefd90d12bb1b84",
+      "references/themes/sport.md": "5714651df7c46925357d33876e498ac4ecaa3c8b3d50bee5ead3bf7ce54d863a",
+      "references/themes/squeeze.jpg": "570529d5d842ca14a60d9689d3c4997eac31e463c5a9df3d386d39f36091224b",
+      "references/themes/squeeze.md": "d007f2f09a6d8da5cf53a9fe98bc9cb3ead7f013d71569b605e65e7f295b2cb5",
+      "references/themes/sticker.jpg": "ccbf946b230eae35f8ba35b7ceb362bd082b0c6240e1ff3695a07f9e948d6320",
+      "references/themes/sticker.md": "5c266f131f506d7ba2e51e12015141e8d1ac394523ce537504a6b21336f0f953",
+      "references/themes/studio.jpg": "d4b8670539d50ebc17c64ad5f13fbd01dbf6bf47cc3421baf688a496112d6daf",
+      "references/themes/studio.md": "7e0352a5de3485bbc61043c412258490aa7750eab03a5534a422a717f44db194",
+      "references/themes/terminal.jpg": "0843a7120876a7e4f89acbd122fe7f6d4dab72caad99746c5a574eb8f5a8552e",
+      "references/themes/terminal.md": "cb5104b31d31e2ece13cc736a2ee5819d9b80a3272ff5a905e0f772c2865f19e",
+      "references/themes/terrazzo.jpg": "8f22ce7fac3fed6479bac56a0061477491c9055398b5bc7d7d856d66188f357d",
+      "references/themes/terrazzo.md": "9f2a03aa0670fe7caef3789e077eb917483034a38c756b45977ea9f27ee1dc02",
+      "references/themes/ultraviolet.jpg": "66cb4ad24a61fb16f5cf0e97f4d81be67993e3d237d4af0b67e71e4f0e6961db",
+      "references/themes/ultraviolet.md": "b706384370d51ad849faaa87f80c2beeff9d14ca2f253385d20e28ac09bc9569",
+      "references/themes/vantage.jpg": "d64768e186ad62d32f1546c5c97ce55f4e97d1879686a0bbfdf394de353916a4",
+      "references/themes/vantage.md": "08405ead89e69270c2fa5946c6d3f7905168d10eb06a34502c5c129d262f96db",
+      "references/themes/vellum.jpg": "4b4116033ad5ea3a65e0ec720f43e0e9cd1c7494e4ae95c09610782240b9a48d",
+      "references/themes/vellum.md": "4914d9e6ca704d55b57fe6630ca2edc1ed49dea0fdd0912c97d437939fd3e893",
+      "references/themes/wayfind.jpg": "3fc6e32cd77b7455a10237ba7424048bd2fb94bdc955bdd5395da173d9b3b574",
+      "references/themes/wayfind.md": "7849521b843f82a3956727e0d06a595d6ecec5f501f4c31f577bf4bd1bae9e2c",
+      "references/themes/werkstatt.jpg": "5cd183720988973306ff568fa7f21a7c7cb345621dfa1d288a33d22f785aac20",
+      "references/themes/werkstatt.md": "b3a31e2acb8a15ca46bbb194f23b9555ef19d9c70ceb1cf67d9fde3b55b7e08a",
+      "scripts/capture.mjs": "0364ca6591a722d14b935f201956c300d688b8f9f73879b00df92242dc26610b",
+      "scripts/capture.test.mjs": "f2e5e44e78ef3fb71a10c2a54706cbd7adafe904f907f6f7b845254d6a924ca0",
+      "scripts/fixtures/exemplars/atmospheric.html": "10a6bc8f44a8ad3e3874dddaf2444888d95efb4b3e72c6d403cd258259202f8d",
+      "scripts/fixtures/exemplars/editorial.html": "51c9177037da9ec810d81ce809df358c48b33c19c88dbda5192c2d1508ee5c50",
+      "scripts/fixtures/exemplars/modern-minimal.html": "48ac41ca0235a29b613a736e989864e845497d348fc2183156e0790785adac6a",
+      "scripts/fixtures/exemplars/playful.html": "810cddd441d619cfceb6815177c60412d7f91a1e30971141830f77f29a1c6615",
+      "scripts/fixtures/eyebrow-fail/index.html": "777a97f5c636bdd32623ab92f53b003a48e21b0ccda33166a0ddcedad41074b8",
+      "scripts/fixtures/eyebrow-pass/index.html": "e79cc0979f3d47295812d1f373f4ea8e95c94f2a18624ae2c064e3fdbc4476f8",
+      "scripts/fixtures/imagegen/imagegen.test.mjs": "c751918e7a2e8d125afbb243afe2bf7a2adb4854f86d249f8f4ba866813fc1cb",
+      "scripts/fixtures/kept/after.html": "3943056c96c322c2bd55fbd19170de48f01815981d0430a094538737dae1a204",
+      "scripts/fixtures/kept/before.html": "6e9ad44ebca1d553b0f6a0096f613e3bd9800dbb222b42c4996a247dee08b72f",
+      "scripts/fixtures/slopped.html": "f324387e624f20e10bea32fd4c29d53865c3b4c261e723dc7965ef48ea39466e",
+      "scripts/fixtures/tailwind-fail/Feature.vue": "a0b1f3810f0b3621459d52921795a6c99f0dba53a9b0445cbf53e8529b801cf2",
+      "scripts/fixtures/tailwind-fail/Hero.tsx": "4b0a2d0996d44173178d3f3ad4313836a3464993658798a491e92e4adbe9a576",
+      "scripts/fixtures/tailwind-fail/index.html": "668e6026f6517b456d8b10d07f21e33f32476cbedef86e90bdf6bcc3785c120c",
+      "scripts/fixtures/tailwind-fail/style.css": "520dac1bf1b9ac4c3c4e05506a91a804849413172ec500f9e21a01c94542c5fc",
+      "scripts/fixtures/tailwind-pass/Hero.tsx": "c81aed17aaba4936fc51fcbc07b642481c7dad6cbbd87ac8dd56384290b6edf3",
+      "scripts/fixtures/tailwind-pass/index.html": "7d7fb9c531b872458c049fc9bbed93edf8bf506f5f2fbff8d4a66ffc1f7e6cc2",
+      "scripts/fixtures/tailwind-pass/style.css": "b3d42d5cd53476942b34253a2dcad284548302ce551bef56fb1af6f9d4c8ebbb",
+      "scripts/fixtures/waiver/index.html": "9ac592d4ea4fef4f33551b678ed9ce03570d8c3c8afaa23717446d41dbc106bc",
+      "scripts/imagegen.mjs": "6a92a1cbbb19b47a4b2cfab6938901ef1a2cef6f62a486596a5e13f353c11128",
+      "scripts/install-hook.mjs": "f0ce8b6e834652bcc560438952701ef467f4b29ee5d577e917632cb7d92ddc76",
+      "scripts/install.mjs": "f4d6959d35f5e01efb94f2f88b43f10e8d296e9bd2ff06e5c002c7f87aeeb488",
+      "scripts/lint-hook.mjs": "04fd40ab9dfaffb049da6b8b69811e306a5dee8c9acfc4d6817987d8a4671738",
+      "scripts/photos.json": "1ee6836583e8048400876351c0605bc3f08515fecfe68aca3712b9e75498bc65",
+      "scripts/picture.mjs": "21db01db66d393d58d2dd799e7614a6033d1a56891d9d9d8cae0c42ed42592c1",
+      "scripts/refcheck.mjs": "1cc43275139c4d2856ed43b04269b3f94252c298b5deb103aa862ed0d98e6017",
+      "scripts/reroll-exhaustion.test.mjs": "21072d8044e13e6eec47ceb711db05e4df34e847db3aab3e749864cbced48413",
+      "scripts/sloplint-render.mjs": "228f14808cbf872ab6dcc5f4f9e8d58a5a9060028f1530bec80e24dbd12737f3",
+      "scripts/sloplint-render.test.mjs": "5acd02402b8ef867fee730191f96fec9018d9baeafa0afc2f54cf7519ea7e843",
+      "scripts/sloplint.mjs": "23fb94903ae0e3b709019380443163bdc50390a246911e3423b83695e4bc8037",
+      "scripts/theme.mjs": "7c5cd6ea080e47b663967f2cce5c806e38acbc33eb77b6dce7585a9f2ea1a1a6",
+      "scripts/theme.test.mjs": "0a164c3f671b2cf2df40184e4b3515d7d7cef45447f71d0c8a5eac762b3ab4ac"
+    }
   }
 }

@@ -77,11 +77,14 @@ SKILLS = {
 
 # Pinned third-party skills: Korean name, what it does. Source and commit come from the lock.
 EXPERTS = {
-    "정렬, 글자, 색": {
+    "디자인": {
         "better-layout": ("배치와 정렬", "시작선을 몇 개로 모으고, 묶음 간격과 읽는 순서를 바로잡습니다."),
         "better-typography": ("글자 다듬기", "크기 단계, 줄 간격, 자간, 줄바꿈을 한 체계로 맞춥니다."),
         "better-colors": ("색 구성", "팔레트와 색 이름을 역할대로 정리하고 대비를 잽니다."),
         "gridlines": ("정렬 실측", "화면에 안내선을 긋고 몇 px 어긋났는지 재서 맞춥니다."),
+        "impeccable": ("완성도 점검", "공개 전에 화면을 비평하고 다듬습니다. 디자인 규칙도 문서로 뽑습니다."),
+        "unslop": ("AI 티 걷기", "AI가 만든 티가 나는 화면을 그 제품만의 화면으로 고칩니다."),
+        "hallmark": ("새 페이지", "새 페이지를 처음부터 디자인합니다. 이름을 불러야 실행됩니다."),
     },
     "3D": {
         "threejs-fundamentals": ("3D 장면", "Three.js로 장면, 카메라, 조명 틀을 세우고 정리합니다."),
@@ -90,12 +93,11 @@ EXPERTS = {
         "threejs-performance": ("3D 속도", "휴대폰에서도 버벅이지 않게 그리는 양과 메모리를 줄입니다."),
     },
     "움직임": {
-        "animate": ("등장 움직임", "요소 하나를 움직일지부터 정하고 도구, 곡선, 시간, 끝나는 방식까지 구현합니다."),
+        "emil-design-eng": ("등장과 누름", "요소 하나를 움직일지부터 정하고 곡선과 시간, 누르는 느낌까지 다듬습니다."),
         "choreograph": ("움직임 순서", "여러 요소가 함께 움직일 때 무엇이 먼저 가고 무엇이 멈춰 있을지 정합니다."),
-        "emil-design-eng": ("누름과 호버", "버튼 반응, 팝오버 위치, 전환 속도 같은 작은 감각을 다듬습니다."),
         "gestures": ("끌기와 밀기", "손가락을 그대로 따라오고 중간에 다시 잡을 수 있는 조작을 만듭니다."),
         "mobile-native": ("휴대폰 감각", "입력창 확대, 잘리는 하단, 눌림 자국처럼 웹 티가 나는 곳을 고칩니다."),
-        "review-animations": ("움직임 검토", "움직임 코드를 읽고 고칠 곳을 짚습니다. 이름을 불러야 실행됩니다."),
+        "improve-animations": ("움직임 고치기", "이미 있는 움직임에서 끊기거나 과한 곳을 찾아 고칩니다."),
         "gsap-core": ("GSAP 기초", "GSAP으로 움직이는 기본 문법과 움직임 줄이기 설정을 다룹니다."),
         "gsap-timeline": ("GSAP 순서", "여러 동작을 한 시간표에 올려 순서와 겹침을 맞춥니다."),
         "gsap-scrolltrigger": ("GSAP 스크롤", "스크롤에 맞춰 고정되고 바뀌는 장면을 만듭니다."),
@@ -123,14 +125,26 @@ EXPERTS = {
         "prioritization-frameworks": ("우선순위", "RICE, Kano, MoSCoW 가운데 맞는 방법으로 순서를 정합니다."),
         "grilling": ("집요한 질문", "계획에 정해지지 않은 것이 없어질 때까지 되묻습니다."),
     },
+    "게임": {
+        "game-feel": ("타격감", "화면 흔들림, 멈칫, 반동으로 때리는 맛을 냅니다."),
+        "game-ui-ux": ("게임 화면", "체력바와 메뉴를 읽기 쉽고 패드로도 쓰기 좋게 짭니다."),
+        "audio-design": ("게임 소리", "효과음이 되풀이되지 않게 하고, 음악을 상황에 맞춰 바꿉니다."),
+        "puzzle": ("퍼즐 규칙", "늘 풀리는 판, 연쇄, 되돌리기를 규칙대로 만듭니다."),
+    },
 }
 # Sample requests for experts without a measured one.
 SAMPLES = {
     "threejs-fundamentals": "Three.js로 제품을 돌려 보는 3D 장면을 처음부터 만들어줘",
     "threejs-shaders": "3D 로고를 물결치는 유리 재질로 바꿔줘",
     "choreograph": "첫 화면에서 제목, 사진, 버튼이 한 흐름으로 들어오게 해줘",
-    "emil-design-eng": "버튼 누르는 느낌이랑 팝오버 열리는 게 어색해. 다듬어줘",
-    "review-animations": "/review-animations",
+    "emil-design-eng": "이 버튼에 어울리는 등장 애니메이션 하나 넣어줘",
+    "improve-animations": "모달이 열리다 닫으면 뚝 끊겨. 지금 있는 애니메이션들 점검해서 고쳐줘",
+    "impeccable": "이 화면 공개하기 전에 완성도 점검하고 다듬어줘",
+    "hallmark": "/hallmark",
+    "game-feel": "우리 게임 타격감이 밋밋해. 때릴 때 손맛 나게 해줘",
+    "game-ui-ux": "게임 체력바랑 일시정지 메뉴를 다시 짜줘",
+    "audio-design": "게임 발소리가 똑같이 반복돼서 거슬려. 전투 때 음악도 바뀌게 해줘",
+    "puzzle": "매치3 퍼즐에서 못 푸는 판이 가끔 나와. 항상 풀리게 만들어줘",
     "gsap-core": "GSAP으로 카드가 차례로 떠오르게 해줘",
     "gsap-timeline": "GSAP으로 인트로 다섯 동작을 한 순서로 묶어줘",
     "gsap-plugins": "제목 글자가 하나씩 쪼개져 나타나게 GSAP으로 해줘",
@@ -140,11 +154,12 @@ SAMPLES = {
     "codebase-design": "주문 모듈이 너무 얽혀 있어. 경계를 다시 나눠줘",
     "test-scenarios": "예약 취소 기능의 QA 테스트 시나리오를 써줘",
 }
-# Repository stars in thousands, 2026-12-22 and 23.
+# Repository stars in thousands, 2026-12-29.
 STARS = {
-    "mattpocock/skills": 355, "anthropics/skills": 211, "addyosmani/agent-skills": 126, "emilkowalski/skills": 67,
-    "vercel-labs/agent-skills": 36, "phuryn/pm-skills": 29, "greensock/gsap-skills": 20, "CloudAI-X/threejs-skills": 5.5,
-    "jakubkrehel/skills": 14.5, "pritamux/gridlines": 0.292,
+    "mattpocock/skills": 359, "anthropics/skills": 213, "addyosmani/agent-skills": 127, "emilkowalski/skills": 69,
+    "vercel-labs/agent-skills": 36, "phuryn/pm-skills": 29, "greensock/gsap-skills": 20, "CloudAI-X/threejs-skills": 5.8,
+    "jakubkrehel/skills": 14.7, "pritamux/gridlines": 0.293, "pbakaus/impeccable": 132, "heydamir/unslop": 34,
+    "Nutlope/hallmark": 73, "gamedev-skills/awesome-gamedev-agent-skills": 19,
 }
 
 # Bins of the sorting machine. Agents win over skills; "none" means the main conversation.
@@ -201,7 +216,8 @@ def main():
         raise SystemExit(f"expert list differs from the lock: {sorted(named ^ set(lock))}")
     tried = json.loads((ROOT / "docs" / "evaluations" / "results-specialists.json").read_text(encoding="utf-8"))
     asked = {row["answer"]["primary_skill"]: row["prompt"] for row in tried["routing"] if all(row["checks"].values())}
-    asked.setdefault("web-design-guidelines", measured["web-design-guidelines"])
+    for name in ("web-design-guidelines", "unslop"):
+        asked.setdefault(name, measured[name])
     experts = [{"group": group, "items": [
         {"name": name, "short": short, "does": does, "ask": asked.get(name) or SAMPLES[name], "repo": lock[name]["repo"],
          "url": f'https://github.com/{lock[name]["repo"]}/tree/{lock[name]["ref"]}/{lock[name]["path"]}',

@@ -316,7 +316,7 @@ globalThis.KIT_DATA = {
  },
  "experts": [
   {
-   "group": "정렬, 글자, 색",
+   "group": "디자인",
    "items": [
     {
      "name": "better-layout",
@@ -324,8 +324,8 @@ globalThis.KIT_DATA = {
      "does": "시작선을 몇 개로 모으고, 묶음 간격과 읽는 순서를 바로잡습니다.",
      "ask": "카드랑 제목 시작선이 들쭉날쭉하고 간격이 제각각이야. 배치를 정리해줘",
      "repo": "jakubkrehel/skills",
-     "url": "https://github.com/jakubkrehel/skills/tree/2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a/skills/better-layout",
-     "stars": 14.5
+     "url": "https://github.com/jakubkrehel/skills/tree/0c1a63218beb7600046ab5e8b5bd6b6518468a36/skills/better-layout",
+     "stars": 14.7
     },
     {
      "name": "better-typography",
@@ -333,8 +333,8 @@ globalThis.KIT_DATA = {
      "does": "크기 단계, 줄 간격, 자간, 줄바꿈을 한 체계로 맞춥니다.",
      "ask": "제목이랑 본문 글자 크기, 자간, 줄바꿈이 어색해. 다듬어줘",
      "repo": "jakubkrehel/skills",
-     "url": "https://github.com/jakubkrehel/skills/tree/2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a/skills/better-typography",
-     "stars": 14.5
+     "url": "https://github.com/jakubkrehel/skills/tree/0c1a63218beb7600046ab5e8b5bd6b6518468a36/skills/better-typography",
+     "stars": 14.7
     },
     {
      "name": "better-colors",
@@ -343,7 +343,7 @@ globalThis.KIT_DATA = {
      "ask": "브랜드 파랑 하나로 라이트·다크 팔레트를 만들고 대비도 맞춰줘",
      "repo": "jakubkrehel/skills",
      "url": "https://github.com/jakubkrehel/skills/tree/2c72762dbc0c87b787ee4ec3e8c9de2579e57c5a/skills/better-colors",
-     "stars": 14.5
+     "stars": 14.7
     },
     {
      "name": "gridlines",
@@ -352,7 +352,34 @@ globalThis.KIT_DATA = {
      "ask": "렌더된 화면에 안내선 그어서 몇 px씩 어긋났는지 재고 맞춰줘",
      "repo": "pritamux/gridlines",
      "url": "https://github.com/pritamux/gridlines/tree/ae393199f0adcc1e09fec3f916444b03bf721d15/skills/gridlines",
-     "stars": 0.292
+     "stars": 0.293
+    },
+    {
+     "name": "impeccable",
+     "short": "완성도 점검",
+     "does": "공개 전에 화면을 비평하고 다듬습니다. 디자인 규칙도 문서로 뽑습니다.",
+     "ask": "이 화면 공개하기 전에 완성도 점검하고 다듬어줘",
+     "repo": "pbakaus/impeccable",
+     "url": "https://github.com/pbakaus/impeccable/tree/0e1a11e3f501388468b5d9949534f95a45dbb554/.claude/skills/impeccable",
+     "stars": 132
+    },
+    {
+     "name": "unslop",
+     "short": "AI 티 걷기",
+     "does": "AI가 만든 티가 나는 화면을 그 제품만의 화면으로 고칩니다.",
+     "ask": "이 페이지 AI가 만든 티가 나는데 실제로 고쳐줘",
+     "repo": "heydamir/unslop",
+     "url": "https://github.com/heydamir/unslop/tree/86c7e48a902b3ebab404a79489efdf16ae068773/skills/unslop",
+     "stars": 34
+    },
+    {
+     "name": "hallmark",
+     "short": "새 페이지",
+     "does": "새 페이지를 처음부터 디자인합니다. 이름을 불러야 실행됩니다.",
+     "ask": "/hallmark",
+     "repo": "Nutlope/hallmark",
+     "url": "https://github.com/Nutlope/hallmark/tree/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/skills/hallmark",
+     "stars": 73
     }
    ]
   },
@@ -365,8 +392,8 @@ globalThis.KIT_DATA = {
      "does": "Three.js로 장면, 카메라, 조명 틀을 세우고 정리합니다.",
      "ask": "Three.js로 제품을 돌려 보는 3D 장면을 처음부터 만들어줘",
      "repo": "CloudAI-X/threejs-skills",
-     "url": "https://github.com/CloudAI-X/threejs-skills/tree/208aaaf983468db1eb9d110ad3cb53afbd0039eb/skills/threejs-fundamentals",
-     "stars": 5.5
+     "url": "https://github.com/CloudAI-X/threejs-skills/tree/9dd1234d3a3bbc23be6d0d46bce63c2962b940c6/skills/threejs-fundamentals",
+     "stars": 5.8
     },
     {
      "name": "threejs-shaders",
@@ -374,8 +401,8 @@ globalThis.KIT_DATA = {
      "does": "유리, 물결처럼 직접 짠 재질과 효과를 만듭니다.",
      "ask": "3D 로고를 물결치는 유리 재질로 바꿔줘",
      "repo": "CloudAI-X/threejs-skills",
-     "url": "https://github.com/CloudAI-X/threejs-skills/tree/208aaaf983468db1eb9d110ad3cb53afbd0039eb/skills/threejs-shaders",
-     "stars": 5.5
+     "url": "https://github.com/CloudAI-X/threejs-skills/tree/9dd1234d3a3bbc23be6d0d46bce63c2962b940c6/skills/threejs-shaders",
+     "stars": 5.8
     },
     {
      "name": "threejs-interaction",
@@ -383,8 +410,8 @@ globalThis.KIT_DATA = {
      "does": "3D 물체를 누르고, 집고, 돌리게 합니다.",
      "ask": "Three.js 구슬을 마우스로 집어서 끌 수 있게 해줘",
      "repo": "CloudAI-X/threejs-skills",
-     "url": "https://github.com/CloudAI-X/threejs-skills/tree/208aaaf983468db1eb9d110ad3cb53afbd0039eb/skills/threejs-interaction",
-     "stars": 5.5
+     "url": "https://github.com/CloudAI-X/threejs-skills/tree/9dd1234d3a3bbc23be6d0d46bce63c2962b940c6/skills/threejs-interaction",
+     "stars": 5.8
     },
     {
      "name": "threejs-performance",
@@ -392,8 +419,8 @@ globalThis.KIT_DATA = {
      "does": "휴대폰에서도 버벅이지 않게 그리는 양과 메모리를 줄입니다.",
      "ask": "Three.js로 만든 3D 장면이 휴대폰에서 버벅여, 가볍게 해줘",
      "repo": "CloudAI-X/threejs-skills",
-     "url": "https://github.com/CloudAI-X/threejs-skills/tree/208aaaf983468db1eb9d110ad3cb53afbd0039eb/skills/threejs-performance",
-     "stars": 5.5
+     "url": "https://github.com/CloudAI-X/threejs-skills/tree/9dd1234d3a3bbc23be6d0d46bce63c2962b940c6/skills/threejs-performance",
+     "stars": 5.8
     }
    ]
   },
@@ -401,13 +428,13 @@ globalThis.KIT_DATA = {
    "group": "움직임",
    "items": [
     {
-     "name": "animate",
-     "short": "등장 움직임",
-     "does": "요소 하나를 움직일지부터 정하고 도구, 곡선, 시간, 끝나는 방식까지 구현합니다.",
+     "name": "emil-design-eng",
+     "short": "등장과 누름",
+     "does": "요소 하나를 움직일지부터 정하고 곡선과 시간, 누르는 느낌까지 다듬습니다.",
      "ask": "이 버튼에 어울리는 등장 애니메이션 하나 넣어줘",
      "repo": "emilkowalski/skills",
-     "url": "https://github.com/emilkowalski/skills/tree/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/animate",
-     "stars": 67
+     "url": "https://github.com/emilkowalski/skills/tree/3ee2f065beba5b627beba0217d79d17b9c2a8423/skills/emil-design-eng",
+     "stars": 69
     },
     {
      "name": "choreograph",
@@ -415,17 +442,8 @@ globalThis.KIT_DATA = {
      "does": "여러 요소가 함께 움직일 때 무엇이 먼저 가고 무엇이 멈춰 있을지 정합니다.",
      "ask": "첫 화면에서 제목, 사진, 버튼이 한 흐름으로 들어오게 해줘",
      "repo": "emilkowalski/skills",
-     "url": "https://github.com/emilkowalski/skills/tree/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/choreograph",
-     "stars": 67
-    },
-    {
-     "name": "emil-design-eng",
-     "short": "누름과 호버",
-     "does": "버튼 반응, 팝오버 위치, 전환 속도 같은 작은 감각을 다듬습니다.",
-     "ask": "버튼 누르는 느낌이랑 팝오버 열리는 게 어색해. 다듬어줘",
-     "repo": "emilkowalski/skills",
-     "url": "https://github.com/emilkowalski/skills/tree/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/emil-design-eng",
-     "stars": 67
+     "url": "https://github.com/emilkowalski/skills/tree/3ee2f065beba5b627beba0217d79d17b9c2a8423/skills/choreograph",
+     "stars": 69
     },
     {
      "name": "gestures",
@@ -433,8 +451,8 @@ globalThis.KIT_DATA = {
      "does": "손가락을 그대로 따라오고 중간에 다시 잡을 수 있는 조작을 만듭니다.",
      "ask": "토스트를 옆으로 밀어서 닫게 해줘, 손가락을 따라와야 해",
      "repo": "emilkowalski/skills",
-     "url": "https://github.com/emilkowalski/skills/tree/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/gestures",
-     "stars": 67
+     "url": "https://github.com/emilkowalski/skills/tree/3ee2f065beba5b627beba0217d79d17b9c2a8423/skills/gestures",
+     "stars": 69
     },
     {
      "name": "mobile-native",
@@ -442,17 +460,17 @@ globalThis.KIT_DATA = {
      "does": "입력창 확대, 잘리는 하단, 눌림 자국처럼 웹 티가 나는 곳을 고칩니다.",
      "ask": "웹앱이 아이폰에서 앱처럼 안 느껴져. 입력창 누르면 확대되고 하단이 잘려",
      "repo": "emilkowalski/skills",
-     "url": "https://github.com/emilkowalski/skills/tree/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/mobile-native",
-     "stars": 67
+     "url": "https://github.com/emilkowalski/skills/tree/3ee2f065beba5b627beba0217d79d17b9c2a8423/skills/mobile-native",
+     "stars": 69
     },
     {
-     "name": "review-animations",
-     "short": "움직임 검토",
-     "does": "움직임 코드를 읽고 고칠 곳을 짚습니다. 이름을 불러야 실행됩니다.",
-     "ask": "/review-animations",
+     "name": "improve-animations",
+     "short": "움직임 고치기",
+     "does": "이미 있는 움직임에서 끊기거나 과한 곳을 찾아 고칩니다.",
+     "ask": "모달이 열리다 닫으면 뚝 끊겨. 지금 있는 애니메이션들 점검해서 고쳐줘",
      "repo": "emilkowalski/skills",
-     "url": "https://github.com/emilkowalski/skills/tree/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/review-animations",
-     "stars": 67
+     "url": "https://github.com/emilkowalski/skills/tree/3ee2f065beba5b627beba0217d79d17b9c2a8423/skills/improve-animations",
+     "stars": 69
     },
     {
      "name": "gsap-core",
@@ -547,7 +565,7 @@ globalThis.KIT_DATA = {
      "ask": "로그인부터 결제까지 브라우저로 눌러 보고 화면을 남겨줘",
      "repo": "anthropics/skills",
      "url": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing",
-     "stars": 211
+     "stars": 213
     }
    ]
   },
@@ -561,7 +579,7 @@ globalThis.KIT_DATA = {
      "ask": "주문 모듈이 너무 얽혀 있어. 경계를 다시 나눠줘",
      "repo": "mattpocock/skills",
      "url": "https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/codebase-design",
-     "stars": 355
+     "stars": 359
     },
     {
      "name": "tdd",
@@ -570,7 +588,7 @@ globalThis.KIT_DATA = {
      "ask": "장바구니 할인 계산을 테스트부터 작성하는 방식으로 구현해줘",
      "repo": "mattpocock/skills",
      "url": "https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/engineering/tdd",
-     "stars": 355
+     "stars": 359
     },
     {
      "name": "performance-optimization",
@@ -578,8 +596,8 @@ globalThis.KIT_DATA = {
      "does": "먼저 재고, 가장 느린 곳부터 줄이고, 다시 잽니다.",
      "ask": "첫 화면 LCP가 4초야. 2.5초 밑으로 줄여줘",
      "repo": "addyosmani/agent-skills",
-     "url": "https://github.com/addyosmani/agent-skills/tree/6d9652ef3c1d10676d2bd61284e66c86cd3c6b41/skills/performance-optimization",
-     "stars": 126
+     "url": "https://github.com/addyosmani/agent-skills/tree/702dac3bb2282d8c88c003acb15070e21331cd08/skills/performance-optimization",
+     "stars": 127
     },
     {
      "name": "observability-and-instrumentation",
@@ -588,7 +606,7 @@ globalThis.KIT_DATA = {
      "ask": "서버에서 뭐가 느린지 보이게 로그랑 지표, 알림을 붙여줘",
      "repo": "addyosmani/agent-skills",
      "url": "https://github.com/addyosmani/agent-skills/tree/6d9652ef3c1d10676d2bd61284e66c86cd3c6b41/skills/observability-and-instrumentation",
-     "stars": 126
+     "stars": 127
     },
     {
      "name": "ci-cd-and-automation",
@@ -597,7 +615,7 @@ globalThis.KIT_DATA = {
      "ask": "GitHub Actions로 테스트 통과해야만 배포되게 파이프라인 만들어줘",
      "repo": "addyosmani/agent-skills",
      "url": "https://github.com/addyosmani/agent-skills/tree/6d9652ef3c1d10676d2bd61284e66c86cd3c6b41/skills/ci-cd-and-automation",
-     "stars": 126
+     "stars": 127
     },
     {
      "name": "shipping-and-launch",
@@ -606,7 +624,7 @@ globalThis.KIT_DATA = {
      "ask": "내일 운영 배포야. 배포 전 점검표랑 되돌리기 계획 만들어줘",
      "repo": "addyosmani/agent-skills",
      "url": "https://github.com/addyosmani/agent-skills/tree/6d9652ef3c1d10676d2bd61284e66c86cd3c6b41/skills/shipping-and-launch",
-     "stars": 126
+     "stars": 127
     }
    ]
   },
@@ -647,7 +665,48 @@ globalThis.KIT_DATA = {
      "ask": "내 출시 계획 허점이 없어질 때까지 집요하게 질문해줘",
      "repo": "mattpocock/skills",
      "url": "https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb/skills/productivity/grilling",
-     "stars": 355
+     "stars": 359
+    }
+   ]
+  },
+  {
+   "group": "게임",
+   "items": [
+    {
+     "name": "game-feel",
+     "short": "타격감",
+     "does": "화면 흔들림, 멈칫, 반동으로 때리는 맛을 냅니다.",
+     "ask": "우리 게임 타격감이 밋밋해. 때릴 때 손맛 나게 해줘",
+     "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+     "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1/skills/disciplines/game-feel",
+     "stars": 19
+    },
+    {
+     "name": "game-ui-ux",
+     "short": "게임 화면",
+     "does": "체력바와 메뉴를 읽기 쉽고 패드로도 쓰기 좋게 짭니다.",
+     "ask": "게임 체력바랑 일시정지 메뉴를 다시 짜줘",
+     "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+     "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1/skills/disciplines/game-ui-ux",
+     "stars": 19
+    },
+    {
+     "name": "audio-design",
+     "short": "게임 소리",
+     "does": "효과음이 되풀이되지 않게 하고, 음악을 상황에 맞춰 바꿉니다.",
+     "ask": "게임 발소리가 똑같이 반복돼서 거슬려. 전투 때 음악도 바뀌게 해줘",
+     "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+     "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1/skills/disciplines/audio-design",
+     "stars": 19
+    },
+    {
+     "name": "puzzle",
+     "short": "퍼즐 규칙",
+     "does": "늘 풀리는 판, 연쇄, 되돌리기를 규칙대로 만듭니다.",
+     "ask": "매치3 퍼즐에서 못 푸는 판이 가끔 나와. 항상 풀리게 만들어줘",
+     "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+     "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/07bce98d05ba2a91b191a1e5fc543d9ea53dc6d1/skills/genres/puzzle",
+     "stars": 19
     }
    ]
   }

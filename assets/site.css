@@ -250,6 +250,7 @@ h2 { font-size: var(--t2); }
 .patch { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto 1fr auto; column-gap: 16px; padding: clamp(32px, 4vw, 60px) var(--edge) clamp(28px, 3.2vw, 48px); background: var(--c); overflow: hidden; }
 .patch h3 { position: relative; z-index: 1; grid-column: 1 / -1; font-size: var(--t2b); font-family: var(--title); font-weight: 800; letter-spacing: 0; line-height: 1.07; }
 .patch img { grid-column: 1 / -1; grid-row: 2; justify-self: end; align-self: start; width: 66%; height: auto; margin: 0 calc(var(--edge) * -1) 0 0; mask: linear-gradient(transparent, #000 12%, #000 76%, transparent 99%), linear-gradient(90deg, transparent, #000 9%); mask-composite: intersect; }
+.patch-layout img { mask-image: linear-gradient(transparent 10%, #000 21%, #000 76%, transparent 99%), linear-gradient(90deg, transparent, #000 9%); }
 .told { position: relative; z-index: 1; grid-column: 1 / -1; grid-row: 2; width: 38%; min-height: 236px; margin-top: 18px; }
 .told q { display: block; quotes: none; font-size: clamp(19px, 1.5vw, 24px); font-weight: 700; line-height: 1.4; letter-spacing: -.02em; text-wrap: pretty; }
 .notes .told p { margin-top: 10px; font-size: 16px; font-weight: 500; line-height: 1.55; color: var(--ink); text-wrap: pretty; }
@@ -261,12 +262,12 @@ h2 { font-size: var(--t2); }
 .faces button:active { transform: scale(.97); }
 .faces button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 @media (hover: hover) and (pointer: fine) { .faces button:not([aria-pressed="true"]):hover { background: rgb(255 255 255 / .6); } }
-.patch-layout .faces button:nth-child(odd), .patch-3d .faces button:nth-child(odd), .patch-plan .faces button:nth-child(odd) { grid-column: 1; }
+.patch-game .faces button:nth-child(odd), .patch-3d .faces button:nth-child(odd), .patch-plan .faces button:nth-child(odd) { grid-column: 1; }
 .patch-motion { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)) calc(var(--edge) * 2 - 32px) repeat(3, minmax(0, 1fr)); }
 .patch-motion img { width: 70%; margin-top: calc(var(--t2b) * -1); }
 .patch-motion .told { width: 25%; }
 .patch-motion .faces button:nth-child(6n + 4) { grid-column: 5; }
-.patch-install { --c: var(--night); display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 18px; color: #fff; }
+.patch-install { grid-column: 1 / -1; --c: var(--night); display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 18px; color: #fff; }
 .notes .patch-install p { margin: 0; color: #c3cbee; font-size: var(--t4); }
 .patch-install .code { width: 100%; background: #1b2350; }
 .patch-install .btn:not(:hover) { background: #fff; }

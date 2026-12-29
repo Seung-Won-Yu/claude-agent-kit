@@ -76,6 +76,7 @@
   - 원인 불명 버그·성능 저하 → `diagnosing-bugs` · 느린 곳을 이미 알거나 속도 개선 자체가 목표 → `performance-optimization` · 여러 단계 구현·리팩터 → `incremental-implementation` · 테스트 먼저 작성 → `tdd` · 변경 리뷰 → 내장 `code-review`, 고위험이면 `reviewer-deep`
   - 배포 파이프라인·품질 관문 → `ci-cd-and-automation` · 로그·지표·추적·알림 → `observability-and-instrumentation` · 운영 배포 전 점검·단계 출시·되돌리기 계획 → `shipping-and-launch`. 셋 다 실제 배포·외부 설정 변경은 §3·§4 확인 후
   - Claude API·에이전트 앱 → `claude-api` · 이미지 생성 → `gpt-image` · 차트·대시보드 → `dataviz`
+  - 게임: 타격감·흔들림·반동 → `game-feel` · 게임 화면 표시(HUD)와 메뉴 → `game-ui-ux` · 효과음·음악 → `audio-design` · 퍼즐 규칙·난이도 → `puzzle`
 - 프론트·UI
   - 시각 콘셉트·표현적 랜딩 → `frontend-design:frontend-design`(플러그인)
   - 대략적 의도에서 동작하는 웹 제품·큰 기능까지 → `product-frontend-engineer`
@@ -85,7 +86,7 @@
   - React: 성능 → `react-best-practices`(관련 규칙만) · 재사용 컴포넌트 API → `composition-patterns` · 페이지·상태 전환 → `react-view-transitions`
   - 정렬·글자·색: 배치·정렬선·간격 → `better-layout` · 글자 크기 단계·자간·줄바꿈 → `better-typography` · 팔레트·대비·다크 모드 → `better-colors` · 렌더된 화면을 재서 px 단위로 맞추기 → `gridlines`. 디자인 시스템 전체 정의면 `design-system`
   - 움직임·인터랙션 (하나만 고른다)
-    - 요소 하나에 움직임 넣기 → `animate` · 여러 요소가 함께 움직이는 순서 → `choreograph` · 누름 반응·호버·팝오버 같은 세부 판단 → `emil-design-eng` · 끌기·밀기·시트 → `gestures` · 휴대폰에서 앱처럼 느껴지게 → `mobile-native`
+    - 요소 하나에 움직임 넣기, 누름 반응·호버·팝오버 같은 세부 → `emil-design-eng` · 여러 요소가 함께 움직이는 순서 → `choreograph` · 이미 있는 움직임 검토·끊김 고치기·과한 움직임 덜기 → `improve-animations` · 끌기·밀기·시트 → `gestures` · 휴대폰에서 앱처럼 느껴지게 → `mobile-native`
     - GSAP을 쓰는 화면 → `gsap-core`, 순서는 `gsap-timeline`, 스크롤 장면은 `gsap-scrolltrigger`, 플러그인은 `gsap-plugins`, React 안에서는 `gsap-react`
     - Three.js 3D → `threejs-fundamentals`, 재질·효과는 `threejs-shaders`, 클릭·끌기는 `threejs-interaction`, 느리면 `threejs-performance`. 라이브러리 없는 WebGL이면 원칙만 참고
   - 디자인 시스템 정의·문서화·감사(토큰·컴포넌트·패턴) → `design-system`. 기존 화면·CSS에서 토큰·규칙을 뽑아 DESIGN.md → `impeccable`(document·extract). 시안→구현 전달 스펙 → `design-handoff`. 팀이 보는 토큰·컴포넌트 레퍼런스 페이지 → 내장 Design System 아티팩트 타입
@@ -93,7 +94,7 @@
   - 스택 규칙은 프로젝트가 우선: 정적 시안처럼 의존성 금지인 곳에서는 스킬의 라이브러리·프레임워크 권고를 따르지 않는다
   - 화면을 새로 만들거나 크게 고칠 때는 주인 스킬 하나로 콘셉트·구현 → `better-layout`·`better-typography`로 뼈대 → 필요하면 움직임 스킬 하나 → 렌더 후 `gridlines`로 정렬 실측 → 마지막 점검 하나(`web-design-guidelines` 또는 `impeccable`) 순서. 겹치는 것끼리 연쇄하지 않는다
     - 기존 화면의 시각 완성도 점검·비평·다듬기 → `impeccable` (사용성 원칙 중심 평가는 `frontend-design-audit`; 한 요청에 둘 중 하나)
-    - 사용자가 `/이름`으로 부를 때만 도는 스킬: `hallmark`(새 페이지), `review-animations`(움직임 코드 검토), `handoff`. 맞는 작업이면 직접 부르지 말고 `/이름`을 한 줄로 권한다
+    - 사용자가 `/이름`으로 부를 때만 도는 스킬: `hallmark`(새 페이지), `handoff`. 맞는 작업이면 직접 부르지 말고 `/이름`을 한 줄로 권한다
     - 외부 게시·업로드·유료 생성 기능은 §3·§4대로 사용자 확인 후에만
 - 에이전트
   - 루트가 의도·권한·계획·통합·단일 쓰기 레인·최종 검증·사용자 응답을 소유

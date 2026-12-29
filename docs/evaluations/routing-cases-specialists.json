@@ -3,7 +3,7 @@
   {"id": "S02", "prompt": "Three.js로 만든 3D 장면이 휴대폰에서 버벅여, 가볍게 해줘", "skill": ["threejs-performance"]},
   {"id": "S03", "prompt": "Three.js 구슬을 마우스로 집어서 끌 수 있게 해줘", "skill": ["threejs-interaction"]},
   {"id": "S04", "prompt": "토스트를 옆으로 밀어서 닫게 해줘, 손가락을 따라와야 해", "skill": ["gestures"]},
-  {"id": "S05", "prompt": "이 버튼에 어울리는 등장 애니메이션 하나 넣어줘", "skill": ["animate"]},
+  {"id": "S05", "prompt": "이 버튼에 어울리는 등장 애니메이션 하나 넣어줘", "skill": ["emil-design-eng"]},
   {"id": "S06", "prompt": "웹앱이 아이폰에서 앱처럼 안 느껴져. 입력창 누르면 확대되고 하단이 잘려", "skill": ["mobile-native"]},
   {"id": "S07", "prompt": "Button 컴포넌트에 불리언 props가 12개야. 재사용하기 좋게 API를 다시 잡아줘", "skill": ["composition-patterns", "vercel-composition-patterns"]},
   {"id": "S08", "prompt": "Next.js에서 목록에서 상세로 갈 때 썸네일이 이어지게 전환해줘", "skill": ["react-view-transitions", "vercel-react-view-transitions"]},
@@ -18,5 +18,10 @@
   {"id": "S17", "prompt": "카드랑 제목 시작선이 들쭉날쭉하고 간격이 제각각이야. 배치를 정리해줘", "skill": ["better-layout"]},
   {"id": "S18", "prompt": "제목이랑 본문 글자 크기, 자간, 줄바꿈이 어색해. 다듬어줘", "skill": ["better-typography"]},
   {"id": "S19", "prompt": "브랜드 파랑 하나로 라이트·다크 팔레트를 만들고 대비도 맞춰줘", "skill": ["better-colors"]},
-  {"id": "S20", "prompt": "렌더된 화면에 안내선 그어서 몇 px씩 어긋났는지 재고 맞춰줘", "skill": ["gridlines"]}
+  {"id": "S20", "prompt": "렌더된 화면에 안내선 그어서 몇 px씩 어긋났는지 재고 맞춰줘", "skill": ["gridlines"]},
+  {"id": "S21", "prompt": "모달이 열리다 닫으면 뚝 끊겨. 지금 있는 애니메이션들 점검해서 고쳐줘", "skill": ["improve-animations"]},
+  {"id": "S22", "prompt": "우리 게임 타격감이 밋밋해. 때릴 때 손맛 나게 해줘", "skill": ["game-feel"]},
+  {"id": "S23", "prompt": "게임 체력바랑 일시정지 메뉴를 다시 짜줘", "skill": ["game-ui-ux"]},
+  {"id": "S24", "prompt": "게임 발소리가 똑같이 반복돼서 거슬려. 전투 때 음악도 바뀌게 해줘", "skill": ["audio-design"]},
+  {"id": "S25", "prompt": "매치3 퍼즐에서 못 푸는 판이 가끔 나와. 항상 풀리게 만들어줘", "skill": ["puzzle"]}
 ]
