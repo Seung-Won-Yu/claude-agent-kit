@@ -83,7 +83,7 @@ cd claude-agent-kit
 위 명령을 새 컴퓨터에서 실행하면 됩니다. 다음은 따라오지 않으니 직접 해야 합니다.
 
 - Claude Code와 GitHub 로그인
-- `gpt-image` 스킬과 ChatGPT 로그인
+- `gpt-image` 스킬과 ChatGPT 로그인. [받는 명령](docs/external-skills.md#직접-설치하는-스킬)
 - 프로젝트별 메모리(`~/.claude/projects/`)와 대화 기록
 - 플러그인이 설치되지 않았다면 아래 네 줄
 

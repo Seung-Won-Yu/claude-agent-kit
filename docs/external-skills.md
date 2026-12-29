@@ -106,7 +106,12 @@ python3 scripts/install-specialists.py --apply gestures     # 하나만 설치
 
 | 스킬 | 담당 | 이유 |
 | --- | --- | --- |
-| `gpt-image` | ChatGPT 구독으로 이미지 생성·편집 | 개인 설치본이라 공개된 받는 곳이 없음. ChatGPT 로그인도 필요 |
+| `gpt-image` | ChatGPT 구독으로 이미지 생성·편집 | [GENEXIS-AI/gpt-image-skill](https://github.com/GENEXIS-AI/gpt-image-skill). 라이선스 표시가 없어 설치 목록에 넣지 않음. Node.js 22 이상, Codex CLI, ChatGPT 로그인이 따로 필요 |
+
+```bash
+git clone https://github.com/GENEXIS-AI/gpt-image-skill.git ~/.local/share/gpt-image-skill
+ln -s ~/.local/share/gpt-image-skill/gpt-image ~/.claude/skills/gpt-image
+```
 
 ## 넣지 않은 것
 
